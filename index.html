@@ -915,7 +915,7 @@ function cabecalhoPdf(id, comLinha) {
 }
 
 function htmlQuestaoPdf(q, n) {
-  return `<div class="pdf-q"><p class="enunciado"><b>${pad2(n)}. ${esc(q.q).replace(/\n/g, '<br>')}</b></p>${q.o.map((op, i) => `<p class="pdf-op">${LETRAS[i]}) ${esc(op)}</p>`).join('')}</div>`;
+  return `<div class="pdf-q"><p class="enunciado">${pad2(n)}. ${esc(q.q).replace(/\n/g, '<br>')}</p>${q.o.map((op, i) => `<p class="pdf-op">${LETRAS[i]}) ${esc(op)}</p>`).join('')}</div>`;
 }
 
 function montarProvaPdf(id) {
