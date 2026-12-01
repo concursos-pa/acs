@@ -627,7 +627,8 @@ main{padding-top:22px}
   .pdf-gab-tabela th{font-weight:700}
   .pdf-folha-titulo{text-align:center;font-size:11pt;font-weight:700;text-transform:uppercase}
   .pdf-folha-sub{text-align:center;font-size:8.5pt;margin:2pt 0 4pt}
-  .pdf-totais{display:flex;justify-content:center;gap:30pt;font-size:10pt;font-weight:700;margin:4pt 0 6pt}
+  .pdf-totais{display:flex;justify-content:center;gap:30pt;font-size:10pt;font-weight:700;margin:4pt 0 4pt}
+  .pdf-folha-pontos{text-align:center;font-size:8.5pt;margin:0 0 5pt}
   .pdf-bolhas{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;align-items:start}
   .pdf-grupo-titulo{font-size:8.5pt;font-weight:700;margin:3pt 0 2pt}
   .pdf-bolha{display:flex;align-items:center;gap:2mm;font-size:8pt;white-space:nowrap;break-inside:avoid;page-break-inside:avoid}
@@ -988,6 +989,7 @@ function montarProvaPdf(id) {
   html += '<div class="pdf-pagina"><div class="pdf-folha-titulo">Folha de respostas — Simulado ' + pad2(id) + '</div>';
   html += '<p class="pdf-folha-sub">Preencha uma bolha por questão. Use caneta esferográfica transparente, azul ou preta.</p>';
   html += '<div class="pdf-totais"><span>QUESTÕES: ______ / 30</span><span>PONTOS: ______ / 100</span></div>';
+  html += '<p class="pdf-folha-pontos">LP: 10 questões × 2 pontos · LE: 10 × 3 pontos · CE: 10 × 5 pontos · máximo 100 pontos</p>';
   html += `<div class="pdf-bolhas"><div>${coluna(grupos.slice(0, 2))}</div><div>${coluna(grupos.slice(2))}</div></div>`;
   html += '<div class="pdf-rodape-resumo">LP = Língua Portuguesa · LE = Legislação Específica · CE = Conhecimentos Específicos</div></div>';
   return html;
@@ -1121,13 +1123,16 @@ function pdfFolhaRespostas(doc, id) {
   doc.setFontSize(10);
   doc.text('QUESTÕES: ______ / 30', 70, 40);
   doc.text('PONTOS: ______ / 100', 140, 40);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.text('LP: 10 questões × 2 pontos · LE: 10 × 3 pontos · CE: 10 × 5 pontos · máximo 100 pontos', 105, 46, { align: 'center' });
   const grupos = [
     { rotulo: 'LP · questões 01 a 10', de: 1, ate: 10, col: 0 },
     { rotulo: 'LE · questões 11 a 15', de: 11, ate: 15, col: 0 },
     { rotulo: 'LE · questões 16 a 20', de: 16, ate: 20, col: 1 },
     { rotulo: 'CE · questões 21 a 30', de: 21, ate: 30, col: 1 }
   ];
-  const ys = [50, 50];
+  const ys = [54, 54];
   grupos.forEach((g) => {
     const x = pdfColuna(g.col);
     doc.setFont('helvetica', 'bold');
@@ -1194,32 +1199,13 @@ async function baixarPdfNoCelular(tipo, id, nome) {
 }
 
 async function imprimirPdf(tipo, id) {
-  const alvo = $('#area-impressao');
-  const conteudo = tipo === 'prova' ? montarProvaPdf(id) : montarGabaritoPdf(id);
   const nome = 'SIMULADO ACS ' + pad2(id);
-  const noCelular = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
-
-  if (noCelular) {
-    try {
-      await baixarPdfNoCelular(tipo, id, nome);
-      toast('PDF baixado.');
-      return;
-    } catch (e) {
-      toast('Download indisponível. Abrindo impressão.');
-    }
+  try {
+    await baixarPdfNoCelular(tipo, id, nome);
+    toast('PDF baixado.');
+  } catch (e) {
+    toast('Não foi possível gerar o PDF.');
   }
-
-  const tituloOriginal = document.title;
-  alvo.innerHTML = conteudo;
-  document.title = nome;
-  const restaurar = () => {
-    document.title = tituloOriginal;
-    window.removeEventListener('afterprint', restaurar);
-    window.removeEventListener('focus', restaurar);
-  };
-  window.addEventListener('afterprint', restaurar);
-  window.addEventListener('focus', restaurar);
-  window.print();
 }
 
 function carregarEstado() {
