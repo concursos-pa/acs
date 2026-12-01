@@ -604,9 +604,10 @@ main{padding-top:22px}
     line-height:1.15;
     color:#000;
   }
-  .pdf-cabecalho{border-bottom:.5pt solid #000;padding-bottom:5pt;margin-bottom:20pt;text-align:left}
+  .pdf-cabecalho{margin-bottom:20pt;text-align:left}
   .pdf-titulo{text-align:center;font-size:10pt;font-weight:700;text-transform:uppercase;line-height:1.2}
   .pdf-campos-label{font-size:9pt;line-height:1.15;margin-top:5pt}
+  .pdf-questoes-label{text-align:center;font-size:9pt;margin-top:8pt}
   .pdf-pagina{
     box-sizing:border-box;
     padding:113px 76px 76px 113px;
@@ -907,8 +908,8 @@ function cabecalhoPdf(id) {
       <div>Pontuação mínima</div>
       <div>Média: 85</div>
       <div>Máxima: 100</div>
-      <div>QUESTÕES:</div>
     </div>
+    <div class="pdf-questoes-label">QUESTÕES:</div>
   </div>`;
 }
 
