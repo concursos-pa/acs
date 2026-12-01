@@ -605,6 +605,7 @@ main{padding-top:22px}
     color:#000;
   }
   .pdf-cabecalho{margin-bottom:20pt;text-align:left}
+  .pdf-cabecalho.com-linha{border-bottom:.5pt solid #000;padding-bottom:5pt}
   .pdf-titulo{text-align:center;font-size:10pt;font-weight:700;text-transform:uppercase;line-height:1.2}
   .pdf-campos-label{font-size:9pt;line-height:1.15;margin-top:5pt}
   .pdf-questoes-label{text-align:center;font-size:9pt;margin-top:8pt}
@@ -892,13 +893,13 @@ let modalCallback = null;
 let modalCancelCallback = null;
 let toastTimer = null;
 
-function cabecalhoPdf(id) {
+function cabecalhoPdf(id, comLinha) {
   const area = areaDoPerfil();
   const bairro = state.perfil ? state.perfil.nome : 'Não informado';
   const unidade = area ? area.unidade + ' · área ' + area.cod : 'Não informada';
   const imediatas = area ? area.imediatas : '—';
   const reservas = area ? area.reserva : '—';
-  return `<div class="pdf-cabecalho">
+  return `<div class="pdf-cabecalho${comLinha ? ' com-linha' : ''}">
     <div class="pdf-titulo">Processo Seletivo Público — Agente Comunitário de Saúde — São Miguel do Guamá/PA · Edital 001/2026 · Simulado ${pad2(id)}</div>
     <div class="pdf-campos-label">
       <div>Bairro: ${esc(bairro)}</div>
@@ -914,7 +915,7 @@ function cabecalhoPdf(id) {
 }
 
 function htmlQuestaoPdf(q, n) {
-  return `<div class="pdf-q"><p class="enunciado"><b>${pad2(n)}.</b> ${esc(q.q).replace(/\n/g, '<br>')}</p>${q.o.map((op, i) => `<p class="pdf-op">${LETRAS[i]}) ${esc(op)}</p>`).join('')}</div>`;
+  return `<div class="pdf-q"><p class="enunciado"><b>${pad2(n)}. ${esc(q.q).replace(/\n/g, '<br>')}</b></p>${q.o.map((op, i) => `<p class="pdf-op">${LETRAS[i]}) ${esc(op)}</p>`).join('')}</div>`;
 }
 
 function montarProvaPdf(id) {
@@ -997,7 +998,7 @@ function montarProvaPdf(id) {
 
 function montarGabaritoPdf(id) {
   const qs = questionario(id);
-  let html = '<div class="pdf-pagina">' + cabecalhoPdf(id) + '<div class="pdf-colunas">';
+  let html = '<div class="pdf-pagina">' + cabecalhoPdf(id, true) + '<div class="pdf-colunas">';
   [0, 15].forEach((inicio) => {
     html += '<div class="pdf-gab-col"><table class="pdf-gab-tabela"><thead><tr><th>Q</th><th>Resp.</th><th>Comentário</th></tr></thead><tbody>';
     qs.slice(inicio, inicio + 15).forEach((q, i) => {
