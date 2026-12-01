@@ -617,9 +617,9 @@ main{padding-top:22px}
   }
   .pdf-pagina:first-child{break-before:auto;page-break-before:auto}
   .pdf-colunas{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;align-items:start}
-  .pdf-q{margin-bottom:.4cm;break-inside:avoid;page-break-inside:avoid;text-align:justify}
-  .pdf-q .enunciado{margin:0 0 .4cm}
-  .pdf-op{margin:.1cm 0 0;text-align:left}
+  .pdf-q{margin-bottom:.6cm;break-inside:avoid;page-break-inside:avoid;text-align:justify;orphans:3;widows:3;hyphens:auto}
+  .pdf-q .enunciado{margin:0 0 .4cm;orphans:3;widows:3;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty}
+  .pdf-op{margin:.1cm 0 0;text-align:left;orphans:2;widows:2;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty}
   .pdf-gab-col{break-inside:avoid;page-break-inside:avoid}
   .pdf-gab-tabela{width:100%;border-collapse:collapse;font-size:9pt}
   .pdf-gab-tabela th,.pdf-gab-tabela td{border:.5pt solid #000;padding:2.5pt 4pt;vertical-align:top;text-align:left}
@@ -926,41 +926,37 @@ function montarProvaPdf(id) {
   const alturas = qs.map((q, i) => {
     medidor.innerHTML = htmlQuestaoPdf(q, i + 1);
     const bloco = medidor.firstElementChild;
-    bloco.style.marginBottom = '4mm';
+    bloco.style.marginBottom = '6mm';
     bloco.querySelector('.enunciado').style.margin = '0 0 .4cm';
     bloco.querySelectorAll('.pdf-op').forEach((op) => { op.style.margin = '.1cm 0 0'; });
-    return bloco.getBoundingClientRect().height + 16;
+    return bloco.getBoundingClientRect().height + 23;
   });
   medidor.remove();
 
-  const capacidade = 860;
-  const capacidadePrimeira = 720;
+  const capacidade = 900;
+  const capacidadePrimeira = 700;
+  const total = qs.length;
+  const porPagina = 6;
+  const nPaginas = Math.ceil(total / porPagina);
+  const contagens = new Array(nPaginas).fill(porPagina);
+  contagens[nPaginas - 1] = total - porPagina * (nPaginas - 1);
   const paginas = [];
   let atual = 0;
-  while (atual < qs.length) {
-    const primeira = paginas.length === 0;
-    const limite = primeira ? capacidadePrimeira : capacidade;
-    let esquerda = [], direita = [], hEsq = 0, hDir = 0, usandoDireita = false;
-    while (atual < qs.length && esquerda.length + direita.length < 6) {
-      const altura = alturas[atual];
-      if (!usandoDireita && hEsq + altura <= limite) {
-        esquerda.push(atual); hEsq += altura;
-      } else {
-        usandoDireita = true;
-        if (hDir + altura <= limite) {
-          direita.push(atual); hDir += altura;
-        } else {
-          break;
-        }
-      }
-      atual++;
+  contagens.forEach((quantidade, i) => {
+    const cap = i === 0 ? capacidadePrimeira : capacidade;
+    let meio = Math.ceil(quantidade / 2);
+    while (meio > 1) {
+      const hEsq = alturas.slice(atual, atual + meio).reduce((a, b) => a + b, 0);
+      const hDir = alturas.slice(atual + meio, atual + quantidade).reduce((a, b) => a + b, 0);
+      if (hEsq <= cap && hDir <= cap) break;
+      meio--;
     }
-    if (!esquerda.length && !direita.length) {
-      esquerda.push(atual);
-      atual++;
-    }
-    paginas.push({ esquerda, direita, primeira });
-  }
+    const esquerda = [], direita = [];
+    for (let k = atual; k < atual + meio; k++) esquerda.push(k);
+    for (let k = atual + meio; k < atual + quantidade; k++) direita.push(k);
+    paginas.push({ esquerda, direita, primeira: i === 0 });
+    atual += quantidade;
+  });
 
   let html = '';
   paginas.forEach((pag, i) => {
@@ -1565,7 +1561,7 @@ le: [
 {q:"O art. 7º, IV, da Lei 8.080 estabelece:",o:["equidade da assistência à saúde, com prioridade para os vulneráveis","igualdade da assistência à saúde, sem preconceitos ou privilégios de qualquer espécie","universalidade da assistência, com cotas","integralidade da assistência, sem restrições","gratuidade da assistência, sem exceções"],a:1,e:"A lei escreve 'igualdade'; a doutrina fala em equidade. Banca municipal cobra o texto."},
 {q:"Entre os princípios do art. 7º da Lei 8.080 está:",o:["o direito à informação, às pessoas assistidas, sobre sua saúde","a humanização do atendimento","a intersetorialidade","a eficiência na alocação de recursos","a gratuidade absoluta"],a:0,e:"Inciso V: direito à informação. Humanização é diretriz da PNH, não do art. 7º."},
 {q:"O art. 7º, VII, da Lei 8.080 prevê a utilização da epidemiologia para:",o:["estabelecimento de prioridades, alocação de recursos e orientação programática","exclusivamente pesquisa acadêmica","definição de penas administrativas","substituição do planejamento","financiamento de hospitais"],a:0,e:"Texto literal do inciso VII."},
-{q:"O art. 7º, IX, da Lei 8.080 prevê descentralização político-administrativa com:",o:["direção única em cada esfera, ênfase na descentralização dos serviços para os municípios e regionalização/hierarquização da rede","direção compartilhada entre União e Estados, sem hierarquia","gestão exclusiva do Ministério da Saúde","extinção das secretarias municipais de saúde","regionalização sem hierarquização"],a:0,e:"São as alíneas 'a' e 'b' do inciso IX."},
+{q:"O art. 7º, IX, da Lei 8.080 prevê descentralização político-administrativa com:",o:["direção única em cada esfera, ênfase na descentralização dos serviços para os municípios e regionalização e hierarquização da rede","direção compartilhada entre União e Estados, sem hierarquia","gestão exclusiva do Ministério da Saúde","extinção das secretarias municipais de saúde","regionalização sem hierarquização"],a:0,e:"São as alíneas 'a' e 'b' do inciso IX."},
 {q:"O art. 7º, XIV, da Lei 8.080 (incluído pela Lei 13.427/2017) prevê:",o:["atendimento domiciliar e internação domiciliar no âmbito do SUS","atendimento público específico e especializado para mulheres e vítimas de violência doméstica","humanização do atendimento hospitalar","ampliação de leitos de UTI","fiscalização sanitária de estabelecimentos"],a:1,e:"O inciso XIV trata do atendimento a mulheres e vítimas de violência doméstica; o XV é da Lei 14.021/2020."},
 {q:"O atendimento domiciliar e a internação domiciliar no âmbito do SUS foram incluídos no art. 7º da Lei 8.080 pela:",o:["Lei 13.427/2017","Lei 14.021/2020","Lei 13.595/2018","Lei 8.142/1990","EC 140/2026"],a:1,e:"Inciso XV, incluído pela Lei 14.021/2020, quando indicado pelo profissional de saúde."},
 {q:"NÃO é princípio literal do art. 7º da Lei 8.080:",o:["universalidade de acesso","integralidade de assistência","humanização do atendimento","preservação da autonomia das pessoas","participação da comunidade"],a:2,e:"Humanização é diretriz da Política Nacional de Humanização (2003), não consta no rol do art. 7º."},
