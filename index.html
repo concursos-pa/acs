@@ -613,10 +613,10 @@ main{padding-top:22px}
   .pdf-pagina{
     box-sizing:border-box;
     padding:113px 76px 76px 113px;
-    break-after:page;
-    page-break-after:always;
+    break-before:page;
+    page-break-before:always;
   }
-  .pdf-pagina:last-child{break-after:auto;page-break-after:auto}
+  .pdf-pagina:first-child{break-before:auto;page-break-before:auto}
   .pdf-colunas{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;align-items:start}
   .pdf-q{margin-bottom:4mm;break-inside:avoid;page-break-inside:avoid;text-align:justify}
   .pdf-q .enunciado{margin:0 0 2mm}
@@ -938,8 +938,8 @@ function montarProvaPdf(id) {
   });
   medidor.remove();
 
-  const capacidade = 880;
-  const capacidadePrimeira = 820;
+  const capacidade = 860;
+  const capacidadePrimeira = 720;
   const paginas = [];
   let atual = 0;
   while (atual < qs.length) {
@@ -1009,7 +1009,16 @@ function montarGabaritoPdf(id) {
 
 function imprimirPdf(tipo, id) {
   const alvo = $('#area-impressao');
+  const tituloOriginal = document.title;
   alvo.innerHTML = tipo === 'prova' ? montarProvaPdf(id) : montarGabaritoPdf(id);
+  document.title = 'SIMULADO ACS ' + pad2(id);
+  const restaurar = () => {
+    document.title = tituloOriginal;
+    window.removeEventListener('afterprint', restaurar);
+    window.removeEventListener('focus', restaurar);
+  };
+  window.addEventListener('afterprint', restaurar);
+  window.addEventListener('focus', restaurar);
   window.print();
 }
 
