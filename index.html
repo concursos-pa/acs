@@ -611,6 +611,7 @@ main{padding-top:22px}
   .pdf-questoes-label{text-align:center;font-size:9pt;margin-top:8pt}
   .pdf-pagina{
     box-sizing:border-box;
+    min-height:297mm;
     padding:113px 113px 76px 113px;
     break-before:page;
     page-break-before:always;
@@ -1007,11 +1008,75 @@ function montarGabaritoPdf(id) {
   return html;
 }
 
-function imprimirPdf(tipo, id) {
+const URL_JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+const URL_HTML2CANVAS = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+
+function carregarScript(src) {
+  return new Promise((resolver, rejeitar) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolver;
+    script.onerror = rejeitar;
+    document.head.appendChild(script);
+  });
+}
+
+function regraPrint() {
+  const folha = document.querySelector('style');
+  if (!folha || !folha.sheet) return null;
+  return Array.from(folha.sheet.cssRules).find((r) => r.conditionText && r.conditionText.includes('print')) || null;
+}
+
+async function baixarPdfNoCelular(conteudo, nome) {
+  if (!window.jspdf) await carregarScript(URL_JSPDF);
+  if (!window.html2canvas) await carregarScript(URL_HTML2CANVAS);
   const alvo = $('#area-impressao');
+  const regra = regraPrint();
+  const cssCaptura = document.createElement('style');
+  cssCaptura.id = 'css-captura-pdf';
+  if (regra) {
+    cssCaptura.textContent = Array.from(regra.cssRules)
+      .map((r) => r.cssText)
+      .filter((t) => !t.includes('body > :not(#area-impressao)') && !t.includes('@page') && !t.startsWith('html, body'))
+      .join('\n') + '\n#area-impressao{position:absolute;left:0;top:0;width:210mm}';
+    document.head.appendChild(cssCaptura);
+  }
+  alvo.innerHTML = conteudo;
+  try {
+    await new Promise((r) => setTimeout(r, 60));
+    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    const paginas = Array.from(alvo.querySelectorAll('.pdf-pagina'));
+    for (let i = 0; i < paginas.length; i++) {
+      const canvas = await window.html2canvas(paginas[i], { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+      if (i > 0) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+    }
+    pdf.save(nome);
+    return true;
+  } finally {
+    cssCaptura.remove();
+  }
+}
+
+async function imprimirPdf(tipo, id) {
+  const alvo = $('#area-impressao');
+  const conteudo = tipo === 'prova' ? montarProvaPdf(id) : montarGabaritoPdf(id);
+  const nome = 'SIMULADO ACS ' + pad2(id);
+  const noCelular = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+
+  if (noCelular) {
+    try {
+      await baixarPdfNoCelular(conteudo, nome);
+      toast('PDF baixado.');
+      return;
+    } catch (e) {
+      toast('Download indisponível. Abrindo impressão.');
+    }
+  }
+
   const tituloOriginal = document.title;
-  alvo.innerHTML = tipo === 'prova' ? montarProvaPdf(id) : montarGabaritoPdf(id);
-  document.title = 'SIMULADO ACS ' + pad2(id);
+  alvo.innerHTML = conteudo;
+  document.title = nome;
   const restaurar = () => {
     document.title = tituloOriginal;
     window.removeEventListener('afterprint', restaurar);
