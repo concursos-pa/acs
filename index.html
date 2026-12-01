@@ -619,7 +619,7 @@ main{padding-top:22px}
   .pdf-colunas{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;align-items:start}
   .pdf-q{margin-bottom:.4cm;break-inside:avoid;page-break-inside:avoid;text-align:justify}
   .pdf-q .enunciado{margin:0 0 .4cm}
-  .pdf-op{margin:.1cm 0 0;text-align:right}
+  .pdf-op{margin:.1cm 0 0 .6cm;text-align:left}
   .pdf-gab-col{break-inside:avoid;page-break-inside:avoid}
   .pdf-gab-tabela{width:100%;border-collapse:collapse;font-size:9pt}
   .pdf-gab-tabela th,.pdf-gab-tabela td{border:.5pt solid #000;padding:2.5pt 4pt;vertical-align:top;text-align:left}
@@ -928,7 +928,7 @@ function montarProvaPdf(id) {
     const bloco = medidor.firstElementChild;
     bloco.style.marginBottom = '4mm';
     bloco.querySelector('.enunciado').style.margin = '0 0 .4cm';
-    bloco.querySelectorAll('.pdf-op').forEach((op) => { op.style.margin = '.1cm 0 0'; });
+    bloco.querySelectorAll('.pdf-op').forEach((op) => { op.style.margin = '.1cm 0 0 .6cm'; });
     return bloco.getBoundingClientRect().height + 16;
   });
   medidor.remove();
