@@ -580,6 +580,51 @@ main{padding-top:22px}
 .bairro-linha .v{font-size:12px;color:var(--label-2);text-align:right;white-space:nowrap}
 .bairro-linha .seta{color:var(--blue);text-align:right}
 
+/* ---------- impressão ---------- */
+#area-impressao{display:none}
+.select-impressao{
+  background:var(--surface-2);
+  border:0;
+  border-radius:10px;
+  color:var(--label);
+  font:inherit;
+  font-size:14px;
+  padding:8px 12px;
+  max-width:100%;
+}
+.pdf-acoes{display:grid;gap:6px;margin-top:10px}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff!important;color:#000!important;margin:0!important}
+  body>*:not(#area-impressao){display:none!important}
+  #area-impressao{
+    display:block!important;
+    font-family:'Times New Roman',Times,serif;
+    font-size:9.5pt;
+    line-height:1.3;
+    color:#000;
+  }
+  .pdf-cabecalho{border-bottom:.5pt solid #000;padding-bottom:5pt;margin-bottom:8pt;text-align:center}
+  .pdf-titulo{text-align:center;font-size:10pt;font-weight:700;text-transform:uppercase;line-height:1.25}
+  .pdf-linha{text-align:center;font-size:9.5pt;margin-top:3pt}
+  .pdf-meta{display:flex;justify-content:space-between;gap:10pt;margin-top:3pt;font-size:8.5pt;flex-wrap:wrap}
+  .pdf-pagina{
+    box-sizing:border-box;
+    padding:113px 76px 76px 113px;
+    break-after:page;
+    page-break-after:always;
+  }
+  .pdf-pagina:last-child{break-after:auto;page-break-after:auto}
+  .pdf-colunas{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;align-items:start}
+  .pdf-q{margin-bottom:4mm;break-inside:avoid;page-break-inside:avoid;text-align:justify}
+  .pdf-q .enunciado{margin:0 0 2mm}
+  .pdf-op{margin:0 0 .5mm 5mm}
+  .pdf-gab-col{break-inside:avoid;page-break-inside:avoid}
+  .pdf-gab-tabela{width:100%;border-collapse:collapse;font-size:9pt}
+  .pdf-gab-tabela th,.pdf-gab-tabela td{border:.5pt solid #000;padding:2.5pt 4pt;vertical-align:top;text-align:left}
+  .pdf-gab-tabela th{font-weight:700}
+}
+
 /* ---------- responsivo ---------- */
 @media (max-width:700px){
   .exam-body{grid-template-columns:1fr}
@@ -660,6 +705,21 @@ main{padding-top:22px}
 
     <section class="block">
       <div class="block-head">
+        <h2>Imprimir em PDF</h2>
+        <span class="meta">prova e gabarito em arquivos separados</span>
+      </div>
+      <div class="vaga-card">
+        <div class="vaga-linha"><span class="rot">Simulado</span><select class="select-impressao" id="imprimir-prova" aria-label="Escolher simulado"></select></div>
+        <div class="result-actions">
+          <button class="btn btn-solid" id="btn-imprimir-prova">Imprimir prova</button>
+          <button class="btn" id="btn-imprimir-gabarito">Imprimir gabarito</button>
+        </div>
+        <p class="block-note">Na janela de impressão, escolha “Salvar como PDF”. A prova sai em A4, duas colunas e oito questões por página.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
         <h2>Desempenho por matéria</h2>
         <span class="meta mono">média das provas concluídas · pesos 2 / 3 / 5</span>
       </div>
@@ -713,12 +773,18 @@ main{padding-top:22px}
         <div class="pal-grid" id="palette"></div>
         <p class="hint">Azul: respondida. Sem marca: em aberto. Teclas 1 a 5 marcam a alternativa; as setas trocam de questão.</p>
         <button class="btn btn-block btn-solid" id="btn-finish-2">Finalizar <i class="fa-solid fa-arrow-right"></i></button>
+        <div class="pdf-acoes">
+          <button class="btn btn-block" id="btn-imprimir-atual">Imprimir prova <i class="fa-solid fa-print"></i></button>
+          <button class="btn btn-block" id="btn-gabarito-atual">Imprimir gabarito <i class="fa-solid fa-file-pdf"></i></button>
+        </div>
       </aside>
     </div>
   </section>
 
   <section id="screen-result" class="screen"></section>
 </main>
+
+<div id="area-impressao" aria-hidden="true"></div>
 
 <div class="sheet" id="sheet-bairro">
   <div class="sheet-card">
@@ -815,6 +881,110 @@ let filtroAtual = 'all';
 let modalCallback = null;
 let modalCancelCallback = null;
 let toastTimer = null;
+
+function cabecalhoPdf(id) {
+  const area = areaDoPerfil();
+  const bairro = state.perfil ? state.perfil.nome : 'Não informado';
+  const unidade = area ? area.unidade + ' · área ' + area.cod : 'Não informada';
+  const imediatas = area ? area.imediatas : '—';
+  const reserva = area ? area.reserva : '—';
+  return `<div class="pdf-cabecalho">
+    <div class="pdf-titulo">Processo Seletivo Público — Agente Comunitário de Saúde — São Miguel do Guamá/PA · Edital 001/2026 · Simulado ${pad2(id)}</div>
+    <div class="pdf-linha">ACERTOS/ERROS: ______ / ______</div>
+    <div class="pdf-meta">
+      <span><b>Bairro:</b> ${esc(bairro)}</span>
+      <span><b>Unidade:</b> ${esc(unidade)}</span>
+      <span><b>Vagas imediatas:</b> ${imediatas} · <b>Cadastro de reserva:</b> ${reserva}</span>
+    </div>
+    <div class="pdf-meta">
+      <span><b>Pontuação mínima:</b> 50</span>
+      <span><b>Média:</b> 85</span>
+      <span><b>Máxima:</b> 100</span>
+    </div>
+  </div>`;
+}
+
+function htmlQuestaoPdf(q, n) {
+  return `<div class="pdf-q"><p class="enunciado"><b>${pad2(n)}.</b> ${esc(q.q).replace(/\n/g, '<br>')}</p>${q.o.map((op, i) => `<p class="pdf-op">${LETRAS[i]}) ${esc(op)}</p>`).join('')}</div>`;
+}
+
+function montarProvaPdf(id) {
+  const qs = questionario(id);
+  const medidor = document.createElement('div');
+  medidor.style.cssText = 'position:absolute;left:-10000px;top:0;width:283px;font-family:"Times New Roman",serif;font-size:9.5pt;line-height:1.3;text-align:justify';
+  document.body.appendChild(medidor);
+  const alturas = qs.map((q, i) => {
+    medidor.innerHTML = htmlQuestaoPdf(q, i + 1);
+    const bloco = medidor.firstElementChild;
+    bloco.style.marginBottom = '4mm';
+    bloco.querySelector('.enunciado').style.margin = '0 0 2mm';
+    bloco.querySelectorAll('.pdf-op').forEach((op) => { op.style.margin = '0 0 .5mm 5mm'; });
+    return bloco.getBoundingClientRect().height + 24;
+  });
+  medidor.remove();
+
+  const capacidade = 880;
+  const capacidadePrimeira = 880;
+  const paginas = [];
+  let atual = 0;
+  while (atual < qs.length) {
+    const primeira = paginas.length === 0;
+    const limite = primeira ? capacidadePrimeira : capacidade;
+    let esquerda = [], direita = [], hEsq = 0, hDir = 0, usandoDireita = false;
+    while (atual < qs.length && esquerda.length + direita.length < 8) {
+      const altura = alturas[atual];
+      if (!usandoDireita && hEsq + altura <= limite) {
+        esquerda.push(atual); hEsq += altura;
+      } else {
+        usandoDireita = true;
+        if (hDir + altura <= limite) {
+          direita.push(atual); hDir += altura;
+        } else {
+          break;
+        }
+      }
+      atual++;
+    }
+    if (!esquerda.length && !direita.length) {
+      esquerda.push(atual);
+      atual++;
+    }
+    paginas.push({ esquerda, direita, primeira });
+  }
+
+  let html = '';
+  paginas.forEach((pag, i) => {
+    html += '<div class="pdf-pagina">';
+    if (i === 0) html += cabecalhoPdf(id);
+    html += '<div class="pdf-colunas"><div>';
+    pag.esquerda.forEach((idx) => { html += htmlQuestaoPdf(qs[idx], idx + 1); });
+    html += '</div><div>';
+    pag.direita.forEach((idx) => { html += htmlQuestaoPdf(qs[idx], idx + 1); });
+    html += '</div></div></div>';
+  });
+  return html;
+}
+
+function montarGabaritoPdf(id) {
+  const qs = questionario(id);
+  let html = '<div class="pdf-pagina">' + cabecalhoPdf(id) + '<div class="pdf-colunas">';
+  [0, 15].forEach((inicio) => {
+    html += '<div class="pdf-gab-col"><table class="pdf-gab-tabela"><thead><tr><th>Q</th><th>Resp.</th><th>Comentário</th></tr></thead><tbody>';
+    qs.slice(inicio, inicio + 15).forEach((q, i) => {
+      const comentario = q.e.replace(/\s+/g, ' ').slice(0, 110);
+      html += `<tr><td>${pad2(inicio + i + 1)}</td><td><b>${LETRAS[q.a]}</b></td><td>${esc(comentario)}</td></tr>`;
+    });
+    html += '</tbody></table></div>';
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function imprimirPdf(tipo, id) {
+  const alvo = $('#area-impressao');
+  alvo.innerHTML = tipo === 'prova' ? montarProvaPdf(id) : montarGabaritoPdf(id);
+  window.print();
+}
 
 function carregarEstado() {
   try {
@@ -1178,6 +1348,16 @@ $('#drawer').addEventListener('click', (ev) => {
 });
 
 $('#btn-trocar-bairro').addEventListener('click', () => abrirSeletor(false));
+$('#btn-imprimir-prova').addEventListener('click', () => imprimirPdf('prova', Number($('#imprimir-prova').value)));
+$('#btn-imprimir-gabarito').addEventListener('click', () => imprimirPdf('gabarito', Number($('#imprimir-prova').value)));
+$('#btn-imprimir-atual').addEventListener('click', () => {
+  if (state.current) imprimirPdf('prova', state.current.provaId);
+  else toast('Abra uma prova para imprimir.');
+});
+$('#btn-gabarito-atual').addEventListener('click', () => {
+  if (state.current) imprimirPdf('gabarito', state.current.provaId);
+  else toast('Abra uma prova para imprimir o gabarito.');
+});
 $('#sheet-cancelar').addEventListener('click', fecharSeletor);
 $('#sheet-confirmar').addEventListener('click', confirmarBairro);
 $('#sheet-busca').addEventListener('input', (ev) => {
@@ -1874,6 +2054,8 @@ function balancearBanco() {
     });
   });
 }
+
+$('#imprimir-prova').innerHTML = Array.from({ length: TOTAL_PROVAS }, (_, i) => `<option value="${i + 1}">Simulado ${pad2(i + 1)}</option>`).join('');
 
 balancearBanco();
 renderHome();
