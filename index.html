@@ -725,7 +725,7 @@ main{padding-top:22px}
           <button class="btn btn-solid" id="btn-imprimir-prova">Imprimir prova</button>
           <button class="btn" id="btn-imprimir-gabarito">Imprimir gabarito</button>
         </div>
-        <p class="block-note">Na janela de impressão, escolha “Salvar como PDF”. A prova sai em A4, duas colunas, até oito questões por página e folha de respostas no fim.</p>
+        <p class="block-note">Na janela de impressão, escolha “Salvar como PDF”. A prova sai em A4, duas colunas, seis questões por página e folha de respostas no fim.</p>
       </div>
     </section>
 
@@ -941,7 +941,7 @@ function montarProvaPdf(id) {
     const primeira = paginas.length === 0;
     const limite = primeira ? capacidadePrimeira : capacidade;
     let esquerda = [], direita = [], hEsq = 0, hDir = 0, usandoDireita = false;
-    while (atual < qs.length && esquerda.length + direita.length < 8) {
+    while (atual < qs.length && esquerda.length + direita.length < 6) {
       const altura = alturas[atual];
       if (!usandoDireita && hEsq + altura <= limite) {
         esquerda.push(atual); hEsq += altura;
