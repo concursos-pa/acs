@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101110">
+<title>Simulados ACS — Edital 001/2026</title>
+<meta name="description" content="Vinte simulados no formato da prova de Agente Comunitário de Saúde de São Miguel do Guamá/PA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --bg:#000000;
+  --surface:#1c1c1e;
+  --surface-2:#2c2c2e;
+  --separator:rgba(84,84,88,.65);
+  --label:#f2f2f7;
+  --label-2:#98989f;
+  --label-3:#6e6e73;
+  --blue:#0a84ff;
+  --green:#30d158;
+  --orange:#ff9f0a;
+  --red:#ff453a;
+  --radius:14px;
+}
+*,*::before,*::after{
+  box-sizing:border-box;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;
+  overflow-x:hidden;
+  background:var(--bg);
+  color:var(--label);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(10,132,255,.35);color:#fff}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.mono{font-family:inherit}
+.wrap{width:min(720px,100% - 28px);margin-inline:auto}
+main{padding:30px 0 88px}
+.screen{display:none}
+.screen.active{display:block}
+
+/* ---------- manchete ---------- */
+.masthead{padding:0 0 28px}
+.runhead{
+  font-size:12px;
+  font-weight:500;
+  color:var(--label-3);
+  margin-bottom:14px;
+}
+.runhead b{color:var(--label-2);font-weight:600}
+h1{
+  font-size:34px;
+  font-weight:700;
+  letter-spacing:-.035em;
+  line-height:1.1;
+  max-width:none;
+}
+h1 span{display:block}
+.score-figure{
+  margin-top:24px;
+  background:var(--surface);
+  border-radius:var(--radius);
+  padding:16px 18px;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  min-height:0;
+}
+.label{font-size:13px;font-weight:500;color:var(--label-2)}
+.score-figure .figure{display:flex;align-items:baseline;gap:5px}
+.figure strong{font-size:48px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.figure span{font-size:14px;color:var(--label-3)}
+.score-figure .sub{font-size:12px;color:var(--label-3);margin:0;text-align:right}
+
+/* ---------- numeros ---------- */
+.register{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.register > div{
+  background:var(--surface);
+  border-radius:var(--radius);
+  padding:14px 16px;
+}
+.register .k{font-size:12px;color:var(--label-2)}
+.register .v{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
+.register .v small{font-size:13px;font-weight:500;color:var(--label-3)}
+.register .f{font-size:11px;color:var(--label-3);margin-top:4px}
+
+/* ---------- blocos ---------- */
+.block{margin-top:34px}
+.block-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:0 0 12px;
+  margin:0;
+}
+.block-head h2{font-size:22px;font-weight:700;letter-spacing:-.03em}
+.block-head .meta{font-size:11px;color:var(--label-3)}
+.block-note{font-size:13px;color:var(--label-2);margin-bottom:12px;max-width:65ch}
+
+/* ---------- desempenho por matéria ---------- */
+.bars{background:var(--surface);border-radius:var(--radius);padding:2px 16px}
+.bar-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 78px;
+  gap:14px;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:.5px solid var(--separator);
+}
+.bar-row:last-child{border-bottom:0}
+.bar-row .idx{display:none}
+.bar-row .name{font-size:14px;font-weight:500}
+.bar-track{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:3px;background:var(--blue);transition:width 180ms ease-out}
+.bar-val{font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bar-val small{color:var(--label-3);font-size:11px;font-weight:400}
+
+/* ---------- índice ---------- */
+.filters{
+  display:inline-flex;
+  gap:2px;
+  background:var(--surface-2);
+  border-radius:9px;
+  padding:2px;
+}
+.filters button{
+  font-size:12px;
+  font-weight:500;
+  color:var(--label);
+  padding:6px 12px;
+  border-radius:7px;
+  transition:background 150ms ease-out,color 150ms ease-out;
+}
+.filters button:hover{color:var(--label)}
+.filters button.active{background:#636366;color:#fff}
+.ledger{background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.exam-row{
+  display:grid;
+  grid-template-columns:38px minmax(0,1fr) auto 62px 14px;
+  gap:12px;
+  align-items:center;
+  padding:13px 16px;
+  border-bottom:.5px solid var(--separator);
+  cursor:pointer;
+  transition:background 150ms ease-out;
+}
+.exam-row:last-child{border-bottom:0}
+.exam-row:hover{background:var(--surface-2)}
+.exam-row:active{background:#3a3a3c}
+.exam-row .num{font-size:14px;font-weight:600;color:var(--label-3);font-variant-numeric:tabular-nums}
+.exam-row.done .num{color:var(--green)}
+.exam-row h3{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.exam-row .meta{font-size:11px;color:var(--label-3);margin-top:3px}
+.status{font-size:11px;color:var(--label-2);white-space:nowrap}
+.status.ok{color:var(--green)}
+.status.run{color:var(--blue)}
+.status.bad{color:var(--orange)}
+.score{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.score.none{font-size:11px;font-weight:400;color:var(--label-3)}
+.arrow{font-size:14px;color:var(--label-3);text-align:right;transition:color 150ms ease-out}
+.exam-row:hover .arrow{color:var(--blue)}
+
+/* ---------- botões ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-size:14px;
+  font-weight:500;
+  padding:9px 14px;
+  border-radius:10px;
+  background:var(--surface-2);
+  color:var(--label);
+  transition:background 150ms ease-out,opacity 150ms ease-out;
+}
+.btn:hover{background:#3a3a3c}
+.btn:active{opacity:.7}
+.btn-solid{background:var(--blue);color:#fff}
+.btn-solid:hover{background:#3d9bff}
+.btn-sm{padding:7px 12px;font-size:13px}
+.btn-block{width:100%;justify-content:space-between}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn:disabled:hover{background:var(--surface-2)}
+
+/* ---------- prova ---------- */
+.exam-top{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 0;
+  border-bottom:.5px solid var(--separator);
+  background:rgba(0,0,0,.78);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+}
+.exam-top .name{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.exam-top .meta{font-size:11px;color:var(--label-3);white-space:nowrap}
+.exam-timer{
+  margin-left:auto;
+  font-size:17px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  padding:2px 4px;
+  white-space:nowrap;
+}
+.exam-timer.warn{color:var(--orange)}
+.exam-timer.danger{color:var(--red)}
+.progress-line{height:3px;background:var(--surface-2);margin:0 0 28px;border-radius:2px;overflow:hidden}
+.progress-line div{height:100%;width:0;background:var(--blue);border-radius:2px;transition:width 150ms ease-out}
+.exam-body{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:24px;align-items:start}
+.q-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+  color:var(--label-3);
+  flex-wrap:wrap;
+}
+.q-head .qnum{font-weight:600;color:var(--label-2)}
+.q-text{font-size:17px;line-height:1.52;padding:18px 0 20px;white-space:pre-line;max-width:65ch}
+.options{background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.option{
+  width:100%;
+  display:grid;
+  grid-template-columns:28px minmax(0,1fr) 18px;
+  gap:12px;
+  text-align:left;
+  padding:14px 16px;
+  border-bottom:.5px solid var(--separator);
+  color:var(--label);
+  font-size:15px;
+  line-height:1.45;
+  transition:background 150ms ease-out;
+}
+.option:last-child{border-bottom:0}
+.option:hover{background:var(--surface-2)}
+.option .letter{font-size:13px;font-weight:600;color:var(--label-3)}
+.option.sel{background:rgba(10,132,255,.16)}
+.option.sel .letter{color:var(--blue)}
+.option.sel::after{content:'✓';color:var(--blue);font-weight:700;text-align:right}
+.q-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.q-count{font-size:12px;color:var(--label-3);font-variant-numeric:tabular-nums}
+.palette{
+  position:sticky;
+  top:74px;
+  background:var(--surface);
+  border-radius:var(--radius);
+  padding:16px;
+}
+.palette .head{font-size:12px;font-weight:600;color:var(--label-2);display:flex;justify-content:space-between;margin-bottom:12px}
+.pal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:14px}
+.pal-grid button{
+  aspect-ratio:1;
+  border-radius:8px;
+  background:var(--surface-2);
+  font-size:12px;
+  font-weight:500;
+  color:var(--label-2);
+  font-variant-numeric:tabular-nums;
+  transition:background 150ms ease-out,color 150ms ease-out;
+}
+.pal-grid button:hover{color:var(--label)}
+.pal-grid button.answered{background:rgba(10,132,255,.24);color:var(--blue)}
+.pal-grid button.current{background:var(--blue);color:#fff}
+.palette .hint{font-size:11px;line-height:1.45;color:var(--label-3);margin-bottom:14px}
+
+/* ---------- resultado ---------- */
+.result-top{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.5fr);gap:20px;padding:0}
+.result-badge{
+  display:inline-block;
+  border-radius:7px;
+  padding:5px 9px;
+  font-size:11px;
+  font-weight:600;
+}
+.result-badge.ok{background:rgba(48,209,88,.16);color:var(--green)}
+.result-badge.bad{background:rgba(255,69,58,.15);color:var(--red)}
+.big{font-size:64px;font-weight:700;letter-spacing:-.045em;line-height:1;margin:18px 0 10px;font-variant-numeric:tabular-nums}
+.big small{font-size:16px;font-weight:500;color:var(--label-3)}
+.result-meta{font-size:12px;color:var(--label-3);line-height:1.7}
+.result-break{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start}
+.brk{background:var(--surface);border-radius:var(--radius);padding:14px}
+.brk .k{font-size:11px;color:var(--label-2);line-height:1.3}
+.brk .v{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
+.brk .v small{font-size:12px;color:var(--label-3);font-weight:500}
+.brk .s{font-size:11px;color:var(--label-3);margin-top:4px}
+.result-note{
+  background:var(--surface);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  margin:20px 0 0;
+  max-width:65ch;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--label-2);
+}
+.result-note b{color:var(--label);font-weight:600}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- gabarito ---------- */
+.review-list{background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.rev{border-bottom:.5px solid var(--separator)}
+.rev:last-child{border-bottom:0}
+.rev-top{
+  display:grid;
+  grid-template-columns:32px 32px minmax(0,1fr) auto 12px;
+  gap:10px;
+  align-items:center;
+  padding:13px 14px;
+  cursor:pointer;
+  transition:background 150ms ease-out;
+}
+.rev-top:hover{background:var(--surface-2)}
+.rev-num{font-size:12px;color:var(--label-3);font-variant-numeric:tabular-nums}
+.rev-tag{
+  font-size:10px;
+  font-weight:600;
+  color:var(--label-2);
+  background:var(--surface-2);
+  border-radius:5px;
+  padding:3px 5px;
+  justify-self:start;
+}
+.rev-title{font-size:13px;color:var(--label-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rev-res{font-size:11px;font-weight:600;color:var(--label-3);white-space:nowrap}
+.rev.ok .rev-res{color:var(--green)}
+.rev.no .rev-res{color:var(--orange)}
+.rev-caret{font-size:13px;color:var(--label-3);text-align:right}
+.rev-body{display:none;padding:0 14px 20px;max-width:none}
+.rev.open .rev-body{display:block}
+.rev-q{font-size:14px;line-height:1.55;white-space:pre-line;padding:2px 0 14px}
+.rev-opts{background:var(--surface-2);border-radius:10px;overflow:hidden}
+.rev-opt{
+  font-size:12px;
+  line-height:1.5;
+  color:var(--label-2);
+  padding:9px 12px;
+  border-bottom:.5px solid var(--separator);
+}
+.rev-opt:last-child{border-bottom:0}
+.rev-opt.correct{background:rgba(48,209,88,.12);color:var(--label)}
+.rev-opt.picked-wrong{text-decoration:line-through;opacity:.5}
+.rev-exp{
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--label-2);
+  background:var(--surface-2);
+  border-radius:10px;
+  padding:12px;
+  margin-top:12px;
+}
+.rev-exp b{color:var(--label);font-weight:600}
+
+/* ---------- alerta iOS ---------- */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.modal.open{display:flex}
+.modal-box{
+  width:100%;
+  max-width:330px;
+  background:#1c1c1e;
+  border-radius:18px;
+  padding:22px 20px 0;
+  text-align:center;
+}
+.modal-box h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:7px}
+.modal-box p{font-size:13px;line-height:1.48;color:var(--label-2)}
+.modal-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:.5px solid var(--separator);
+  margin:20px -20px 0;
+}
+.modal-actions .btn{
+  border-radius:0;
+  background:transparent;
+  color:var(--blue);
+  padding:14px 8px;
+  font-size:14px;
+}
+.modal-actions .btn:hover{background:rgba(255,255,255,.05)}
+.modal-actions .btn-solid{background:transparent;color:var(--blue);font-weight:600}
+.modal-actions .btn-solid:hover{background:rgba(255,255,255,.05)}
+.modal-actions .btn:first-child{border-right:.5px solid var(--separator)}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:26px;
+  z-index:120;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,8px);
+  transition:opacity 150ms ease-out,transform 150ms ease-out;
+  font-size:13px;
+  font-weight:500;
+  color:var(--label);
+  background:rgba(44,44,46,.94);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  border:.5px solid var(--separator);
+  border-radius:999px;
+  padding:10px 18px;
+  max-width:calc(100% - 32px);
+  text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- botão de menu ---------- */
+.menu-flutuante{
+  position:fixed;
+  top:14px;
+  left:14px;
+  z-index:30;
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:16px;
+  color:var(--blue);
+  background:rgba(28,28,30,.88);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+  backdrop-filter:saturate(180%) blur(18px);
+  border:.5px solid var(--separator);
+  transition:background 150ms ease-out;
+}
+.menu-flutuante:hover{background:#3a3a3c}
+main{padding-top:22px}
+.exam-top{top:0}
+.palette{top:74px}
+@media (max-width:760px){main{padding-top:64px}}
+
+.drawer-overlay{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:rgba(0,0,0,.5);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 180ms ease-out;
+}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  z-index:61;
+  width:min(300px,84vw);
+  background:#1c1c1e;
+  border-right:.5px solid var(--separator);
+  transform:translateX(-102%);
+  transition:transform 180ms ease-out;
+  padding:24px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.drawer.open{transform:none}
+.drawer-titulo{font-size:20px;font-weight:700;letter-spacing:-.03em}
+.drawer-sub{font-size:12px;color:var(--label-3);margin-top:4px}
+.drawer-grupo{background:var(--surface-2);border-radius:12px;overflow:hidden}
+.drawer-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:13px 14px;
+  font-size:14px;
+  text-align:left;
+  border-bottom:.5px solid var(--separator);
+  transition:background 150ms ease-out;
+}
+.drawer-item:last-child{border-bottom:0}
+.drawer-item:hover{background:#3a3a3c}
+.drawer-item i{width:20px;color:var(--blue);font-size:15px}
+.drawer-item.ativo{color:var(--blue);font-weight:600}
+.drawer-nota{font-size:12px;color:var(--label-3);line-height:1.5}
+.drawer-fechar{margin-top:auto}
+
+/* ---------- seletor de bairro ---------- */
+.sheet{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  background:rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.sheet.open{display:flex}
+.sheet-card{
+  width:min(520px,100%);
+  max-height:min(86vh,760px);
+  background:#1c1c1e;
+  border-radius:20px 20px 0 0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  animation:sheetUp 180ms ease-out;
+}
+@keyframes sheetUp{from{transform:translateY(20px);opacity:.7}to{transform:none;opacity:1}}
+.sheet-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:.5px solid var(--separator)}
+.sheet-nav strong{font-size:15px;font-weight:600}
+.sheet-nav button{font-size:14px;color:var(--blue)}
+.sheet-nav button[disabled]{color:var(--label-3);cursor:default}
+.sheet-nav button.oculto{visibility:hidden}
+.sheet-intro{padding:18px 18px 12px}
+.sheet-intro h2{font-size:22px;font-weight:700;letter-spacing:-.03em}
+.sheet-intro p{font-size:13px;color:var(--label-2);margin-top:8px;max-width:60ch;line-height:1.5}
+.busca{padding:0 18px 12px}
+.busca input{width:100%;background:var(--surface-2);border:0;border-radius:10px;padding:10px 12px;color:var(--label);font:inherit;font-size:14px;outline:none}
+.busca input::placeholder{color:var(--label-3)}
+.sheet-list{overflow-y:auto;padding:0 18px 18px}
+.bairro-op{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:.5px solid var(--separator);text-align:left}
+.bairro-op:last-child{border-bottom:0}
+.bairro-op .marca{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:1.5px solid var(--label-3);display:grid;place-items:center;color:transparent;font-size:11px}
+.bairro-op.sel .marca{background:var(--blue);border-color:var(--blue);color:#fff}
+.bairro-op .txt{flex:1;min-width:0}
+.bairro-op .txt b{display:block;font-size:14px;font-weight:600}
+.bairro-op .txt span{display:block;font-size:11px;color:var(--label-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bairro-op .cod{font-size:11px;color:var(--label-3)}
+
+/* ---------- vagas ---------- */
+.vaga-card{background:var(--surface);border-radius:var(--radius);padding:16px;display:grid;gap:14px}
+.vaga-linha{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.vaga-linha .rot{font-size:12px;color:var(--label-2)}
+.vaga-linha .val{font-size:14px;font-weight:600}
+.vaga-numeros{display:flex;gap:24px;flex-wrap:wrap}
+.vaga-numeros div{display:flex;flex-direction:column;gap:2px}
+.vaga-numeros b{font-size:24px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.vaga-numeros span{font-size:11px;color:var(--label-3)}
+.projecao{border-radius:12px;padding:13px 14px;background:var(--surface-2)}
+.projecao .estado{font-size:15px;font-weight:700}
+.projecao.est-imediata .estado{color:var(--green)}
+.projecao.est-reserva .estado{color:var(--orange)}
+.projecao.est-fora .estado{color:var(--red)}
+.projecao p{font-size:12px;color:var(--label-2);margin-top:6px;line-height:1.5}
+.vagas-titulo{font-size:28px;font-weight:700;letter-spacing:-.035em}
+.vagas-sub{font-size:13px;color:var(--label-2);margin:8px 0 20px;max-width:60ch;line-height:1.5}
+.bairros-list{background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.bairro-linha{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;padding:12px 14px;border-bottom:.5px solid var(--separator);text-align:left;transition:background 150ms ease-out}
+.bairro-linha:last-child{border-bottom:0}
+.bairro-linha:hover{background:var(--surface-2)}
+.bairro-linha.atual{background:rgba(10,132,255,.14)}
+.bairro-linha b{font-size:14px;font-weight:600;display:block}
+.bairro-linha span{font-size:11px;color:var(--label-3);display:block}
+.bairro-linha .v{font-size:12px;color:var(--label-2);text-align:right;white-space:nowrap}
+.bairro-linha .seta{color:var(--blue);text-align:right}
+
+/* ---------- responsivo ---------- */
+@media (max-width:700px){
+  .exam-body{grid-template-columns:1fr}
+  .palette{position:static;top:auto}
+  .pal-grid{grid-template-columns:repeat(10,1fr)}
+}
+@media (max-width:540px){
+  .wrap{width:calc(100% - 24px)}
+  main{padding-top:60px}
+  h1{font-size:30px}
+  .register{gap:8px}
+  .register > div{padding:12px 14px}
+  .register .v{font-size:24px}
+  .bar-row{grid-template-columns:minmax(0,1fr) 66px;gap:10px}
+  .bar-track{display:none}
+  .exam-row{grid-template-columns:32px minmax(0,1fr) 56px;gap:8px;padding:12px 14px}
+  .exam-row .status,.exam-row .arrow{display:none}
+  .exam-top{gap:9px;flex-wrap:wrap}
+  .exam-top .meta{display:none}
+  .exam-timer{font-size:16px}
+  .q-text{font-size:16px}
+  .option{font-size:14px;padding:13px 14px}
+  .pal-grid{grid-template-columns:repeat(6,1fr)}
+  .result-top{grid-template-columns:1fr}
+  .result-break{grid-template-columns:1fr;gap:8px}
+  .brk{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+  .brk .v{grid-column:2;grid-row:1 / span 2;margin:0}
+  .brk .s{grid-column:1}
+  .big{font-size:56px}
+  .rev-top{grid-template-columns:28px 30px 1fr auto;gap:8px}
+  .rev-title{display:none}
+  .rev-body{padding:0 12px 18px}
+}
+
+</style>
+</head>
+<body>
+<button class="menu-flutuante" id="btn-menu" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <div>
+    <div class="drawer-titulo">Área de atuação</div>
+    <div class="drawer-sub" id="drawer-bairro">—</div>
+  </div>
+  <nav class="drawer-grupo">
+    <button class="drawer-item ativo" data-ir="home"><i class="fa-solid fa-house"></i> Início</button>
+    <button class="drawer-item" data-ir="vagas"><i class="fa-solid fa-location-dot"></i> Vagas por bairro</button>
+    <button class="drawer-item" data-ir="trocar"><i class="fa-solid fa-arrow-right-arrow-left"></i> Trocar bairro</button>
+  </nav>
+  <p class="drawer-nota">A concorrência é por área de abrangência. A projeção usa a média das suas provas e o número de vagas imediatas do bairro.</p>
+  <button class="btn drawer-fechar" id="drawer-fechar">Fechar menu</button>
+</aside>
+
+<main class="wrap">
+  <section id="screen-home" class="screen active">
+    <div class="masthead">
+      <div>
+        <div class="runhead mono"><b>PMSMG / SMS</b> · EDITAL 001/2026 · PROVA 31/01/2027 · 85 VAGAS</div>
+        <h1><span>30 questões.</span><span>50 para passar.</span><span>85 para competir.</span></h1>
+      </div>
+      <div class="score-figure">
+        <span class="label mono">Nota geral</span>
+        <div class="figure"><strong id="ring-value">0</strong><span>/100</span></div>
+        <span class="sub mono" id="ring-sub">nenhuma prova</span>
+      </div>
+    </div>
+
+    <div class="register" id="register"></div>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Suas vagas</h2>
+        <button class="btn btn-sm" id="btn-trocar-bairro">Trocar bairro</button>
+      </div>
+      <div class="vaga-card" id="vagas-home"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Desempenho por matéria</h2>
+        <span class="meta mono">média das provas concluídas · pesos 2 / 3 / 5</span>
+      </div>
+      <p class="block-note">Cada barra mostra a parte dos pontos da matéria que você vem conquistando.</p>
+      <div class="bars" id="bars"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Índice de simulados</h2>
+        <div class="filters" id="filters">
+          <button class="active" data-filter="all">Todas</button>
+          <button data-filter="pending">Pendentes</button>
+          <button data-filter="done">Concluídas</button>
+        </div>
+      </div>
+      <p class="block-note">30 questões por prova · 3 horas · correção imediata.</p>
+      <div class="ledger" id="ledger"></div>
+    </section>
+  </section>
+
+  <section id="screen-vagas" class="screen">
+    <h2 class="vagas-titulo">Vagas por bairro</h2>
+    <p class="vagas-sub">Cada bairro concorre dentro da sua área de abrangência. Toque em um bairro para usar como referência. A projeção muda com a sua média nos simulados.</p>
+    <p class="block-note">Referência usada: 80 pontos em áreas com 1 vaga imediata, 75 com 2 ou 3, 70 com 4 ou mais. Cadastro de reserva a partir de 50. O corte real depende da concorrência.</p>
+    <div class="vaga-card" id="vagas-detalhe" style="margin-bottom:26px"></div>
+    <div class="busca" style="padding-left:0;padding-right:0"><input type="search" id="busca-bairro" placeholder="Buscar bairro ou unidade" autocomplete="off"></div>
+    <div class="bairros-list" id="lista-bairros"></div>
+  </section>
+
+  <section id="screen-exam" class="screen">
+    <div class="exam-top">
+      <button class="btn btn-sm" id="btn-quit"><i class="fa-solid fa-arrow-left"></i> Sair</button>
+      <strong class="name" id="exam-name">Simulado 01</strong>
+      <span class="meta" id="exam-sub">30 questões · corte 50</span>
+      <div class="exam-timer" id="exam-timer"><span>03:00:00</span></div>
+      <button class="btn btn-sm btn-solid" id="btn-finish">Finalizar</button>
+    </div>
+    <div class="progress-line"><div id="q-progress-bar"></div></div>
+    <div class="exam-body">
+      <div>
+        <article class="question-card" id="question-card"></article>
+        <div class="q-nav">
+          <button class="btn" id="btn-prev">Anterior</button>
+          <span class="q-count" id="q-count">01 / 30</span>
+          <button class="btn" id="btn-next">Próxima</button>
+        </div>
+      </div>
+      <aside class="palette">
+        <div class="head"><span>Mapa</span><span id="answered-count">0/30</span></div>
+        <div class="pal-grid" id="palette"></div>
+        <p class="hint">Azul: respondida. Sem marca: em aberto. Teclas 1 a 5 marcam a alternativa; as setas trocam de questão.</p>
+        <button class="btn btn-block btn-solid" id="btn-finish-2">Finalizar <i class="fa-solid fa-arrow-right"></i></button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="screen-result" class="screen"></section>
+</main>
+
+<div class="sheet" id="sheet-bairro">
+  <div class="sheet-card">
+    <div class="sheet-nav">
+      <button id="sheet-cancelar">Cancelar</button>
+      <strong>Bairro</strong>
+      <button id="sheet-confirmar" disabled>Confirmar</button>
+    </div>
+    <div class="sheet-intro">
+      <h2>Qual bairro você mora?</h2>
+      <p>A disputa é por área de abrangência, não geral. Escolha o bairro para ver as vagas da sua área e a projeção com as suas notas.</p>
+    </div>
+    <div class="busca"><input type="search" id="sheet-busca" placeholder="Buscar bairro ou unidade" autocomplete="off"></div>
+    <div class="sheet-list" id="sheet-lista"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <h2 id="modal-title"></h2>
+    <p id="modal-text"></p>
+    <div class="modal-actions">
+      <button class="btn" id="modal-cancel">Cancelar</button>
+      <button class="btn btn-solid" id="modal-confirm">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span></span></div>
+
+<script>
+'use strict';
+
+const LS_KEY = 'acs-guama-simulados-v1';
+const TOTAL_PROVAS = 20;
+const CUT = 50;
+const META = 85;
+const TEMPO_PROVA = 3 * 60 * 60;
+const LETRAS = 'ABCDE';
+
+const VAGAS = [
+  { cod: '001', zona: 'Urbana', unidade: 'USF Maurício Ataíde', bairros: ['Patauateua', 'Maurício Ataíde', 'Mesquita', 'Umarizal', 'Apolônio de Miranda', 'Acácia', 'Marizalzinho'], imediatas: 4, reserva: 5 },
+  { cod: '002', zona: 'Urbana', unidade: 'USF Padre Alberto', bairros: ['Jardim América', 'Palmeiras', 'São Miguel Arcanjo', 'Vitória', 'Loteamento Fortaleza', 'Loteamento Village'], imediatas: 5, reserva: 5 },
+  { cod: '003', zona: 'Urbana', unidade: 'USF Antônio Pimentel', bairros: ['São Manoel', 'Vila Nova', 'Vila Sorriso', 'Castanheira'], imediatas: 1, reserva: 4 },
+  { cod: '004', zona: 'Urbana', unidade: 'USF Guilherme Antônio da Costa', bairros: ['Perpétuo Socorro'], imediatas: 0, reserva: 5 },
+  { cod: '005', zona: 'Urbana', unidade: 'USF Padre Ângelo Maria de Bernard', bairros: ['Padre Ângelo', 'Conquista', 'Industrial'], imediatas: 0, reserva: 7 },
+  { cod: '006', zona: 'Urbana', unidade: 'USF Vila França', bairros: ['Portelinha', "Olho D'água", 'Vila França', 'Moacir Neto', 'Nova Geração'], imediatas: 0, reserva: 7 },
+  { cod: '007', zona: 'Rural', unidade: 'USF Padre Giuseppe Maria Giambelli', bairros: ['Santa Rita de Barreira'], imediatas: 1, reserva: 0 },
+  { cod: '008', zona: 'Rural', unidade: 'USF Padre Giuseppe Maria Giambelli', bairros: ['São Luís'], imediatas: 1, reserva: 0 },
+  { cod: '009', zona: 'Rural', unidade: 'USF Padre Giuseppe Maria Giambelli', bairros: ['São João do Furo'], imediatas: 1, reserva: 0 },
+  { cod: '010', zona: 'Rural', unidade: 'USF Padre Giuseppe Maria Giambelli', bairros: ['São Miguelzinho'], imediatas: 0, reserva: 1 },
+  { cod: '011', zona: 'Rural', unidade: 'USF Padre Giuseppe Maria Giambelli', bairros: ['Santo Antônio'], imediatas: 0, reserva: 1 },
+  { cod: '012', zona: 'Rural', unidade: 'USF Padre Giuseppe Maria Giambelli', bairros: ['Acaripeteua'], imediatas: 0, reserva: 1 },
+  { cod: '013', zona: 'Rural', unidade: 'USF Padre Giuseppe Maria Giambelli', bairros: ['Matari', 'Acari', 'Vila dos Germanos'], imediatas: 0, reserva: 1 },
+  { cod: '014', zona: 'Rural', unidade: 'USF São Pedro do Crauateua', bairros: ['São Lucas', 'Bacuri'], imediatas: 1, reserva: 0 },
+  { cod: '015', zona: 'Rural', unidade: 'USF São Pedro do Crauateua', bairros: ['Ramal Boa Vista'], imediatas: 0, reserva: 1 },
+  { cod: '016', zona: 'Rural', unidade: 'USF São Pedro do Crauateua', bairros: ['Ladeira'], imediatas: 0, reserva: 1 },
+  { cod: '017', zona: 'Rural', unidade: 'USF São Pedro do Crauateua', bairros: ['Suassuí'], imediatas: 0, reserva: 1 },
+  { cod: '018', zona: 'Rural', unidade: 'USF Ajuaí', bairros: ['Ajuaí'], imediatas: 1, reserva: 0 },
+  { cod: '019', zona: 'Rural', unidade: 'USF Ajuaí', bairros: ['Pindobal', 'Ipanema', 'Santo Antônio do Crauateua'], imediatas: 1, reserva: 0 },
+  { cod: '020', zona: 'Rural', unidade: 'USF Ajuaí', bairros: ['São Raimundo do Crauateua'], imediatas: 0, reserva: 1 },
+  { cod: '021', zona: 'Rural', unidade: 'USF Ajuaí', bairros: ['Apeteua II'], imediatas: 0, reserva: 1 },
+  { cod: '022', zona: 'Rural', unidade: 'USF Ajuaí', bairros: ['Ajuaí (comunidade)'], imediatas: 0, reserva: 1 },
+  { cod: '023', zona: 'Rural', unidade: 'USF Ajuaí', bairros: ['São Miguelzinho (Ajuaí)'], imediatas: 0, reserva: 1 },
+  { cod: '024', zona: 'Rural', unidade: 'USF Cristo Rei', bairros: ['Rampa'], imediatas: 1, reserva: 0 },
+  { cod: '025', zona: 'Rural', unidade: 'USF Cristo Rei', bairros: ['Ariá'], imediatas: 0, reserva: 1 },
+  { cod: '026', zona: 'Rural', unidade: 'USF Cristo Rei', bairros: ['Espírito Santo'], imediatas: 0, reserva: 1 },
+  { cod: '027', zona: 'Rural', unidade: 'USF Cristo Rei', bairros: ['Fátima do Crauateua', 'Livramento'], imediatas: 0, reserva: 1 },
+  { cod: '028', zona: 'Rural', unidade: 'USF Cristo Rei', bairros: ['Santa Rita do Crauateua'], imediatas: 0, reserva: 1 },
+  { cod: '029', zona: 'Rural', unidade: 'USF Cristo Rei', bairros: ['Cristo Rei'], imediatas: 0, reserva: 1 },
+  { cod: '030', zona: 'Rural', unidade: 'USF Cristo Rei', bairros: ['Prainha', 'Jacarequara'], imediatas: 0, reserva: 1 },
+  { cod: '031', zona: 'Rural', unidade: 'USF Recreio', bairros: ['Camapú', 'Pirucaua'], imediatas: 1, reserva: 0 },
+  { cod: '032', zona: 'Rural', unidade: 'USF Recreio', bairros: ['Recreio'], imediatas: 0, reserva: 1 },
+  { cod: '033', zona: 'Rural', unidade: 'USF Recreio', bairros: ['Canta Galo'], imediatas: 0, reserva: 1 },
+  { cod: '034', zona: 'Rural', unidade: 'USF Recreio', bairros: ['Tabatinga'], imediatas: 0, reserva: 1 },
+  { cod: '035', zona: 'Rural', unidade: 'USF Recreio', bairros: ['Tatuai'], imediatas: 0, reserva: 1 },
+  { cod: '036', zona: 'Rural', unidade: 'USF Urucuriteua', bairros: ['Apuí'], imediatas: 0, reserva: 1 },
+  { cod: '037', zona: 'Rural', unidade: 'USF Urucuriteua', bairros: ['Urucuriteu'], imediatas: 0, reserva: 1 },
+  { cod: '038', zona: 'Rural', unidade: 'USF Urucuriteua', bairros: ['Cacau'], imediatas: 0, reserva: 1 },
+  { cod: '039', zona: 'Rural', unidade: 'USF Urucuriteua', bairros: ['Acaputeu'], imediatas: 0, reserva: 1 },
+  { cod: '040', zona: 'Rural', unidade: 'USF Bela Vista', bairros: ['Travessa Espírito Santo', 'Rio Branco'], imediatas: 0, reserva: 1 }
+];
+const BAIRROS = VAGAS.flatMap((a) => a.bairros.map((b) => ({ id: a.cod + ':' + b, nome: b, area: a })));
+BAIRROS.push({ id: 'outro', nome: 'Não encontrei meu bairro', area: null });
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad2 = (n) => String(n).padStart(2, '0');
+const mediaDe = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+
+let state = carregarEstado();
+let filtroAtual = 'all';
+let modalCallback = null;
+let modalCancelCallback = null;
+let toastTimer = null;
+
+function carregarEstado() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return { v: 1, results: {}, current: null, perfil: null };
+    const dados = JSON.parse(raw);
+    return {
+      v: 1,
+      results: dados && typeof dados.results === 'object' && dados.results ? dados.results : {},
+      current: dados && dados.current ? dados.current : null,
+      perfil: dados && dados.perfil ? dados.perfil : null
+    };
+  } catch (e) {
+    return { v: 1, results: {}, current: null, perfil: null };
+  }
+}
+
+function salvar() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+  } catch (e) {
+    toast('O navegador não permitiu salvar.');
+  }
+}
+
+function mulberry32(a) {
+  return function () {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function sortear(pool, n, semente) {
+  const rnd = mulberry32(semente);
+  const idx = pool.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx.slice(0, n).map((i) => pool[i]);
+}
+
+function questionario(id) {
+  const s = 7919 * id + 101;
+  const lp = sortear(BANK.lp, 10, s + 1).map((q) => ({ ...q, materia: 'LP', peso: 2 }));
+  const le = sortear(BANK.le, 10, s + 2).map((q) => ({ ...q, materia: 'LE', peso: 3 }));
+  const ce = sortear(BANK.ce, 10, s + 3).map((q) => ({ ...q, materia: 'CE', peso: 5 }));
+  return lp.concat(le, ce);
+}
+
+function metricas() {
+  const regs = Object.entries(state.results);
+  const n = regs.length;
+  const notas = regs.map(([, r]) => r.score);
+  const lp = regs.map(([, r]) => r.lp);
+  const le = regs.map(([, r]) => r.le);
+  const ce = regs.map(([, r]) => r.ce);
+  const acertos = regs.reduce((s, [, r]) => s + r.lpAcertos + r.leAcertos + r.ceAcertos, 0);
+  return {
+    n,
+    media: n ? mediaDe(notas) : 0,
+    melhor: n ? Math.max(...notas) : 0,
+    lp: n ? mediaDe(lp) : 0,
+    le: n ? mediaDe(le) : 0,
+    ce: n ? mediaDe(ce) : 0,
+    aproveitamento: n ? (acertos / (n * 30)) * 100 : 0
+  };
+}
+
+function areaDoPerfil() {
+  if (!state.perfil || state.perfil.id === 'outro') return null;
+  const entrada = BAIRROS.find((b) => b.id === state.perfil.id);
+  return entrada ? entrada.area : null;
+}
+
+function projecao() {
+  const area = areaDoPerfil();
+  const m = metricas();
+  const nota = Math.round(m.media);
+  if (!area) return { estado: 'sem-area', nota: 0, area: null, texto: 'Seu bairro não aparece no quadro do edital. Confira a unidade de referência no edital 001/2026.' };
+  if (!m.n) return { estado: 'sem-nota', nota: 0, area, texto: 'Faça um simulado para ver a projeção. Sem nota não há classificação.' };
+
+  let corte = null;
+  if (area.imediatas >= 4) corte = 70;
+  else if (area.imediatas >= 2) corte = 75;
+  else if (area.imediatas === 1) corte = 80;
+
+  let estado = 'fora';
+  if (corte !== null && nota >= corte) estado = 'imediata';
+  else if (nota >= CUT) estado = 'reserva';
+
+  let texto;
+  if (estado === 'imediata') texto = 'Média ' + nota + '. Acima do corte projetado de ' + corte + ' para uma área com ' + area.imediatas + (area.imediatas === 1 ? ' vaga imediata.' : ' vagas imediatas.');
+  else if (estado === 'reserva') texto = corte === null
+    ? 'Média ' + nota + '. Esta área não tem vaga imediata. Com 50 ou mais, você entra no cadastro de reserva.'
+    : 'Média ' + nota + '. Passa do corte de 50, mas fica abaixo de ' + corte + '. Entra no cadastro de reserva.';
+  else texto = 'Média ' + nota + '. Abaixo dos 50 pontos: eliminada no corte.';
+
+  return { estado, nota, corte, area, texto };
+}
+
+function rotuloProjecao(estado) {
+  return {
+    imediata: 'Vaga imediata projetada',
+    reserva: 'Cadastro de reserva',
+    fora: 'Fora do corte',
+    'sem-nota': 'Sem nota ainda',
+    'sem-area': 'Bairro fora do quadro'
+  }[estado];
+}
+
+function htmlVagas() {
+  const p = projecao();
+  const nome = state.perfil ? state.perfil.nome : 'Não escolhido';
+  const area = p.area;
+  return `<div class="vaga-linha"><span class="rot">Bairro</span><strong class="val">${esc(nome)}</strong></div>
+    <div class="vaga-linha"><span class="rot">Unidade e área</span><span class="val">${area ? esc(area.unidade) + ' · ' + area.cod : 'Não listada no edital'}</span></div>
+    ${area ? `<div class="vaga-numeros">
+      <div><b>${area.imediatas}</b><span>${area.imediatas === 1 ? 'vaga imediata' : 'vagas imediatas'}</span></div>
+      <div><b>${area.reserva}</b><span>cadastro de reserva</span></div>
+      <div><b>${p.nota || '—'}</b><span>sua média</span></div>
+    </div>` : ''}
+    <div class="projecao est-${p.estado}">
+      <div class="estado">${rotuloProjecao(p.estado)}</div>
+      <p>${p.texto}</p>
+    </div>`;
+}
+
+function linhasBairros(filtro, selecionado, classe) {
+  const termo = (filtro || '').trim().toLocaleLowerCase('pt-BR');
+  const itens = BAIRROS.filter((b) => {
+    if (!termo) return true;
+    const unidade = b.area ? b.area.unidade : '';
+    return b.nome.toLocaleLowerCase('pt-BR').includes(termo) ||
+      unidade.toLocaleLowerCase('pt-BR').includes(termo) ||
+      b.id.toLocaleLowerCase('pt-BR').includes(termo);
+  });
+  if (!itens.length) return '<p class="block-note">Nenhum bairro encontrado.</p>';
+  return itens.map((b) => `<button class="${classe}${selecionado === b.id ? ' sel atual' : ''}" data-id="${esc(b.id)}">
+    ${classe === 'bairro-op' ? '<span class="marca">✓</span>' : ''}
+    <span class="txt"><b>${esc(b.nome)}</b><span>${b.area ? esc(b.area.unidade) + ' · ' + esc(b.area.zona) + ' · ' + b.area.cod : 'Fora do quadro do edital'}</span></span>
+    ${classe === 'bairro-op' ? '<span class="cod">' + (b.area ? b.area.cod : '—') + '</span>' : '<span class="v">' + (b.area ? b.area.imediatas + ' im. · ' + b.area.reserva + ' CR' : '—') + '</span><span class="seta">›</span>'}
+  </button>`).join('');
+}
+
+function atualizarNav() {
+  $('#drawer-bairro').textContent = state.perfil ? state.perfil.nome : 'Sem bairro';
+}
+
+function irPara(tela) {
+  $$('.screen').forEach((s) => s.classList.toggle('active', s.id === 'screen-' + tela));
+  $('#btn-menu').style.display = (tela === 'home' || tela === 'vagas') ? 'grid' : 'none';
+  atualizarNav();
+  $$('.drawer-item').forEach((b) => {
+    const alvo = b.dataset.ir;
+    b.classList.toggle('ativo', alvo === tela || ((tela === 'exam' || tela === 'result') && alvo === 'home'));
+  });
+  window.scrollTo(0, 0);
+}
+
+function pausarEIr(tela) {
+  if (state.current) {
+    state.current.indice = indiceAtual;
+    pararTimer();
+  }
+  salvar();
+  irPara(tela);
+  if (tela === 'home') renderHome();
+  if (tela === 'vagas') renderVagasTela();
+}
+
+function abrirDrawer() {
+  $('#drawer').classList.add('open');
+  $('#drawer-overlay').classList.add('open');
+}
+
+function fecharDrawer() {
+  $('#drawer').classList.remove('open');
+  $('#drawer-overlay').classList.remove('open');
+}
+
+let selecaoTemp = null;
+
+function abrirSeletor(primeiraVez) {
+  selecaoTemp = state.perfil ? state.perfil.id : null;
+  $('#sheet-cancelar').classList.toggle('oculto', !!primeiraVez);
+  $('#sheet-busca').value = '';
+  $('#sheet-confirmar').disabled = !selecaoTemp;
+  $('#sheet-lista').innerHTML = linhasBairros('', selecaoTemp, 'bairro-op');
+  $('#sheet-bairro').classList.add('open');
+}
+
+function fecharSeletor() {
+  $('#sheet-bairro').classList.remove('open');
+}
+
+function confirmarBairro() {
+  if (!selecaoTemp) return;
+  const b = BAIRROS.find((x) => x.id === selecaoTemp);
+  if (!b) return;
+  state.perfil = { id: b.id, nome: b.nome };
+  salvar();
+  fecharSeletor();
+  renderHome();
+  if ($('#screen-vagas').classList.contains('active')) renderVagasTela();
+  toast('Bairro: ' + b.nome);
+}
+
+function renderVagasHome() {
+  $('#vagas-home').innerHTML = htmlVagas();
+}
+
+function renderVagasTela() {
+  $('#vagas-detalhe').innerHTML = htmlVagas();
+  $('#lista-bairros').innerHTML = linhasBairros($('#busca-bairro').value, state.perfil ? state.perfil.id : null, 'bairro-linha');
+}
+
+function abrirModal({ titulo, texto, confirmar = 'Confirmar', cancelar = 'Cancelar', perigo = false, aoConfirmar, aoCancelar }) {
+  $('#modal-title').textContent = titulo;
+  $('#modal-text').innerHTML = texto;
+  $('#modal-confirm').textContent = confirmar;
+  $('#modal-cancel').textContent = cancelar;
+  $('#modal-confirm').className = 'btn' + (perigo ? '' : ' btn-solid');
+  modalCallback = aoConfirmar || null;
+  modalCancelCallback = aoCancelar || null;
+  $('#modal').classList.add('open');
+}
+
+function fecharModal() {
+  $('#modal').classList.remove('open');
+  modalCallback = null;
+  modalCancelCallback = null;
+}
+
+function toast(msg) {
+  const el = $('#toast');
+  el.querySelector('span').textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function renderRegister() {
+  const m = metricas();
+  const pct = Math.round((m.n / TOTAL_PROVAS) * 100);
+  const itens = [
+    { k: 'Simulados no índice', v: TOTAL_PROVAS, f: '30 questões cada' },
+    { k: 'Concluídos', v: m.n + '<small>/20</small>', f: pct + '% do índice' },
+    { k: 'Nota geral', v: (m.n ? Math.round(m.media) : 0) + '<small>/100</small>', f: m.n ? 'média de ' + m.n + (m.n === 1 ? ' prova' : ' provas') : 'sem provas' },
+    { k: 'Melhor nota', v: (m.n ? m.melhor : 0) + '<small>/100</small>', f: m.n ? 'corte 50 · meta 85' : '—' }
+  ];
+  $('#register').innerHTML = itens.map((i) => `<div><div class="k mono">${i.k}</div><div class="v">${i.v}</div><div class="f">${i.f}</div></div>`).join('');
+}
+
+function renderBars() {
+  const m = metricas();
+  const linhas = [
+    { nome: 'Língua Portuguesa', pts: m.lp, max: 20 },
+    { nome: 'Legislação Específica', pts: m.le, max: 30 },
+    { nome: 'Conhecimentos Específicos', pts: m.ce, max: 50 }
+  ];
+  $('#bars').innerHTML = linhas.map((l, i) => {
+    const pct = m.n ? Math.round((l.pts / l.max) * 100) : 0;
+    const pontos = m.n ? l.pts.toFixed(1).replace('.', ',') : '0';
+    return `<div class="bar-row">
+      <span class="idx">${pad2(i + 1)}</span>
+      <span class="name">${l.nome}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <span class="bar-val">${pct}% <small>${pontos}/${l.max}</small></span>
+    </div>`;
+  }).join('');
+}
+
+function renderHome() {
+  const m = metricas();
+  $('#ring-value').textContent = m.n ? Math.round(m.media) : 0;
+  $('#ring-sub').textContent = m.n ? 'média de ' + m.n + (m.n === 1 ? ' prova' : ' provas') : 'nenhuma prova';
+  atualizarNav();
+  renderRegister();
+  renderVagasHome();
+  renderBars();
+  renderLedger();
+}
+
+function renderLedger() {
+  let html = '';
+  for (let i = 1; i <= TOTAL_PROVAS; i++) {
+    const r = state.results[i];
+    const rodando = state.current && state.current.provaId === i;
+    const feito = !!r;
+    if (filtroAtual === 'pending' && (feito || rodando)) continue;
+    if (filtroAtual === 'done' && !feito) continue;
+
+    let status, score, acao;
+    if (rodando) {
+      status = '<span class="status run">Em andamento</span>';
+      score = '<span class="score none">retomar</span>';
+      acao = 'Continuar prova';
+    } else if (feito) {
+      status = r.score >= CUT
+        ? '<span class="status ok">Concluída</span>'
+        : '<span class="status bad">Abaixo do corte</span>';
+      score = `<span class="score">${r.score}/100</span>`;
+      acao = 'Ver resultado';
+    } else {
+      status = '<span class="status">Pendente</span>';
+      score = '<span class="score none">30 Q</span>';
+      acao = 'Iniciar prova';
+    }
+
+    html += `<article class="exam-row${feito ? ' done' : ''}" data-id="${i}" tabindex="0" role="button" aria-label="Simulado ${pad2(i)}: ${acao}">
+      <span class="num">${pad2(i)}</span>
+      <div><h3>Simulado ${pad2(i)}</h3><div class="meta">LP 10 · LE 10 · CE 10</div></div>
+      ${status}
+      ${score}
+      <span class="arrow">→</span>
+    </article>`;
+  }
+  $('#ledger').innerHTML = html || '<p class="block-note">Nenhum simulado neste filtro.</p>';
+}
+
+$('#filters').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('button[data-filter]');
+  if (!btn) return;
+  filtroAtual = btn.dataset.filter;
+  $$('#filters button').forEach((b) => b.classList.toggle('active', b === btn));
+  renderLedger();
+});
+
+function abrirLinha(linha) {
+  abrirSimulado(Number(linha.dataset.id));
+}
+
+$('#ledger').addEventListener('click', (ev) => {
+  const linha = ev.target.closest('.exam-row');
+  if (linha) abrirLinha(linha);
+});
+
+$('#ledger').addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Enter' && ev.key !== ' ') return;
+  const linha = ev.target.closest('.exam-row');
+  if (!linha) return;
+  ev.preventDefault();
+  abrirLinha(linha);
+});
+
+$('#btn-menu').addEventListener('click', abrirDrawer);
+$('#drawer-overlay').addEventListener('click', fecharDrawer);
+$('#drawer-fechar').addEventListener('click', fecharDrawer);
+$('#drawer').addEventListener('click', (ev) => {
+  const item = ev.target.closest('.drawer-item');
+  if (!item) return;
+  fecharDrawer();
+  const destino = item.dataset.ir;
+  if (destino === 'trocar') abrirSeletor(false);
+  else if (destino === 'home') pausarEIr('home');
+  else if (destino === 'vagas') pausarEIr('vagas');
+});
+
+$('#btn-trocar-bairro').addEventListener('click', () => abrirSeletor(false));
+$('#sheet-cancelar').addEventListener('click', fecharSeletor);
+$('#sheet-confirmar').addEventListener('click', confirmarBairro);
+$('#sheet-busca').addEventListener('input', (ev) => {
+  $('#sheet-lista').innerHTML = linhasBairros(ev.target.value, selecaoTemp, 'bairro-op');
+});
+$('#sheet-lista').addEventListener('click', (ev) => {
+  const op = ev.target.closest('.bairro-op');
+  if (!op) return;
+  selecaoTemp = op.dataset.id;
+  $('#sheet-confirmar').disabled = false;
+  $$('.bairro-op', $('#sheet-lista')).forEach((x) => x.classList.toggle('sel', x === op));
+});
+
+$('#busca-bairro').addEventListener('input', (ev) => {
+  $('#lista-bairros').innerHTML = linhasBairros(ev.target.value, state.perfil ? state.perfil.id : null, 'bairro-linha');
+});
+$('#lista-bairros').addEventListener('click', (ev) => {
+  const linha = ev.target.closest('.bairro-linha');
+  if (!linha) return;
+  const b = BAIRROS.find((x) => x.id === linha.dataset.id);
+  if (!b) return;
+  state.perfil = { id: b.id, nome: b.nome };
+  salvar();
+  renderVagasTela();
+  renderHome();
+  toast('Bairro: ' + b.nome);
+});
+
+$('#modal-cancel').addEventListener('click', () => {
+  const cb = modalCancelCallback;
+  fecharModal();
+  if (cb) cb();
+});
+$('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal') fecharModal(); });
+$('#modal-confirm').addEventListener('click', () => {
+  const cb = modalCallback;
+  fecharModal();
+  if (cb) cb();
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && $('#modal').classList.contains('open')) fecharModal();
+});
+
+const BANK = {
+lp: [
+{q:"Anotar o que se vê é metade do trabalho. A outra metade é anotar o que se ouviu — e ouvir, na visita domiciliar, é uma técnica, não um acidente de percurso.\n\nA ideia central do trecho é:",o:["o registro escrito dispensa atenção quando o profissional tem boa memória","o registro do que foi escutado integra o trabalho técnico e não é acessório","a visita deve ser rápida para não constranger a família","ouvir é habilidade inata, que não se aprende","o ACS deve registrar só os dados objetivos da visita"],a:1,e:"O trecho opõe 'metade' a 'metade' e chama ouvir de técnica: escutar e registrar é parte do método, não detalhe."},
+{q:"Use máscara ao entrar na casa. Abra as janelas. Volte na quinta-feira.\n\nPredomina no trecho a função da linguagem:",o:["referencial","emotiva","conativa","fática","metalinguística"],a:2,e:"Imperativos dirigidos ao interlocutor marcam a função conativa (apelativa): o texto quer provocar uma conduta."},
+{q:"Ele leu o SUS inteiro antes da prova.\n\nA figura de linguagem presente é:",o:["hipérbole","eufemismo","antítese","metonímia","prosopopeia"],a:3,e:"'O SUS inteiro' substitui o conteúdo da instituição pelo nome dela: metonímia por proximidade, não exagero."},
+{q:"Assinale a alternativa em que o uso da crase está correto.",o:["Entreguei o relatório a enfermeira da equipe.","Refiro-me àquela situação identificada na visita.","Vou a Bahia na próxima semana.","Assistimos a peça sobre hanseníase.","Voltarei a casa ainda hoje, depois da reunião."],a:1,e:"A + aquela = àquela. Nas demais: 'à enfermeira', 'à Bahia', 'à peça'; 'casa' própria não leva artigo."},
+{q:"____ cinco anos que trabalho na mesma microárea.\n\nA forma que preenche corretamente a lacuna é:",o:["Fazem","Faz","Hão","Haviam","Existem"],a:1,e:"'Fazer' indicando tempo decorrido é impessoal: usa-se sempre o singular 'Faz cinco anos'."},
+{q:"Assistimos ____ treinamento sobre busca ativa de tuberculose.",o:["o","ao","no","pelo","a"],a:1,e:"Assistir no sentido de ver/presenciar é VTI e pede a preposição a: 'assistimos ao treinamento'."},
+{q:"De acordo com a norma-padrão, a colocação pronominal está correta em:",o:["Me avise quando chegar o resultado.","Nunca se deve administrar medicamento sem prescrição.","Não diga-me isso na frente da família.","Sempre lembrarei-me daquele caso.","Em se tratando de sigilo, tudo se pode revelar."],a:1,e:"Palavra negativa ('nunca') atrai o pronome: próclise obrigatória. No início do período, o correto é 'Avise-me'."},
+{q:"A visita foi breve, ____ identificou o risco de queda na escada.\n\nA conjunção que mantém a coerência é:",o:["portanto","entretanto","porque","embora","pois"],a:1,e:"Há contraste entre 'breve' e a identificação do risco: 'entretanto'. 'Embora' exigiria subjuntivo."},
+{q:"Sobre a frase 'Nós vai à unidade amanhã', é correto afirmar:",o:["é erro grave, sinal de falta de capacidade linguística","é variante da norma popular, com lógica própria: adequada no informal, inadequada em texto formal","é construção sem qualquer regularidade gramatical","deve ser corrigida até na fala espontânea","é exemplo de variação histórica da língua"],a:1,e:"Variação linguística tem regularidade própria; o critério normativo é a adequação ao contexto, não o preconceito."},
+{q:"Um texto que ensina passo a passo a preparar a solução de reidratação oral organiza-se predominantemente como:",o:["narrativo","descritivo","dissertativo-argumentativo","injuntivo","dialogal"],a:3,e:"Texto de instruções, bula, manual e protocolo são do tipo injuntivo: orientam uma ação."},
+{q:"Ao mapear a área, o ACS não desenha ruas: desenha relações. Onde antes havia só o número de uma casa, passa a haver a história de quem mora, trabalha e adoece.\n\nA ideia central é:",o:["o mapa deve conter apenas vias e números","o ACS deve evitar contato com os moradores","mapear é produzir conhecimento social sobre o território","o cadastramento é tarefa dispensável na Atenção Básica","a doença depende somente da qualidade da moradia"],a:2,e:"O trecho define mapeamento como produção de conhecimento sobre relações e histórias do território."},
+{q:"A visita domiciliar mensal atualiza o cadastro e aproxima a equipe da família.\n\nDe acordo com o texto, é correto afirmar que:",o:["a visita mensal é instrumento de atualização cadastral e de vínculo","a visita mensal resolve todos os problemas da família","o cadastro deve ser refeito anualmente","a equipe não precisa conhecer a família","a atualização do cadastro independe da visita"],a:0,e:"As demais extrapolam ou contradizem o texto: ele fala em atualização e aproximação, não em resolução total."},
+{q:"No trecho 'O ACS é a ponte entre a unidade e a comunidade', a palavra 'ponte' é usada em sentido:",o:["literal e denotativo","figurado, indicando ligação e mediação","jurídico, indicando subordinação","histórico, indicando origem","pejorativo, indicando fragilidade"],a:1,e:"'Ponte' é metáfora: no contexto, significa ligação e mediação entre a equipe e o território."},
+{q:"A equipe conhecia o dado, ____ não agiu sobre ele.\n\nA conjunção que preenche a lacuna é:",o:["mas","porquanto","assim","portanto","já que"],a:0,e:"O segundo período contraria a expectativa criada pelo primeiro: relação de oposição, marcada por 'mas'."},
+{q:"O caso foi notificado ____ havia risco de disseminação.\n\nA conjunção adequada é:",o:["embora","portanto","porque","contudo","a fim de que"],a:2,e:"O trecho estabelece causa: 'porque havia risco'. 'Portanto' indicaria consequência e 'embora', concessão."},
+{q:"Houve chuva forte; ____, o acesso à comunidade ficou prejudicado.\n\nA conjunção que estabelece a relação correta é:",o:["entretanto","portanto","porquanto","embora","se"],a:1,e:"A segunda oração é consequência da primeira: 'portanto' (conclusão)."},
+{q:"____ houver sinais de alarme, encaminhe imediatamente.\n\nA conjunção que preenche a lacuna é:",o:["Se","Porém","Assim","Porquanto","Portanto"],a:0,e:"A oração estabelece condição: 'Se houver sinais de alarme...'."},
+{q:"Em 'Estudou muito; passou, pois', a palavra 'pois' exerce valor de:",o:["explicação, por vir antes do verbo","conclusão, por vir depois do verbo","oposição","condição","finalidade"],a:1,e:"A posição decide: antes do verbo, 'pois' é explicativo/causal; depois do verbo, é conclusivo."},
+{q:"No trecho 'O ACS identificou o risco e o comunicou à equipe', o pronome 'o' retoma:",o:["o ACS","a equipe","o risco","a visita","o comunicado"],a:2,e:"É anáfora: o pronome objeto retoma o termo anterior 'o risco'."},
+{q:"Texto que narra uma visita domiciliar, com personagens, tempo, espaço e sequência de fatos, predomina como tipo:",o:["narrativo","descritivo","dissertativo","injuntivo","dialogal"],a:0,e:"Presença de personagens, tempo, espaço e ação encadeada define o tipo narrativo."},
+{q:"'Casa de alvenaria, duas janelas, piso de cimento, cheiro de mofo.' Predomina o tipo:",o:["narrativo","descritivo","dissertativo-argumentativo","injuntivo","expositivo"],a:1,e:"Adjetivos, enumeração de características e percepções sensoriais caracterizam a descrição."},
+{q:"Um texto que defende a tese de que a educação popular fortalece o SUS, apresentando argumentos, é:",o:["narrativo","descritivo","dissertativo-argumentativo","injuntivo","dialogal"],a:2,e:"Há tese e defesa com argumentos: tipo dissertativo-argumentativo."},
+{q:"A bula de um medicamento, quanto ao predomínio do tipo textual, é:",o:["narrativa","descritiva","dissertativa","injuntiva","dialogal"],a:3,e:"A bula orienta o uso (posologia): tipo injuntivo, embora possa misturar descrição e exposição."},
+{q:"'A pressão arterial da paciente era de 140/90 mmHg.' A função da linguagem predominante é:",o:["referencial","emotiva","conativa","fática","poética"],a:0,e:"Informação objetiva sobre um referente, em terceira pessoa: função referencial/denotativa."},
+{q:"'Que dia difícil aquele na microárea!' A função da linguagem predominante é:",o:["referencial","emotiva","conativa","metalinguística","fática"],a:1,e:"O foco é o estado do emissor, marcado por exclamação e subjetividade: função emotiva."},
+{q:"'Neste texto, o termo adscrição significa o vínculo entre a população e a equipe.' A função predominante é:",o:["referencial","conativa","fática","poética","metalinguística"],a:4,e:"O texto fala sobre a própria língua e explica um termo: função metalinguística."},
+{q:"'Alô, você me ouve?' A função da linguagem em destaque é:",o:["emotiva","fática","referencial","conativa","poética"],a:1,e:"A mensagem serve para testar o canal de comunicação: função fática."},
+{q:"'O território é um livro aberto para quem sabe ler.' A figura de linguagem é:",o:["metáfora","metonímia","hipérbole","eufemismo","ironia"],a:0,e:"Comparação implícita (território = livro), sem conectivo comparativo: metáfora."},
+{q:"'Esperei uma eternidade pelo resultado do exame.' A figura é:",o:["metonímia","hipérbole","antítese","litote","catacrese"],a:1,e:"Exagero deliberado do tempo de espera: hipérbole."},
+{q:"'O senhor nos deixou ontem à noite.' A figura de linguagem é:",o:["prosopopeia","hipérbole","eufemismo","paradoxo","gradação"],a:2,e:"Suavização de uma notícia dolorosa: eufemismo."},
+{q:"'O sino da igreja chamava a comunidade para a reunião.' A figura é:",o:["metáfora","metonímia","antítese","prosopopeia","sínedoque"],a:3,e:"Atribuição de ação humana (chamar) a objeto inanimado: prosopopeia/personificação."},
+{q:"'Silêncio ensurdecedor.' A figura de linguagem é:",o:["eufemismo","litote","ironia","parônimo","oxímoro"],a:4,e:"Termos que se excluem na mesma expressão: paradoxo/oxímoro."},
+{q:"'Que ótimo — perdi o cartão de convocação.' A figura de linguagem é:",o:["antítese","ironia","eufemismo","hipérbole","metáfora"],a:1,e:"Diz-se o contrário do que se quer dizer, com finalidade crítica: ironia."},
+{q:"'Li Machado de Assis antes da prova.' A figura de linguagem é:",o:["metáfora","metonímia","comparação","prosopopeia","hipérbole"],a:1,e:"O autor é substituído por sua obra: metonímia."},
+{q:"A nova norma precisa ser ____ antes de entrar em vigor.\n\nA palavra correta é:",o:["ratificada","retificada","ratificada e retificada","rectificada","ratificante"],a:0,e:"Ratificar é confirmar; retificar é corrigir. O contexto pede confirmação da norma."},
+{q:"O agente entregou a ____ do caso ao supervisor.\n\nA palavra correta é:",o:["discrição","descrição","descriminção","discriminação","descreição"],a:1,e:"Descrição é o ato de descrever; discrição é reserva no comportamento."},
+{q:"O risco é ____: a tempestade deve chegar em horas.\n\nA palavra correta é:",o:["eminente","eminente e iminente","iminente","eminenente","imanente"],a:2,e:"Iminente é o que está prestes a ocorrer; eminente é ilustre."},
+{q:"A ____ de treinamento começou às oito horas.\n\nA palavra correta é:",o:["cessão","sessão","seção","secção","cessão e seção"],a:1,e:"Sessão é reunião; cessão é ato de ceder; seção é divisão."},
+{q:"Em 'mandioca' (PA) e 'macaxeira' (NE), temos variação:",o:["diatópica","diastrática","diafásica","diamésica","histórica"],a:0,e:"Variação geográfica/regionais: diatópica."},
+{q:"A mudança de 'vossa mercê' para 'você' é exemplo de variação:",o:["diatópica","diafásica","diamésica","histórica","diastrática"],a:3,e:"Variação diacrônica/histórica: mudança da língua ao longo do tempo."},
+{q:"Sobre variedades linguísticas não padrão, a afirmação correta é:",o:["são erros que devem ser corrigidos em toda situação","têm lógica própria e são adequadas ao seu contexto de uso","não obedecem a regra alguma","devem ser evitadas na fala espontânea","são próprias apenas de povos sem escolaridade"],a:1,e:"A adequação é o critério: não existe variedade errada, existe uso inadequado à situação."},
+{q:"O uso de 'nós vai' entre amigos, em conversa informal, é:",o:["erro que exige correção imediata","exemplo de variação histórica","adequato ao contexto informal e inadequado em ofício","inaceitável em qualquer registro","sinal de analfabetismo"],a:2,e:"O mesmo enunciado pode ser legítimo no informal e inadequado em texto formal."},
+{q:"Em 'Muito cedo', a palavra 'muito' é:",o:["advérbio","adjetivo","substantivo","conjunção","preposição"],a:0,e:"Modifica o advérbio 'cedo' e é invariável: advérbio."},
+{q:"A palavra 'entardecer' é formada por derivação:",o:["prefixal","parassintética","sufixal","regressiva","imprópria"],a:1,e:"Prefixo + sufixo simultâneos, sem forma intermediária: parassintética."},
+{q:"A palavra 'infelizmente' é formada por derivação:",o:["parassintética","regressiva","prefixal e sufixal","imprópria","por composição"],a:2,e:"Como 'infeliz' existe, há prefixo e sufixo em etapas distintas: derivação prefixal e sufixal."},
+{q:"'Planalto' (plano + alto, com perda de fonema) é exemplo de composição por:",o:["justaposição","aglutinação","derivação prefixal","derivação regressiva","hibridismo"],a:1,e:"Na aglutinação há perda de elemento na junção; na justaposição, não."},
+{q:"O plural correto de 'pé-de-moleque' é:",o:["pés-de-moleque","pés-de-moleques","pé-de-moleques","pés-dos-moleques","pé-de-moleque"],a:0,e:"Quando o segundo termo especifica o primeiro, só o núcleo vai ao plural."},
+{q:"Sobre o pronome relativo 'cujo', é correto afirmar:",o:["indica lugar e pode vir seguido de artigo","indica posse e nunca é seguido de artigo","é sinônimo de 'onde' em qualquer contexto","só se usa com pessoas","sempre exige preposição antes"],a:1,e:"'Cujo' exprime posse: 'o paciente cujo exame...'. Nunca 'cujo o exame'."},
+{q:"Para indicar algo próximo do interlocutor, usa-se o demonstrativo:",o:["este","esse","aquele","aquilo","tal"],a:1,e:"'Este' é próximo do emissor; 'esse', do receptor; 'aquele', distante de ambos."},
+{q:"Na frase 'Nunca se deve administrar medicamento sem prescrição', a próclise é obrigatória porque:",o:["há palavra negativa atrativa","o verbo está no futuro","o sujeito está posposto","há vocativo","o período é interrogativo"],a:0,e:"Palavras negativas (nunca, não, nada) atraem o pronome átono para antes do verbo."},
+{q:"No início de um período, a forma correta é:",o:["Me avise quando chegar.","Avise-me quando chegar.","Avisando-me quando chegar.","Que me avise quando chegar.","Se me avise quando chegar."],a:1,e:"Início de período não tem palavra atrativa: regra geral é ênclise."},
+{q:"Em 'Far-se-á a avaliação', o pronome está em mesóclise porque:",o:["há palavra negativa","o verbo está no futuro do presente e não há atrativo","o texto é informal","o sujeito é oculto","o verbo está no imperativo"],a:1,e:"Mesóclise ocorre com futuro do presente/pretérito sem palavra atrativa."},
+{q:"Em 'Havia muitos problemas no cadastro', 'muitos problemas' é:",o:["sujeito","objeto direto","objeto indireto","aposto","adjunto adnominal"],a:1,e:"'Haver' é impessoal: o termo que vem depois é objeto direto, e o verbo fica no singular."},
+{q:"Em 'Vendem-se casas', o 'se' é:",o:["partícula apassivadora","índice de indeterminação do sujeito","pronome reflexivo","pronome recíproco","conjunção"],a:0,e:"Há sujeito paciente ('casas'): o 'se' apassiva o verbo, que concorda com ele."},
+{q:"Em 'Faz dez anos que atuo na área', o verbo 'faz' é:",o:["pessoal e concorda com 'anos'","impessoal, sempre no singular","verbo auxiliar","verbos de ligação","intransitivo com sujeito indeterminado"],a:1,e:"Tempo decorrido pede 'fazer' impessoal: 'Faz dez anos'."},
+{q:"Em 'Mais de um agente faltou à reunião', a concordância verbal correta é:",o:["faltaram","faltou","faltarão","faltam","faltasse"],a:1,e:"'Mais de um' exige singular, salvo se houver reciprocidade."},
+{q:"Em 'Ele foi um dos que mais lutaram pela equipe', o verbo concorda com:",o:["Ele","um","que (retomando 'dos')","a equipe","lutaram por extensão livre"],a:2,e:"'Um dos que' atrai o plural: o verbo concorda com o especificador 'dos'."},
+{q:"Em 'Seguem anexas as fichas', a forma 'anexas' concorda com:",o:["fichas","anexo","seguem","o sujeito oculto","não há concordância"],a:0,e:"'Anexo' é adjetivo e varia: 'anexas' concorda com 'as fichas'."},
+{q:"Em 'Ela está meio cansada', a palavra 'meio' é:",o:["numeral, variável","advérbio, invariável","adjetivo, variável","substantivo","pronome"],a:1,e:"Com valor de 'um pouco', 'meio' é advérbio e não se flexiona."},
+{q:"Em 'Há bastantes motivos para rever o cadastro', 'bastante' é:",o:["advérbio, invariável","adjetivo, variável","substantivo","preposição","conjunção"],a:1,e:"Antes de substantivo, 'bastante' é adjetivo e concorda: 'bastantes motivos'."},
+{q:"Em 'Assistimos ao treinamento', a regência de 'assistir' indica:",o:["ver/presenciar, com preposição a","ajudar, sem preposição","caber, com preposição em","ouvir, com preposição de","chegar, com preposição a"],a:0,e:"Assistir no sentido de presenciar pede a preposição a: 'assistimos ao treinamento'."},
+{q:"Em 'Aspira ao cargo de ACS', o verbo 'aspirar' pede:",o:["sem preposição","a","de","com","em"],a:1,e:"Aspirar no sentido de desejar é VTI com 'a'. Cheirar é uso transitivo direto."},
+{q:"Em 'Isso implica mudanças na rotina', o verbo 'implicar':",o:["pede preposição a","pede preposição com","não pede preposição","pede preposição de","pede preposição em"],a:2,e:"Implicar no sentido de acarretar é VTD: 'implica mudanças'."},
+{q:"Prefiro estudar ____ trabalhar.\n\nA preposição correta é:",o:["de","com","por","a","do"],a:3,e:"'Preferir' pede 'a': 'prefiro estudar a trabalhar'. Nunca 'mais que'."},
+{q:"Obedece ____ normas da unidade.\n\nA forma correta é:",o:["as","às","aos","pelas","das"],a:1,e:"Obedecer pede preposição a; como 'normas' admite artigo, ocorre crase: 'às normas'."},
+{q:"Em 'O agente, visitou a família', o erro de pontuação está:",o:["na vírgula entre sujeito e verbo","na ausência de vírgula após 'agente'","no ponto final","na ausência de dois-pontos","na vírgula após 'família'"],a:0,e:"Não se usa vírgula entre sujeito e verbo, mesmo que o sujeito seja longo."},
+{q:"Em 'Candidato, leia o edital', a vírgula marca:",o:["aposto","vocativo","adjunto adverbial deslocado","oração explicativa","enumeração"],a:1,e:"Vocativo é sempre isolado por vírgula."},
+{q:"Em 'São Miguel do Guamá, cidade do Pará, sede do certame', o trecho entre vírgulas é:",o:["vocativo","adjunto adverbial","aposto explicativo","objeto direto","oração restritiva"],a:2,e:"'cidade do Pará' explica e retoma o substantivo: aposto explicativo entre vírgulas."},
+{q:"Em 'Encaminhe o caso ao setor responsável: a vigilância epidemiológica', os dois-pontos introduzem:",o:["uma consequência","uma enumeração","uma citação","uma explicação","uma oposição"],a:3,e:"Dois-pontos introduzem explicação/esclarecimento do que foi dito antes."},
+{q:"A ____ de vacinas para a unidade foi autorizada.\n\nA palavra correta é:",o:["cessão","sessão","seção","sessão e seção","cessão e seção"],a:0,e:"Cessão é o ato de ceder/transferir; sessão é reunião; seção é divisão."},
+{q:"O pedido de inscrição foi ____ por falta de documento.\n\nA palavra correta é:",o:["deferido","indeferido","diferido","deferente","diferente"],a:1,e:"Indeferir é negar o pedido; deferir é conceder; diferir é adiar ou discordar."},
+{q:"O ____ do cargo termina em 2027.\n\nA palavra correta é:",o:["mandado","mandato","mandamento","mandante","mandatário"],a:1,e:"Mandato é o período de exercício do cargo; mandado é ordem judicial."},
+{q:"Todas as palavras estão corretamente acentuadas em:",o:["médico, lâmpada, rápido","medico, lampada, rápido","médico, lampada, rapido","medico, lâmpada, rápido","médico, lâmpada, rapido"],a:0,e:"Proparoxítonas são sempre acentuadas: mé-di-co, lâm-pa-da, rá-pi-do."},
+{q:"São paroxítonas acentuadas corretamente:",o:["fácil, hífen, açúcar, tórax","facil, hifen, acucar, torax","fácil, hifen, açúcar, tórax","facil, hífen, açúcar, torax","fácil, hífen, acúcar, tórax"],a:4,e:"Paroxítonas terminadas em -l, -n, -r e -x recebem acento."},
+{q:"Recebem acento por serem hiatos com i ou u tônico:",o:["saúde, juízes, baú","saude, juizes, bau","saúde, juizes, baú","saude, juízes, bau","saude, juizes, bau"],a:0,e:"I/u tônicos sozinhos ou seguidos de s formam hiato e são acentuados."},
+{q:"De acordo com o Acordo Ortográfico, a palavra 'ideia':",o:["deve ser acentuada por ter ditongo aberto","não recebe acento, por ser paroxítona com ditongo","recebe acento diferencial","é proparoxítona","deve ser escrita 'idéia'"],a:1,e:"Ditongos abertos éi/éu/ói só são acentuados em oxítonas: 'ideia' fica sem acento."},
+{q:"Entreguei o relatório ____ enfermeira da equipe.\n\nA forma correta é:",o:["à","a","ao","aos","às"],a:0,e:"Encontrei ao médico → entreguei à enfermeira: preposição a + artigo a."},
+{q:"Refiro-me ____quela situação identificada na visita.\n\nA forma correta é:",o:["a","à","ao","às","aos"],a:1,e:"A + demonstrativo 'aquela' = àquela; há crase antes de pronomes demonstrativos."},
+{q:"Voltarei ____ casa ainda hoje, depois da reunião.\n\nA forma correta é:",o:["à","ao","a","às","na"],a:2,e:"'Casa' própria, sem determinante, não admite artigo: 'voltar a casa'."},
+{q:"'Canção do Exílio', de Gonçalves Dias, pertence à:",o:["1ª geração do Romantismo, de caráter indianista e nacionalista","2ª geração do Romantismo, marcada pelo 'mal do século'","3ª geração do Romantismo, condoreira","Realismo","Parnasianismo"],a:0,e:"Gonçalves Dias é o autor-chave da 1ª geração romântica, indianista."},
+{q:"O marco do Realismo no Brasil é:",o:["Suspiros Poéticos e Saudades (1836)","Memórias Póstumas de Brás Cubas (1881)","Semana de Arte Moderna (1922)","Os Sertões (1902)","Grande Sertão: Veredas (1956)"],a:1,e:"Memórias Póstumas de Brás Cubas (1881), de Machado de Assis, marca o Realismo."},
+{q:"'O Cortiço', de Aluísio Azevedo, é obra representativa do:",o:["Romantismo","Realismo","Naturalismo","Simbolismo","Concretismo"],a:2,e:"Determinismo, cientificismo e zoomorfização marcam o Naturalismo de Aluísio Azevedo."},
+{q:"O Manifesto Antropófago e a Semana de Arte Moderna (1922) ligam-se à:",o:["1ª fase do Modernismo, heroica e de ruptura","2ª fase do Modernismo, social","3ª fase do Modernismo","Pré-modernismo","Parnasianismo"],a:0,e:"A fase heroica (1922-1930) tem ruptura, humor e nacionalismo crítico."},
+{q:"'Vidas Secas', de Graciliano Ramos, é característica da:",o:["1ª fase do Modernismo","2ª fase do Modernismo, social e regional","3ª fase do Modernismo","Romantismo","Naturalismo"],a:1,e:"A 2ª fase (1930-1945) tem compromisso social e regionalismo."},
+{q:"'Grande Sertão: Veredas', de Guimarães Rosa, destaca-se pela:",o:["inovação linguística e pela 3ª fase do Modernismo","arte pela arte do Parnasianismo","musicalidade simbolista","indianismo da 1ª geração romântica","denúncia do Pré-modernismo"],a:0,e:"A 3ª fase (pós-45) inclui Guimarães Rosa, com renovação da linguagem."}
+],
+
+le: [
+{q:"A Administração Pública obedecerá aos princípios de:",o:["legalidade, impessoalidade, moralidade, publicidade e eficiência","legalidade, economicidade, moralidade, publicidade e eficácia","legalidade, impessoalidade, igualdade, publicidade e eficiência","limpeza, impessoalidade, moralidade, publicidade e eficiência","legalidade, impessoalidade, moralidade, transparência e eficácia"],a:0,e:"São os cinco princípios do art. 37, caput: LIMPE."},
+{q:"Segundo o art. 37, II, da CF, a investidura em cargo ou emprego público depende de:",o:["indicação do gestor municipal","aprovação prévia em concurso público de provas ou de provas e títulos","concurso de títulos exclusivamente","tempo de serviço comprovado","autorização do Conselho de Saúde"],a:1,e:"A regra constitucional é concurso público prévio, de provas ou de provas e títulos."},
+{q:"O prazo de validade do concurso público é de:",o:["um ano, prorrogável uma vez","dois anos, prorrogável uma vez por igual período","dois anos, sem prorrogação","quatro anos, prorrogável duas vezes","seis meses, prorrogável por seis meses"],a:1,e:"Art. 37, III: até dois anos, prorrogável uma vez por igual período."},
+{q:"É permitida a acumulação de cargos públicos, com compatibilidade de horário, em:",o:["dois cargos de professor; um de professor e outro técnico/científico; dois cargos privativos de profissional de saúde com profissão regulamentada","qualquer dois cargos desde que haja compatibilidade de horário","um cargo efetivo e um cargo comissionado, sem restrição","dois cargos de professor apenas","dois cargos de saúde, mesmo sem regulamentação da profissão"],a:0,e:"O art. 37, XVI, admite apenas as três hipóteses indicadas, sempre com compatibilidade de horário."},
+{q:"Nos termos do art. 37, § 4º, da CF, os atos de improbidade administrativa importam:",o:["apenas ressarcimento ao erário","perda do cargo e multa","suspensão dos direitos políticos, perda da função pública, indisponibilidade dos bens e ressarcimento ao erário","somente suspensão dos direitos políticos","inabilitação para concursos por cinco anos"],a:2,e:"Texto literal do § 4º, sem prejuízo da ação penal cabível."},
+{q:"A remuneração dos ocupantes de cargos públicos e o subsídio não poderão exceder:",o:["o maior salário do serviço público municipal","o subsídio mensal dos Ministros do STF","o teto do INSS","cinco salários mínimos","o valor pago ao Prefeito"],a:1,e:"Art. 37, § 8º: o limite é o subsídio mensal dos Ministros do STF."},
+{q:"Segundo o art. 196 da CF, a saúde é:",o:["direito de todos e dever do Estado, garantido por políticas que visem à redução do risco de doença e ao acesso universal e igualitário às ações e serviços para promoção, proteção e recuperação","direito dos contribuintes e dever do Estado, garantido por assistência hospitalar gratuita","dever da família, com apoio subsidiário do Estado","direito de todos, garantido exclusivamente por convênios com entidades filantrópicas","dever do Estado, com prioridade para as atividades curativas"],a:0,e:"É o texto literal do art. 196 — o mais cobrado de todos."},
+{q:"O art. 196 da CF se refere à promoção, proteção e:",o:["reabilitação da saúde","recuperação da saúde","manutenção da saúde","reforma da saúde","ampliação da saúde"],a:1,e:"A banca troca 'recuperação' por 'reabilitação' para derrubar o candidato: o texto diz recuperação."},
+{q:"Nos termos do art. 197 da CF, as ações e serviços de saúde são de relevância pública, cabendo ao Poder Público dispor sobre:",o:["execução, financiamento e controle","regulamentação, fiscalização e controle","planejamento, execução e fiscalização","regulamentação, execução e financiamento","fiscalização, execução e avaliação"],a:1,e:"Art. 197: regulamentação, fiscalização e controle — a banca costuma trocar 'fiscalização' por 'execução'."},
+{q:"São diretrizes do SUS previstas no art. 198 da CF:",o:["descentralização com direção única em cada esfera; atendimento integral com prioridade para as atividades preventivas; participação da comunidade","universalidade, integralidade e equidade","regionalização, hierarquização e resolutividade","legalidade, impessoalidade e publicidade","gratuidade, integralidade e descentralização"],a:0,e:"O art. 198 tem exatamente três diretrizes. Universalidade, integralidade e equidade são princípios da Lei 8.080/PNAB."},
+{q:"Sobre o art. 198 da CF, é correto afirmar que:",o:["universalidade é diretriz constitucional do SUS","a rede é regionalizada e hierarquizada, mas sem direção única","a universalidade não aparece como diretriz do art. 198, e sim como princípio da Lei 8.080","a participação da comunidade é facultativa","o atendimento integral dá prioridade às atividades curativas"],a:2,e:"Pegadinha clássica: universalidade é princípio da 8.080, não diretriz do art. 198."},
+{q:"Nos termos do art. 198, § 2º, da CF, os Estados e os Municípios aplicam, respectivamente, em ações e serviços públicos de saúde:",o:["15% e 12% da arrecadação de impostos","12% e 15% da arrecadação de impostos","10% e 10% da receita corrente líquida","20% e 15% da arrecadação de impostos","12% e 20% da receita corrente líquida"],a:1,e:"Estados: 12%; Municípios: 15%. A União segue a regra da EC 132/2023."},
+{q:"Conforme o edital, a EC 140/2026 vincula os aprovados para ACS ao regime de:",o:["contrato temporário","cargo efetivo","celetista com estágio probatório","terceirização","cargo comissionado"],a:1,e:"O edital aplica o art. 198, § 4º-B (EC 140/2026): vínculo estatutário efetivo."},
+{q:"Sobre a iniciativa privada no SUS (art. 199, § 1º), é correto afirmar que ela participa:",o:["de forma complementar, mediante contrato de direito público ou convênio, com preferência para entidades filantrópicas e sem fins lucrativos","de forma suplementar, sem preferência legal","de forma principal, sempre que a rede pública falhar","de forma substitutiva, dispensando contrato","de forma vedada, em qualquer hipótese"],a:0,e:"Palavra-chave: complementar. Preferência para filantrópicas e sem fins lucrativos."},
+{q:"É vedada a destinação de recursos públicos a auxílios ou subvenções a instituições privadas:",o:["filantrópicas","sem fins lucrativos","com fins lucrativos","convênias com o SUS","que atendam crianças"],a:2,e:"Art. 199, § 2º e art. 35 da Lei 8.080: vedação às instituições com fins lucrativos."},
+{q:"O art. 199, § 3º, da CF veda, salvo previsão legal, a participação:",o:["de entidades filantrópicas na gestão de unidades","direta ou indireta de empresas ou capitais estrangeiros na assistência à saúde no País","do município na execução de ações de vigilância","dos conselhos de saúde no controle social","da iniciativa privada em caráter complementar"],a:1,e:"Texto literal do § 3º: vedação a empresas/capitais estrangeiros, salvo casos previstos em lei."},
+{q:"Entre as competências do SUS (art. 200, CF), está:",o:["executar a formação de recursos humanos na área de saúde","ordenar a formação de recursos humanos na área de saúde","financiar exclusivamente a rede hospitalar","substituir o poder executivo na gestão de unidades","executar diretamente o saneamento básico"],a:1,e:"A banca cobra os verbos exatos: 'ordenar' a formação de RH, não 'executar'."},
+{q:"No art. 200 da CF, o SUS compete:",o:["participar da formulação da política e da execução das ações de saneamento básico","executar isoladamente as ações de saneamento básico","financiar obras de saneamento com recursos exclusivos","fiscalizar a política de saneamento sem participar da execução","ignorar o saneamento, por ser competência privativa do meio ambiente"],a:0,e:"O texto diz 'participar da formulação da política e da execução das ações de saneamento básico'."},
+{q:"Quanto ao meio ambiente, o art. 200 da CF atribui ao SUS competência para:",o:["executar a proteção do meio ambiente","controlar o meio ambiente de forma exclusiva","colaborar na proteção do meio ambiente, nele compreendido o do trabalho","tributar atividades ambientais","fiscalizar somente o meio ambiente do trabalho"],a:2,e:"O verbo é 'colaborar', e o texto inclui expressamente o meio ambiente do trabalho."},
+{q:"Compete ao SUS, nos termos do art. 200, II, da CF:",o:["executar apenas a vigilância sanitária","executar as ações de vigilância sanitária e epidemiológica, bem como as de saúde do trabalhador","ordenar a formação de recursos humanos","participar da produção de medicamentos exclusivamente","controlar o comércio de alimentos sem vigilância"],a:1,e:"Art. 200, II, texto literal."},
+{q:"Segundo o art. 2º da Lei 8.080/1990:",o:["a saúde é direito fundamental do ser humano, sendo dever do Estado garantir as condições indispensáveis ao seu pleno exercício","a saúde é direito de todos e dever exclusivo da família","o dever do Estado exclui o dever das pessoas e da sociedade","a saúde é bem de consumo, regulado pelo mercado","a saúde é direito apenas dos trabalhadores formais"],a:0,e:"Parágrafo único: o dever do Estado não exclui o das pessoas, da família, das empresas e da sociedade."},
+{q:"NÃO é fator determinante e condicionante da saúde segundo o art. 3º da Lei 8.080/1990:",o:["alimentação e moradia","saneamento básico e meio ambiente","assistência farmacêutica","renda e educação","transporte e lazer"],a:2,e:"Assistência farmacêutica integra o campo de atuação (art. 6º), não o rol do art. 3º."},
+{q:"O parágrafo único do art. 3º da Lei 8.080 associa à saúde a garantia de condições de:",o:["bem-estar físico, mental e social","crescimento econômico e industrial","lucro e eficiência","saúde apenas individual","segurança pública e ordem"],a:0,e:"Texto literal: 'bem-estar físico, mental e social'."},
+{q:"O SUS é constituído pelo conjunto de ações e serviços de saúde prestados por:",o:["órgãos e instituições públicas federais, estaduais e municipais, da Administração Direta e Indireta, e fundações mantidas pelo Poder Público","apenas hospitais públicos federais","somente unidades municipais da Administração Direta","empresas privadas contratadas, exclusivamente","consórcios de saúde sem participação pública"],a:0,e:"Art. 4º da Lei 8.080, texto literal."},
+{q:"São objetivos do SUS segundo o art. 5º da Lei 8.080:",o:["apenas a assistência hospitalar","a identificação e divulgação dos fatores condicionantes e determinantes da saúde, a formulação de política de saúde e a assistência às pessoas por meio de ações de promoção, proteção e recuperação","somente a formulação de normas","a arrecadação de contribuições","a fiscalização de convênios privados"],a:1,e:"O art. 5º traz três objetivos: identificar/divulgar determinantes, formular política e assistir com promoção/proteção/recuperação."},
+{q:"Integram o campo de atuação do SUS (art. 6º da Lei 8.080):",o:["vigilância sanitária, vigilância epidemiológica, saúde do trabalhador e assistência terapêutica integral, inclusive farmacêutica","apenas vigilância sanitária e epidemiológica","somente assistência hospitalar e ambulatorial","educação e saneamento, exclusivamente","fiscalização tributária e saúde do trabalhador"],a:0,e:"Art. 6º, I, com suas quatro alíneas."},
+{q:"A vigilância sanitária, nos termos do § 1º do art. 6º da Lei 8.080, é o conjunto de ações capazes de:",o:["conhecer, detectar ou prevenir mudanças nos fatores determinantes da saúde","eliminar, diminuir ou prevenir riscos à saúde e intervir nos problemas sanitários decorrentes do meio ambiente, da produção e circulação de bens e da prestação de serviços","recuperar e reabilitar trabalhadores","financiar serviços de saúde","ordenar a formação de profissionais"],a:1,e:"É a definição literal de vigilância sanitária; a definição de vigilância epidemiológica fala em conhecimento, detecção ou prevenção de mudanças nos fatores determinantes."},
+{q:"A vigilância epidemiológica, conforme o § 2º do art. 6º da Lei 8.080, visa:",o:["eliminar riscos à saúde no ambiente de trabalho","conhecer, detectar ou prevenir mudanças nos fatores determinantes e condicionantes da saúde, recomendando e adotando medidas de prevenção e controle","recuperar e reabilitar o trabalhador","controlar a circulação de bens e serviços","formar recursos humanos na área de saúde"],a:1,e:"Definição literal: conhecimento, detecção ou prevenção de mudanças + recomendar e adotar medidas."},
+{q:"A saúde do trabalhador, no § 3º do art. 6º da Lei 8.080, compreende ações de:",o:["promoção e proteção da saúde dos trabalhadores, além de recuperação e reabilitação dos submetidos a riscos e agravos do processo de trabalho","apenas recuperação de trabalhadores afastados","fiscalização exclusiva de empresas privadas","assistência terapêutica integral sem vigilância","formação de recursos humanos"],a:0,e:"A definição envolve vigilância epidemiológica e sanitária, promoção, proteção, recuperação e reabilitação."},
+{q:"O princípio da universalidade de acesso, no art. 7º da Lei 8.080, significa acesso aos serviços de saúde:",o:["em todos os níveis de assistência","apenas na atenção básica","somente para quem contribui","apenas para trabalhadores formais","apenas na rede hospitalar"],a:0,e:"Inciso I: 'universalidade de acesso aos serviços de saúde em todos os níveis de assistência'."},
+{q:"A integralidade de assistência, no art. 7º da Lei 8.080, é entendida como:",o:["atendimento exclusivamente curativo","conjunto articulado e contínuo de ações preventivas e curativas, individuais e coletivas, em todos os níveis de complexidade","atendimento apenas no primeiro nível","prioridade absoluta da assistência hospitalar","serviço único e obrigatório para todos"],a:1,e:"Definição literal do inciso II do art. 7º."},
+{q:"O art. 7º, IV, da Lei 8.080 estabelece:",o:["equidade da assistência à saúde, com prioridade para os vulneráveis","igualdade da assistência à saúde, sem preconceitos ou privilégios de qualquer espécie","universalidade da assistência, com cotas","integralidade da assistência, sem restrições","gratuidade da assistência, sem exceções"],a:1,e:"A lei escreve 'igualdade'; a doutrina fala em equidade. Banca municipal cobra o texto."},
+{q:"Entre os princípios do art. 7º da Lei 8.080 está:",o:["o direito à informação, às pessoas assistidas, sobre sua saúde","a humanização do atendimento","a intersetorialidade","a eficiência na alocação de recursos","a gratuidade absoluta"],a:0,e:"Inciso V: direito à informação. Humanização é diretriz da PNH, não do art. 7º."},
+{q:"O art. 7º, VII, da Lei 8.080 prevê a utilização da epidemiologia para:",o:["estabelecimento de prioridades, alocação de recursos e orientação programática","exclusivamente pesquisa acadêmica","definição de penas administrativas","substituição do planejamento","financiamento de hospitais"],a:0,e:"Texto literal do inciso VII."},
+{q:"O art. 7º, IX, da Lei 8.080 prevê descentralização político-administrativa com:",o:["direção única em cada esfera, ênfase na descentralização dos serviços para os municípios e regionalização/hierarquização da rede","direção compartilhada entre União e Estados, sem hierarquia","gestão exclusiva do Ministério da Saúde","extinção das secretarias municipais de saúde","regionalização sem hierarquização"],a:0,e:"São as alíneas 'a' e 'b' do inciso IX."},
+{q:"O art. 7º, XIV, da Lei 8.080 (incluído pela Lei 13.427/2017) prevê:",o:["atendimento domiciliar e internação domiciliar no âmbito do SUS","atendimento público específico e especializado para mulheres e vítimas de violência doméstica","humanização do atendimento hospitalar","ampliação de leitos de UTI","fiscalização sanitária de estabelecimentos"],a:1,e:"O inciso XIV trata do atendimento a mulheres e vítimas de violência doméstica; o XV é da Lei 14.021/2020."},
+{q:"O atendimento domiciliar e a internação domiciliar no âmbito do SUS foram incluídos no art. 7º da Lei 8.080 pela:",o:["Lei 13.427/2017","Lei 14.021/2020","Lei 13.595/2018","Lei 8.142/1990","EC 140/2026"],a:1,e:"Inciso XV, incluído pela Lei 14.021/2020, quando indicado pelo profissional de saúde."},
+{q:"NÃO é princípio literal do art. 7º da Lei 8.080:",o:["universalidade de acesso","integralidade de assistência","humanização do atendimento","preservação da autonomia das pessoas","participação da comunidade"],a:2,e:"Humanização é diretriz da Política Nacional de Humanização (2003), não consta no rol do art. 7º."},
+{q:"O art. 8º da Lei 8.080 determina que as ações e serviços do SUS serão organizados de forma:",o:["centralizada e uniforme","regionalizada e hierarquizada em níveis de complexidade crescente","exclusivamente municipal","descentralizada sem regionalização","hierarquizada sem direção única"],a:1,e:"Texto literal do art. 8º."},
+{q:"A direção nacional do SUS, nos termos do art. 9º da Lei 8.080, é exercida pela:",o:["União, por intermédio do Ministério da Saúde","Assembleia Legislativa","Conselho Nacional de Saúde","Prefeitura Municipal","Ministério da Economia"],a:0,e:"União/MS; Estados e DF pela Secretaria de Saúde; Municípios pela Secretaria Municipal."},
+{q:"É de competência exclusiva do município, na esfera municipal (art. 17 da Lei 8.080):",o:["a formação de recursos humanos","as ações e serviços de vigilância sanitária, epidemiológica e de saúde do trabalhador","a produção de medicamentos","a fiscalização de portos e aeroportos","a formulação da política nacional de saúde"],a:1,e:"Exceção: quando depender de profissional de nível superior."},
+{q:"Entre as atribuições da direção municipal do SUS (art. 18) está:",o:["formar consórcios administrativos intermunicipais","ordenar a formação de recursos humanos em âmbito nacional","estabelecer o piso salarial nacional","editar a lista nacional de notificação compulsória","gerenciar o Fundo Nacional de Saúde"],a:0,e:"O art. 18 inclui formar consórcios intermunicipais, gerir laboratórios públicos e celebrar contratos e convênios."},
+{q:"A preferência legal para participação complementar no SUS, nos termos do art. 19 da Lei 8.080, é de:",o:["entidades filantrópicas e sem fins lucrativos, com patrimônio e instalações já existentes","empresas com fins lucrativos de maior porte","hospitais universitários estrangeiros","consultórios individuais","operadoras de plano de saúde"],a:0,e:"Art. 19, texto literal."},
+{q:"Quando a oferta própria do SUS for insuficiente, o art. 24 da Lei 8.080 estabelece a ordem:",o:["primeiro serviços privados com fins lucrativos, depois sem fins lucrativos","apenas serviços privados com fins lucrativos","primeiro serviços privados de entidades sem fins lucrativos, depois os de entidades com fins lucrativos","somente serviços de entidades filantrópicas estrangeiras","qualquer serviço privado, sem ordem de preferência"],a:2,e:"A ordem protege as entidades sem fins lucrativos."},
+{q:"Sobre o pagamento de serviços privados contratados pelo SUS, é correto afirmar:",o:["o SUS cobre integralmente todos os custos, independentemente de tabela","o pagamento é feito conforme tabela de preços pactuada","o pagamento é feito apenas com recursos do Fundo Nacional","não há pagamento, apenas doação de serviços","o valor é definido livremente pela entidade privada"],a:1,e:"Art. 25: pagamento conforme tabela de preços pactuada, não custo integral automático."},
+{q:"O art. 35 da Lei 8.080 veda que o SUS destine recursos públicos a:",o:["auxílios ou subvenções a instituições privadas com fins lucrativos","compras de medicamentos","contratação de entidades filantrópicas","convênios com universidades públicas","aquisição de equipamentos"],a:0,e:"Mesma regra do art. 199, § 2º, da CF."},
+{q:"Pela LC 141/2012, os percentuais mínimos anuais de aplicação em saúde por Estado e Município são, respectivamente:",o:["15% e 12% da arrecadação de impostos","12% e 15% da arrecadação de impostos","12% e 12% da receita corrente líquida","18% e 15% da arrecadação de impostos","10% e 10% da arrecadação de impostos"],a:1,e:"Estado 12%, Município 15%; a União segue a EC 132/2023."},
+{q:"A Conferência de Saúde, nos termos da Lei 8.142/1990, é instância:",o:["deliberativa que se reúne anualmente","consultiva que se reúne a cada quatro anos","consultiva que se reúne a cada dois anos","deliberativa permanente","judicial, com poder de anular decisões"],a:1,e:"Caráter consultivo e periodicidade quadrienal — pegadinha clássica com o Conselho."},
+{q:"O Conselho de Saúde, segundo a Lei 8.142/1990, tem caráter:",o:["permanente e deliberativo","temporário e consultivo","permanente e consultivo","temporário e deliberativo","judicial e permanente"],a:0,e:"Conselho: permanente e deliberativo. Conferência: consultiva e a cada quatro anos."},
+{q:"A composição do Conselho de Saúde é paritária, com representação dos usuários e movimentos sociais de:",o:["25%","33%","50%","60%","75%"],a:2,e:"Metade do conselho é de usuários e entidades/movimentos da sociedade civil; a outra metade é governo, prestadores e trabalhadores."},
+{q:"As decisões do Conselho de Saúde, na Lei 8.142/1990:",o:["são imediatamente executórias, sem homologação","dependem de homologação do chefe do Poder Executivo em cada esfera","dependem de aprovação do Ministério Público","dependem de referendo popular","podem ser revertidas apenas pelo STF"],a:1,e:"Texto literal: decisões homologadas pelo chefe do Executivo."},
+{q:"Para receber transferências regulares e automáticas de recursos, a Lei 8.142/1990 exige, entre outros requisitos:",o:["Fundo de Saúde, Conselho de Saúde constituído, plano de saúde, contas apresentadas, contrapartida e cronograma pactuado","apenas Fundo de Saúde e conselho","somente plano de saúde e contas","apenas contrapartida financeira","Fundo de Saúde e autorização do prefeito"],a:0,e:"Art. 3º: todos os requisitos devem estar presentes."},
+{q:"A ausência de qualquer requisito para as transferências, segundo o art. 4º da Lei 8.142/1990, implica:",o:["cancelamento definitivo dos recursos","suspensão das transferências","multa automática ao município","perda do conselho","bloqueio do Fundo Nacional"],a:1,e:"A lei fala em suspensão, não em cancelamento."},
+{q:"A jornada de trabalho do Agente Comunitário de Saúde, nos termos da Lei 11.350/2006, é de:",o:["20 horas semanais","30 horas semanais","40 horas semanais","44 horas semanais","60 horas mensais"],a:2,e:"Art. 2º: 40 horas semanais, com possibilidade de redução por lei municipal e piso proporcional."},
+{q:"O piso salarial nacional do ACS, após a EC 120/2022, é de:",o:["um salário mínimo","dois salários mínimos","três salários mínimos","quatro salários mínimos","meio salário mínimo por dia"],a:1,e:"Dois salários mínimos, conforme art. 2º da Lei 11.350 com a redação decorrente da EC 120/2022."},
+{q:"A atividade de ACS e ACE, conforme o art. 2º da Lei 11.350/2006, é exercida:",o:["exclusivamente no âmbito do SUS","também em clínicas privadas, livremente","em qualquer serviço de saúde, público ou privado","apenas em hospitais de urgência","somente em campanhas eleitorais"],a:0,e:"Texto literal do art. 2º, caput."},
+{q:"O art. 3º da Lei 11.350 define que o ACS exerce atividades de prevenção de doenças e promoção da saúde:",o:["a partir dos referenciais da Educação Popular em Saúde, mediante ações domiciliares ou comunitárias, individuais ou coletivas, sob supervisão do gestor","por meio de palestras padronizadas, sem supervisão","exclusivamente na unidade de saúde","com autonomia para prescrever medicamentos","apenas em campanhas de vacinação"],a:0,e:"O caput do art. 3º traz todos esses elementos."},
+{q:"A Lei 11.350/2006 define Educação Popular em Saúde como práticas:",o:["político-pedagógicas, baseadas no diálogo entre saberes culturais, sociais e científicos e na valorização dos saberes populares","exclusivamente informativas, voltadas a corrigir hábitos da população","de fiscalização das práticas de saúde da comunidade","de repetição de conteúdo técnico em palestras","restritas ao ambiente escolar"],a:0,e:"Art. 3º, § 1º: diálogo de saberes, autocuidado, participação popular e fortalecimento do vínculo."},
+{q:"A atividade precípua do ACS, nos termos do art. 3º, § 2º, da Lei 11.350/2006, é:",o:["o cadastramento de famílias no primeiro dia de trabalho","a realização de visitas domiciliares rotineiras, casa a casa, para busca de pessoas com sinais ou sintomas e encaminhamento à unidade de referência","a aplicação de questionários na unidade","a prolação de palestras mensais","a fiscalização sanitária dos domicílios"],a:1,e:"Precípua = visita domiciliar rotineira, casa a casa. Não é cadastramento nem palestra."},
+{q:"Entre as visitas domiciliares regulares e periódicas previstas no art. 3º, § 3º, IV, da Lei 11.350, está o acompanhamento da lactante:",o:["nos 6 meses seguintes ao parto","nos 2 meses seguintes ao parto","apenas no primeiro mês","até 12 meses após o parto","somente até a alta hospitalar"],a:0,e:"Alínea 'b': lactante nos seis meses seguintes ao parto."},
+{q:"O art. 3º, § 3º, IV, 'e', da Lei 11.350 atribui ao ACS a visita à pessoa idosa com promoção de saúde, estímulo a atividades físicas e:",o:["prevenção de quedas e acidentes domésticos","aferição diária de pressão arterial","prescrição de exercícios","-administração de medicamentos","sutura de ferimentos"],a:0,e:"Texto literal da alínea 'e'."},
+{q:"O acompanhamento de condicionalidades de programas sociais pelo ACS, previsto no art. 3º, § 3º, VI, da Lei 11.350, é feito em parceria com:",o:["CRAS","CAPS","Conselho Tutelar","Delegacia da Mulher","Secretaria de Educação"],a:0,e:"O inciso VI cita expressamente os Centros de Referência de Assistência Social (CRAS)."},
+{q:"A aferição da pressão arterial pelo ACS durante a visita domiciliar é permitida, em caráter excepcional, quando:",o:["a família solicitar, independentemente de formação","ele tenha concluído curso técnico, disponha de equipamentos adequados e seja assistido por profissional de nível superior","ele atuar em área rural","o médico autorizar verbalmente","ele tenha concluído apenas o ensino médio"],a:1,e:"Art. 3º, § 4º: três condições cumulativas e caráter excepcional."},
+{q:"Também depende das condições do art. 3º, § 4º, da Lei 11.350 a atividade de:",o:["prescrever medicamentos de uso contínuo","orientação e apoio, em domicílio, para a correta administração de medicação de paciente em vulnerabilidade","solicitar exames laboratoriais","realizar curativos complexos","definir diagnósticos"],a:1,e:"O inciso IV do § 4º prevê orientação/apoio à administração de medicação, nas mesmas condições."},
+{q:"Constitui atividade compartilhada com os demais membros da equipe (art. 3º, § 5º, da Lei 11.350):",o:["a consolidação e análise de dados obtidos nas visitas domiciliares","a prescrição de medicamentos","o diagnóstico de agravos","a solicitação de exames","a fiscalização sanitária"],a:0,e:"Inciso II do § 5º; as demais são vedações do art. 7º."},
+{q:"O ACS atua, conforme o art. 4º da Lei 11.350, na:",o:["atenção básica em saúde, em área geográfica vinculada à unidade de saúde a que está ligado","atenção hospitalar de alta complexidade","atenção ambulatorial especializada","rede de urgência e emergência","gestão federal do SUS"],a:1,e:"O art. 4º fala em atenção básica e área geográfica vinculada à unidade de saúde."},
+{q:"São requisitos para o exercício da atividade de ACS, nos termos do art. 6º da Lei 11.350:",o:["residir na área desde a posse; ensino superior; curso de 80 horas","residir no município há cinco anos; ensino fundamental; CNH","residir na área da comunidade desde a publicação do edital; curso de formação inicial de no mínimo 40 horas; ensino médio","apenas ensino médio e currículo técnico em enfermagem","residir na área e ter concluído o ensino fundamental"],a:2,e:"Art. 6º, incisos I a III. No edital, a residência exigida é desde 18/11/2026."},
+{q:"É vedado ao ACS, no exercício da atividade (art. 7º da Lei 11.350):",o:["acompanhar condicionalidades de programas sociais","prescrever medicamentos ou solicitar exames","realizar visitas domiciliares rotineiras","participar do planejamento da equipe","orientar quanto ao uso dos serviços"],a:1,e:"O art. 7º veda prescrição e solicitação de exames, além de diagnóstico e técnicas privativas."},
+{q:"Nos termos do art. 7º da Lei 11.350, o ACS não pode:",o:["mobilizar a comunidade","realizar diagnóstico","coletar dados nas visitas","informar a equipe sobre famílias","participar de reuniões"],a:1,e:"Realizar diagnóstico é atividade privativa de profissional de nível superior."},
+{q:"O art. 7º da Lei 11.350 também veda ao ACS:",o:["executar técnicas de enfermagem ou atividade privativa de profissional de nível superior","fazer visitas domiciliares","medir glicemia nas condições do § 4º","orientar a família sobre higiene","registrar dados no SISAB"],a:0,e:"As vedações protegem o exercício privativo de enfermeiro/médico e afins."},
+{q:"O ACS exerce sua atividade sob supervisão:",o:["do Conselho de Saúde","do gestor local do SUS, integrado à equipe de saúde","do Ministério Público","da vigilância sanitária estadual","do sindicato da categoria"],a:1,e:"Art. 8º da Lei 11.350."},
+{q:"A perda do cargo do ACS, nos termos do art. 10 da Lei 11.350, ocorre nas hipóteses:",o:["do art. 41 da CF, do Estatuto Municipal e do próprio art. 10 da lei","apenas por decisão do prefeito","apenas após dois anos sem avaliação","somente em caso de faltas injustificadas","apenas por sentença judicial transitada em julgado"],a:0,e:"O art. 10 remete ao art. 41 da CF, ao Estatuto Municipal e ao art. 10 da própria lei."},
+{q:"Os princípios da Atenção Básica na PNAB são:",o:["universalidade, integralidade e humanização","universalidade, equidade e integralidade","igualdade, descentralização e resolutividade","equidade, intersetorialidade e humanização","integralidade, participação e gratuidade"],a:1,e:"A PNAB escreve equidade; a Lei 8.080 escreve igualdade — pegadinha recorrente."},
+{q:"NÃO é diretriz da Atenção Básica segundo a PNAB:",o:["territorialização","população adscrita","longitudinalidade do cuidado","humanização do atendimento","ordenação da rede"],a:3,e:"Humanização não consta no rol de diretrizes da PNAB (é política específica — PNH)."},
+{q:"A composição mínima da equipe de Saúde da Família (eSF), conforme a PNAB, inclui:",o:["médico, enfermeiro, auxiliar e/ou técnico de enfermagem e ACS","médico, dentista, psicólogo e assistente social","enfermeiro, técnico de enfermagem e agentes de endemias","médico, enfermeiro e nutricionista","médico, farmacêutico e fisioterapeuta"],a:0,e:"O cirurgião-dentista entra quando há equipe de saúde bucal."},
+{q:"A carga horária semanal prevista na PNAB para os integrantes da eSF é de:",o:["20 horas","30 horas","40 horas","44 horas","48 horas"],a:2,e:"40 horas semanais para todos os integrantes da equipe."},
+{q:"A população adscrita por equipe de Saúde da Família é de, no máximo:",o:["750 pessoas, com média de 400","4.000 pessoas, com média recomendada de 3.000","1.500 pessoas, com média de 1.000","6.000 pessoas, com média de 4.000","400 pessoas, com média de 300"],a:1,e:"Até 4.000 por eSF; média recomendada 3.000. O limite de 750 é por ACS."},
+{q:"O parâmetro recomendado de população por ACS na Atenção Básica é de até:",o:["750 pessoas","400 pessoas","1.500 pessoas","200 pessoas","4.000 pessoas"],a:0,e:"Até 750 pessoas por ACS e um agente por microárea."},
+{q:"A visita domiciliar mensal na PNAB tem como finalidade:",o:["substituir o cadastro por estimativa","visitar cada família no mínimo uma vez por mês e manter o cadastro atualizado","visitar apenas famílias com doenças crônicas","ser feita somente pela enfermeira","ser registrada apenas no fim do ano"],a:1,e:"A PNAB determina cadastro de todas as famílias e visita mensal, com prioridade para maior risco."},
+{q:"Na territorialização da PNAB, a microárea é:",o:["o território sob responsabilidade de uma eSF","a subdivisão da área de abrangência sob responsabilidade de um ACS","o conjunto de municípios da região de saúde","o espaço físico da unidade básica","a área de cobertura do hospital de referência"],a:1,e:"Área de abrangência = eSF; microárea = um ACS."},
+{q:"População adscrita e população cadastrada são conceitos distintos: a adscrita é:",o:["a efetivamente registrada no sistema","a estimada e vinculada à equipe","sempre maior que a cadastrada","sinônimo de população microárea","definida pelo hospital de referência"],a:1,e:"Adscrita = estimada/vinculada; cadastrada = registrada nos sistemas."},
+{q:"O eMulti (antigo NASF), na PNAB/atualizações, atua junto às eSF por:",o:["matriciamento e cuidado compartilhado, como retaguarda especializada","substituição da eSF nas unidades","porta de entrada preferencial do SUS","fiscalização sanitária","gestão do Fundo de Saúde"],a:0,e:"É equipe multiprofissional de apoio; não é porta de entrada nem substitui a eSF."}
+],
+
+ce: [
+{q:"A Atenção Primária à Saúde é, no SUS:",o:["porta de entrada preferencial, ordenadora do cuidado e coordenadora da Rede de Atenção à Saúde","serviço de alta complexidade","responsável exclusiva por internações","instância de fiscalização sanitária","setor de vigilância tributária"],a:0,e:"A APS é porta de entrada preferencial, ordena o cuidado e coordena a RAS."},
+{q:"A resolutividade estimada da Atenção Primária à Saúde é de aproximadamente:",o:["30% a 40%","80% a 85%","50% a 60%","95% a 100%","10% a 20%"],a:1,e:"A APS resolve cerca de 80% a 85% dos problemas de saúde da população adscrita."},
+{q:"São atributos essenciais da Atenção Primária, segundo Starfield:",o:["acesso de primeiro contato, longitudinalidade, integralidade e coordenação","regionalização, hierarquização e resolutividade","universalidade, equidade e integralidade","promoção, proteção e recuperação","diagnóstico, tratamento e reabilitação"],a:0,e:"Os quatro atributos essenciais são os de Starfield; os derivados são orientação familiar, comunitária e competência cultural."},
+{q:"Sobre a nomenclatura da APS no Brasil, é correto afirmar:",o:["Atenção Básica é a nomenclatura oficial brasileira da APS","Atenção Básica e APS são modelos diferentes e incompatíveis","a APS só existe na rede hospitalar","a Atenção Básica foi extinta pela PNAB","a APS equivale à atenção secundária"],a:0,e:"APS é o conceito amplo; Atenção Básica é o nome oficial brasileiro desse nível de atenção."},
+{q:"A Estratégia Saúde da Família é o modelo prioritário de reorganização da APS, caracterizado por:",o:["atendimento individual sem vínculo","território definido, população adscrita, equipe multiprofissional, vínculo e longitudinalidade","fins lucrativos e gestão privada","atuação exclusiva em hospitais","ausência de planejamento local"],a:1,e:"Território, adscrição, equipe multiprofissional e vínculo definem a ESF."},
+{q:"A equipe eMulti (ex-NASF) apoia as eSF por meio de:",o:["matriciamento, apoio assistencial e cuidado compartilhado","substituição da eSF nas unidades","porta de entrada preferencial","fiscalização sanitária","gestão do Fundo Municipal de Saúde"],a:0,e:"A eMulti não é porta de entrada e não substitui a eSF: atua como retaguarda especializada."},
+{q:"A interdisciplinaridade, no trabalho em equipe, caracteriza-se por:",o:["interação e troca entre disciplinas, com construção conjunta","justaposição de disciplinas, cada uma em seu quadrado","integração que ultrapassa fronteiras e unifica o saber","ausência de comunicação entre profissionais","subordinação de todas as disciplinas à medicina"],a:0,e:"Multidisciplinar justapõe; interdisciplinar interage; transdisciplinar ultrapassa fronteiras."},
+{q:"O Projeto Terapêutico Singular (PTS) é construído:",o:["pelo médico, exclusivamente","com o usuário e a equipe, para casos complexos","pelo hospital, sem participação da APS","pela família, sem a equipe","por protocolo padronizado nacional"],a:1,e:"O PTS é instrumento da clínica ampliada, construído com o usuário e a equipe."},
+{q:"Na reunião de equipe da ESF, o ACS participa como:",o:["convidado eventual","membro da equipe","observador sem fala","representante da vigilância sanitária","auditor externo"],a:1,e:"A reunião é espaço de planejamento e educação permanente; o ACS é membro, não convidado."},
+{q:"Os princípios doutrinários do SUS são:",o:["universalidade, integralidade e equidade","descentralização, regionalização e hierarquização","legalidade, impessoalidade e eficiência","prevenção, promoção e recuperação","acesso, qualidade e resolutividade"],a:0,e:"Universalidade, integralidade e equidade são os princípios doutrinários; as demais são diretrizes organizativas."},
+{q:"A equidade no SUS significa:",o:["tratar todos exatamente da mesma forma","tratar desigualmente os desiguais, priorizando quem mais precisa","dar atendimento apenas aos que contribuem","distribuir recursos em partes iguais entre regiões","garantir idêntico atendimento a todas as faixas etárias"],a:1,e:"Equidade não é igualdade formal: é priorizar quem tem maior necessidade."},
+{q:"A atenção especializada ambulatorial (CEO, policlínicas) corresponde ao nível:",o:["primário","secundário","terciário","quaternário","hospitalar de alta complexidade"],a:1,e:"Primário = APS; secundário = ambulatorial especializado; terciário = hospitalar de alta complexidade."},
+{q:"Na Rede de Atenção à Saúde (RAS), a atenção primária atua como:",o:["coordenadora do cuidado, integrando a rede por linhas de cuidado","serviço isolado, sem relação com os demais níveis","instância de alta complexidade","responsável pelo financiamento privado","órgão de controle externo"],a:0,e:"A RAS é integrada por linhas de cuidado, com a APS como coordenadora."},
+{q:"No modelo de Dahlgren e Whitehead, a camada mais externa dos determinantes sociais é:",o:["idade, sexo e genética","estilos de vida individuais","redes sociais e comunitárias","condições socioeconômicas, culturais e ambientais gerais","condições de trabalho e acesso a alimentos"],a:3,e:"As camadas vão do indivíduo (idade/sexo/genética) até as condições gerais socioeconômicas, culturais e ambientais."},
+{q:"Determinantes Sociais de Saúde são as condições em que as pessoas:",o:["nascem, crescem, vivem, trabalham e envelhecem","apenas adoecem e morrem","recebem alta hospitalar","são vacinadas na infância","participam de eleições"],a:0,e:"Definição clássica: condições de vida que explicam as inequidades em saúde."},
+{q:"A Comissão Nacional sobre Determinantes Sociais da Saúde (CNDSS) foi criada em:",o:["1988","2006","2013","2019","2023"],a:1,e:"A CNDSS foi criada em 2006 para produzir informação e apoiar políticas sobre DSS."},
+{q:"A distinção correta entre ética e moral é:",o:["ética é conjunto de normas de um grupo; moral é reflexão sobre valores","ética e moral são sinônimos em qualquer contexto","ética é reflexão sobre valores e conduta; moral é o conjunto de normas de um grupo","ética é norma jurídica; moral é reflexão filosófica","moral é sempre individual; ética é sempre coletiva"],a:2,e:"Ética reflete sobre valores; moral é o conjunto de normas de um grupo; direito é norma jurídica."},
+{q:"Os quatro princípios do bioético principlista são:",o:["autonomia, beneficência, não maleficência e justiça","universalidade, integralidade, equidade e eficiência","vida, liberdade, igualdade e segurança","respeito, sigilo, consentimento e responsabilidade","prevenção, promoção, tratamento e reabilitação"],a:0,e:"Autonomia, beneficência, não maleficência e justiça formam o principlismo."},
+{q:"O sigilo profissional do ACS pode ser quebrado, legitimanente, em caso de:",o:["curiosidade da comunidade","risco iminente à vida e notificação compulsória obrigatória","pedido do vizinho","simples solicitação da família","organização de campanha"] ,a:1,e:"Sigilo é regra; as exceções são risco iminente à vida e dever legal de notificar."},
+{q:"Entre os deveres do Código de Ética do Agente Comunitário de Saúde está:",o:["priorizar apenas as famílias que concordam com a equipe","divulgar informações do usuário na comunidade","não discriminar e contribuir para o acesso universal","substituir a decisão médica","cobrar pagamento por visitas"],a:2,e:"Respeito, sigilo, compromisso com a comunidade, não discriminação e acesso universal."},
+{q:"A violência que se caracteriza pela retenção de documentos, bens ou renda é:",o:["física","psicológica","sexual","patrimonial/econômica","institucional"],a:3,e:"A violência patrimonial/econômica envolve destruição, subtração, retenção de bens, valores e documentos."},
+{q:"A Lei Maria da Penha (11.340/2006) trata da violência:",o:["contra crianças e adolescentes","doméstica e familiar contra a mulher","contra idosos apenas","institucional praticada por servidores","contra homens exclusivamente"],a:1,e:"A lei prevê medidas protetivas de urgência para a mulher em situação de violência doméstica e familiar."},
+{q:"A Lei 13.931/2019 obriga a notificação imediata, em até 24 horas, de casos de violência:",o:["contra a mulher atendida em serviço de saúde","contra animais domésticos","contra trabalhadores rurais","contra servidores públicos","contra turistas estrangeiros"],a:0,e:"A notificação em 24 horas permite a adoção de medidas protetivas."},
+{q:"No caso de suspeita de violência contra criança ou adolescente, o ACS deve:",o:["aguardar confirmação policial","notificar, conforme o ECA e a legislação correlata","conversar com o agressor primeiro","evitar registrar qualquer informação","encaminhar apenas à escola"],a:1,e:"ECA, Estatuto da Pessoa Idosa e leis correlatas tornam a notificação obrigatória diante de suspeita."},
+{q:"Diante de uma situação de violência familiar, a conduta correta do ACS é:",o:["confrontar o agressor no domicílio","acolher em local reservado, ouvir, registrar objetivamente e informar os caminhos de apoio","convocar a família para resolver o conflito sem equipe","prometer sigilo absoluto mesmo com risco de morte","decidir sozinho sobre a separação do casal"],a:1,e:"O ACS acolhe, não confronta, informa CAPS/CREAS/CRAS/delegacia e comunica a equipe."},
+{q:"O modelo biomédico clássico entende a doença como:",o:["resultado de determinantes sociais","alteração biológica, com foco no corpo, no sintoma e no hospital","construção cultural exclusiva","efeito de políticas públicas","experiência subjetiva sem base orgânica"],a:1,e:"O modelo biomédico foca a alteração biológica; o modelo biopsicossocial amplia esse olhar."},
+{q:"Na História Natural da Doença (Leavell e Clark), o período pré-patogênico é marcado por:",o:["exposição e suscetibilidade","sinais e sintomas clínicos","resolução do caso","reabilitação","cronificação"],a:0,e:"Pré-patogênico: exposição/suscetibilidade; patogênico: pré-clínico, clínico e resolução."},
+{q:"A prevenção secundária corresponde a:",o:["promoção e proteção específica","diagnóstico precoce e tratamento imediato","reabilitação","evitar intervenção desnecessária","educação em saúde apenas"],a:1,e:"Primária = promoção/proteção; secundária = diagnóstico precoce e tratamento; terciária = reabilitação."},
+{q:"A definição de saúde da OMS (1946) fala em completo bem-estar:",o:["físico e mental","físico, mental e social","social e econômico","individual e coletivo","hospitalar e ambulatorial"],a:1,e:"Conceito ampliado: bem-estar físico, mental e social — idealizado, criticado por pouco operacional."},
+{q:"A epidemiologia estuda a distribuição e os determinantes dos estados de saúde-doença:",o:["em indivíduos isolados, sem aplicação prática","em populações, aplicando o conhecimento ao controle dos problemas de saúde","apenas em hospitais","apenas no ambiente de trabalho","exclusivamente por meio de exames laboratoriais"],a:1,e:"Definição clássica: populações + aplicação ao controle."},
+{q:"Endemia significa:",o:["aumento acima do esperado de casos","presença usual do agravo, com frequência esperada","epidemia em vários continentes","casos isolados sem padrão","aumento em área delimitada"],a:1,e:"Endemia é a frequência habitual; epidemia é o excesso; surto é localizado; pandemia é mult Continental."},
+{q:"Epidemia é caracterizada por:",o:["casos isolados e esporádicos","aumento acima do esperado de casos em local e período definidos","frequência usual e estável","doença restrita a animais","ausência de casos notificados"],a:1,e:"O que define epidemia é o aumento acima do esperado."},
+{q:"O indicador que mede casos novos em relação à população exposta, no período, é a:",o:["incidência","prevalência","letalidade","mortalidade","taxa de cura"],a:0,e:"Incidência mede risco/força de morbidade; prevalência mede carga de doença."},
+{q:"A prevalência é calculada com base em:",o:["casos novos apenas","casos existentes (novos e antigos) na população","óbitos pela doença","óbitos divididos por nascidos vivos","verdadeiros positivos divididos por todos os testados"],a:1,e:"Prevalência = casos existentes ÷ população × 100 (ou 100.000), medindo carga."},
+{q:"A letalidade é obtida por:",o:["óbitos ÷ população × 1.000","casos novos ÷ população × 100.000","óbitos pela doença ÷ casos da doença × 100","óbitos infantis ÷ nascidos vivos × 1.000","VP ÷ (VP + FP)"],a:2,e:"Letalidade mede a gravidade da doença entre os casos."},
+{q:"A mortalidade infantil corresponde aos óbitos em menores de um ano divididos por:",o:["população geral × 1.000","nascidos vivos × 1.000","casos da doença × 100","óbitos maternos × 100.000","consultas de pré-natal × 100"],a:1,e:"Fórmula: óbitos em < 1 ano ÷ nascidos vivos × 1.000."},
+{q:"A sensibilidade de um teste é:",o:["VP ÷ (VP + FN), ou seja, a capacidade de detectar doentes","VN ÷ (VN + FP), a capacidade de excluir sadios","VP ÷ (VP + FP)","FN ÷ (FN + VN)","número de exames realizados"],a:0,e:"Sensibilidade alta = poucos falsos negativos; especificidade alta = poucos falsos positivos."},
+{q:"A especificidade de um teste é:",o:["VP ÷ (VP + FN)","VN ÷ (VN + FP), a capacidade de excluir sadios","VP ÷ (VP + FP)","casos novos ÷ população","óbitos ÷ casos"],a:1,e:"Especificidade alta reduz falsos positivos."},
+{q:"São exemplos de notificação imediata (até 24 horas), exceto:",o:["doença de causa desconhecida","sarampo e poliomielite","botulismo e raiva humana","tuberculose em regime ambulatorial","febre amarela silvestre e cólera"],a:3,e:"Tuberculose e hanseníase seguem notificação semanal/rotina; as demais exigem notificação imediata."},
+{q:"Entre as doenças de notificação semanal (rotina) estão:",o:["tuberculose, hanseníase, sífilis, HIV e hepatites virais","ebola e peste","sarampo e varíola","botulismo e raiva humana","doenças de causa desconhecida"],a:0,e:"A Portaria 217/2023 distingue notificação imediata (24h) e semanal."},
+{q:"A tripla carga de doenças na transição epidemiológica brasileira é:",o:["doenças infecciosas, crônicas não transmissíveis e causas externas","câncer, diabetes e hipertensão","malária, dengue e zika","desnutrição, obesidade e anemia","violência, suicídio e acidentes"],a:0,e:"Transição epidemiológica: crônicas + infecciosas remanescentes + causas externas."},
+{q:"A Lei 11.445/2007 (atualizada pela Lei 14.026/2020) define saneamento básico como:",o:["apenas abastecimento de água potável","abastecimento de água, esgotamento sanitário, limpeza urbana e manejo de resíduos sólidos, drenagem e manejo de águas pluviais","somente coleta de lixo","apenas tratamento de esgoto","exclusivamente drenagem urbana"],a:1,e:"São quatro componentes: água, esgoto, resíduos/limpeza urbana e drenagem."},
+{q:"A recomendação clássica de vistoria domiciliar para prevenção de arboviroses é de:",o:["10 minutos por semana","1 hora por dia","15 minutos por mês","30 minutos a cada três meses","5 minutos por ano"],a:0,e:"A campanha nacional recomenda 10 minutos semanais de vistoria para eliminar criadouros."},
+{q:"Os resíduos de serviços de saúde do Grupo E são:",o:["biológicos","químicos","radioativos","comuns","perfurocortantes"],a:4,e:"Grupo A biológico, B químico, C radioativo, D comum e E perfurocortante."},
+{q:"O ciclo de planejamento das ações em saúde na APS segue a ordem:",o:["execução → diagnóstico → avaliação → plano","diagnóstico → priorização → plano → execução → avaliação → reprogramação","plano → execução → diagnóstico → priorização","avaliação → execução → plano → diagnóstico","priorização → plano → execução → diagnóstico"],a:1,e:"O planejamento situacional começa pelo diagnóstico e termina na reprogramação."},
+{q:"A matriz de priorização da APS considera quatro critérios:",o:["custo, tempo, equipe e equipe","magnitude, transcendência, vulnerabilidade e urgência","incidência, prevalência, letalidade e mortalidade","acesso, cobertura, qualidade e satisfação","estrutura, processo, resultado e eficiência"],a:1,e:"Magnitude (frequência/gravidade), transcendência (relevância social), vulnerabilidade e urgência."},
+{q:"A Escala de Coelho e Savassi é utilizada para:",o:["classificar o risco familiar a partir de sentinelas","calcular a letalidade de agravos","medir a satisfação do usuário","avaliar a qualidade do prontuário","definir o piso salarial da categoria"],a:0,e:"Sentinelas como acamado, baixa renda, analfabetismo, idoso sozinho etc. geram classificação R1 a R3."},
+{q:"No e-SUS AB, a CDS e o PEC são, respectivamente:",o:["Coleta de Dados Simplificada (fichas) e Prontuário Eletrônico do Cidadão","Prontuário Eletrônico do Cidadão e Coleta de Dados Simplificada","Sistema de Informação da Atenção Básica e ficha de vacinação","cadastro individual e cadastro domiciliar","relatório de indicadores e sistema federal"],a:0,e:"CDS = fichas digitais/papel transcritas; PEC = prontuário digital completo."},
+{q:"O cadastro territorial levantado pelo ACS inclui:",o:["apenas a idade dos moradores","características da área, barreiras, equipamentos sociais e riscos ambientais","somente a renda familiar","apenas o estado vacinal","exclusivamente a escolaridade"],a:1,e:"O cadastramento é individual, familiar e territorial, cada um com seu conjunto de dados."},
+{q:"A visita domiciliar na APS deve ocorrer, no mínimo:",o:["uma vez por mês para cada família","uma vez por ano","duas vezes por semana para todas as famílias","apenas quando houver doença","somente a cada três meses"],a:0,e:"A PNAB prevê cada família visitada ao menos uma vez por mês, com prioridade para as de maior risco."},
+{q:"A visita domiciliar com suporte da equipe multiprofissional é:",o:["substitutiva da visita do ACS","realizada apenas pelo médico","compartilhada, solicitada quando há risco familiar grave","restrita a áreas rurais","uma campanha anual"],a:2,e:"É compartilhada: acamado, idoso vulnerável, puerpério complicado, sofrimento psíquico, violência etc."},
+{q:"O sintomático respiratório, na busca ativa de tuberculose, é a pessoa com:",o:["tosse há três semanas ou mais","febre há dois dias","dor torácica há uma semana","perda de peso isolada","tosse eventual há dois dias"],a:0,e:"Tosse ≥ 3 semanas define sintomático respiratório → baciloscopia ou TRM-TB."},
+{q:"São alvos da busca ativa do ACS, exceto:",o:["faltosos de consulta e vacinação atrasada","abandono de tratamento de TB e hanseníase","gestante sem pré-natal","casos com sinais e sintomas no território","pacientes com consulta agendada e comparecimento garantido"],a:4,e:"Busca ativa procura quem faltou, abandonou ou precisa de atenção — não quem já comparece."},
+{q:"A tríade clássica da avaliação em saúde de Donabedian é:",o:["estrutura, processo e resultado","acesso, cobertura e resolubilidade","eficácia, eficiência e efetividade","diagnóstico, tratamento e cura","planejamento, execução e controle"],a:0,e:"Estrutura (recursos), processo (ações) e resultado (efeitos)."},
+{q:"Na avaliação em saúde, 'acesso' significa:",o:["a população atendida dividida pela necessária","a facilidade de uso dos serviços","a qualidade técnica percebida","o resultado clinico obtido","a quantidade de profissionais por equipe"],a:1,e:"Acesso é facilidade de uso; cobertura é a proporção atendida da população necessária."},
+{q:"O SISAB substituiu o antigo SIAB e:",o:["produz dados diretamente nos prontuários hospitalares","recebe os dados gerados no e-SUS AB","é exclusivo de vigilância epidemiológica","é um sistema de cobrança de pacientes","substituiu o CadÚnico"],a:1,e:"e-SUS AB (CDS ou PEC) → SISAB → indicadores e financiamento."},
+{q:"No Previne Brasil, o indicador de pré-natal considera:",o:["pelo menos 6 consultas, com a primeira até a 12ª semana","pelo menos 4 consultas, com a primeira até a 20ª semana","pelo menos 6 consultas, sem prazo para a primeira","apenas uma consulta no primeiro trimestre","somente exames laboratoriais"],a:0,e:"São seis consultas, sendo a primeira até a 12ª semana gestacional."},
+{q:"O indicador de citopatológico do Previne Brasil abrange mulheres de:",o:["18 a 30 anos","25 a 64 anos","40 a 69 anos","50 a 70 anos","todas as idades, sem recorte"],a:1,e:"Faixa de 25 a 64 anos; mamografia de rastreamento é 50 a 69 anos."},
+{q:"O Índice de Gini mede:",o:["a expectativa de vida","a concentração de renda, variando de 0 a 1","a cobertura vacinal","a mortalidade infantil","o número de equipes por município"],a:1,e:"Quanto maior o Gini, maior a desigualdade de renda; o IDH combina renda, educação e longevidade."},
+{q:"A tuberculose é causada por:",o:["Mycobacterium tuberculosis, transmitida por aerossóis de casos bacilíferos","Mycobacterium leprae, transmitida por contato prolongado","SARS-CoV-2, transmitido por gotículas","Vírus da dengue, transmitido pelo Aedes","Estreptococo, transmitido por contato direto"],a:0,e:"Bacilo de Koch; transmissão por gotículas finas suspensas no ar."},
+{q:"O esquema básico de tratamento da tuberculose em adultos, sem resistência, é:",o:["3 meses de RIPE","6 meses: 2 meses de RIPE e 4 meses de RI","9 meses de etambutol e pirazinamida","12 meses de rifampicina e clofazimina","6 meses de dapsona e clofazimina"],a:1,e:"Fase intensiva de 2 meses com quatro drogas e fase de manutenção de 4 meses com duas."},
+{q:"Sobre o tratamento diretamente observado (DOT) da tuberculose, é correto:",o:["o ACS prescreve o esquema","o ACS não pode participar","a observação é feita apenas no hospital","o ACS pode ser observador da tomada do medicamento, sem prescrever","o tratamento é suspenso após a primeira dose"],a:3,e:"Observar a tomada é atribuição legítima; prescrever é vedado."},
+{q:"A suspeita de hanseníase no território se dá, principalmente, por:",o:["mancha hipocrômica com perda de sensibilidade e alteração de pelo","lesão que coça intensamente e descama","úlcera dolorosa com pus","placas no couro cabeludo","vesículas em trajeto nervoso"],a:0,e:"A perda de sensibilidade é o sinal-chave; a lesão típica não coça."},
+{q:"A poliquimioterapia da hanseníase prevê:",o:["PB: 6 doses (rifampicina + dapsona); MB: 12 doses (rifampicina + dapsona + clofazimina)","PB: 12 doses; MB: 6 doses","apenas dapsona em ambos os casos","PB e MB: 24 doses","somente rifampicina, em dose única"],a:0,e:"PB até 5 lesões, 6 doses; MB mais de 5 lesões ou multibacilar, 12 doses."},
+{q:"São sinais de alarme da dengue que exigem encaminhamento imediato:",o:["febre alta e mialgia leve","exantema e cefaleia","dor abdominal intensa e contínua, vômitos persistentes e sangramento de mucosas","coriza e tosse seca","artralgia leve e mal-estar"],a:2,e:"Sinais de alarme: dor abdominal, vômitos, acúmulo de líquidos, sangramento, letargia, hipotensão."},
+{q:"No manejo da dengue, não devem ser usados:",o:["dipirona e paracetamol","AAS, AINEs e corticoides","soro fisiológico e hidratação oral","repouso e observação","antitérmicos em geral"],a:1,e:"AAS, AINEs e corticoides aumentam o risco de sangramento."},
+{q:"A zika, na gestação, exige vigilância redobrada pelo risco de:",o:["microcefalia","hanseníase","tuberculose congênita","diabetes gestacional","hipertensão arterial"],a:0,e:"A infecção por zika na gestação está associada à microcefalia e outras alterações do neurodesenvolvimento."},
+{q:"O sintoma mais característico e incapacitante da chikungunya é:",o:["tosse seca persistente","poliartralgia intensa","icterícia","hemoptise","perda de olfato"],a:1,e:"A poliartralgia pode durar meses e cronificar."},
+{q:"A diarreia aguda dura até:",o:["7 dias","14 dias","30 dias","3 meses","6 horas"],a:1,e:"Aguda até 14 dias; persistente de 14 a 30 dias; crônica acima de 30 dias."},
+{q:"No Plano B de hidratação (desidratação leve/moderada), a TRO supervisionada usa:",o:["50 a 100 mL/kg em 4 horas","10 mL/kg em 1 hora","200 mL/kg em 2 horas","apenas água mineral, sem sais","hidratação venosa obrigatória"],a:0,e:"Plano B: 50-100 mL/kg em 4 horas com SRO na unidade; Plano C é venoso imediato."},
+{q:"No Plano C, a desidratação grave exige:",o:["TRO em casa","observação em 24 horas","hidratação venosa imediata e encaminhamento urgente","chá e repouso","apenas orientação telefônica"],a:2,e:"Letargia, ausência de diurese, pulso fraco e turgor muito diminuído definem o Plano C."},
+{q:"Sinal de gravidade em criança com doença respiratória aguda é:",o:["tosse leve","coriza","tiragem subcostal e batimento de asa nasal","febre baixa","apetite preservado"],a:3,e:"Tiragem, gemido, estridor em repouso, convulsão e sonolência anormal são sinais de perigo."},
+{q:"O diagnóstico de hipertensão arterial em consultório considera pressão:",o:["≥ 120/80 mmHg","≥ 130/85 mmHg","≥ 140/90 mmHg, confirmada","≥ 160/100 mmHg","≥ 180/110 mmHg"],a:2,e:"Em consultório ≥ 140/90; na MAPA/HBPM diurna ou automedida, ≥ 135/85."},
+{q:"São critérios diagnósticos de diabetes mellitus:",o:["glicemia de jejum ≥ 100 mg/dL","glicemia de jejum ≥ 126 mg/dL, HbA1c ≥ 6,5%, TOTG 2h ≥ 200 mg/dL ou glicemia casual ≥ 200 com sintomas","HbA1c ≥ 5,7% isoladamente","glicemia casual ≥ 140 mg/dL sem sintomas","TOTG 2h ≥ 140 mg/dL"],a:1,e:"Jejum ≥ 126; HbA1c ≥ 6,5%; TOTG 2h ≥ 200; casual ≥ 200 com sintomas clássicos."},
+{q:"A hipoglicemia em paciente consciente é tratada, imediatamente, com:",o:["água em grande quantidade","insulina de ação rápida","15 g de carboidrato de absorção rápida, reavaliando em 15 minutos","jejum até estabilizar","somente proteínas"],a:2,e:"Regra dos 15: 15 g de carboidrato rápido e nova medição após 15 minutos."},
+{q:"Paciente hipoglicêmico inconsciente: a conduta é:",o:["oferecer açúcar dissolvido em água","administrar insulina","não oferecer nada pela boca, posição lateral de segurança e acionar SAMU 192","deitar de bruços e aguardar","massagear as mãos e esperar"],a:3,e:"Risco de aspiração: nada pela boca; glicose IV é conduta hospitalar."},
+{q:"A abordagem breve do tabagismo usa os 5 A's:",o:["Ask, Advise, Assess, Assist, Arrange","Avaliar, Avisar, Agendar, Acompanhar, Anotar","Acolher, Apoiar, Avaliar, Avisar, Agir","Anamnese, Avaliação, Aconselhamento, Assistência, Alta","Abrir, Aferir, Avisar, Agendar, Auditar"],a:0,e:"Perguntar, aconselhar, avaliar, assistir e acompanhar — o ACS não prescreve a terapia."},
+{q:"Pelo IMC, obesidade III corresponde a:",o:["25 a 29,9","30 a 34,9","35 a 39,9","≥ 40","< 18,5"],a:3,e:"Sobrepeso 25-29,9; obesidade I 30-34,9; II 35-39,9; III ≥ 40."},
+{q:"Sinais de gravidade da COVID-19 incluem:",o:["perda de olfato isolada","coriza leve","dispneia, saturação abaixo de 95%, tiragem e confusão","fadiga leve","odorato preservado"],a:2,e:"Queda de saturação, tiragem, dor torácica e confusão exigem encaminhamento."},
+{q:"A PNAISC recomenda aleitamento materno:",o:["exclusivo até 6 meses, complementado até 2 anos ou mais","exclusivo até 4 meses","somente até o primeiro mês","apenas com leite artificial","até 12 meses, sem complementação"],a:0,e:"Exclusivo nos primeiros seis meses e complementado até dois anos ou mais."},
+{q:"O pré-natal de risco habitual prevê, no mínimo:",o:["4 consultas, sendo a primeira até a 20ª semana","6 consultas, sendo a primeira até a 12ª semana","8 consultas, sendo a primeira até a 16ª semana","3 consultas no terceiro trimestre","1 consulta no primeiro trimestre"],a:1,e:"Mínimo de seis consultas, com a primeira até a 12ª semana."},
+{q:"O Estatuto da Pessoa Idosa (Lei 10.741/2003) considera idosa a pessoa com:",o:["55 anos ou mais","60 anos ou mais","65 anos ou mais","70 anos ou mais","75 anos ou mais"],a:1,e:"Idade ≥ 60 anos; quedas são a principal causa de hospitalização e o ACS atua na prevenção."},
+{q:"A Lei 10.216/2001 (Reforma Psiquiátrica) determina:",o:["internação obrigatória em hospital psiquiátrico","proteção dos direitos das pessoas com transtorno mental e vedação da internação em instituições asilares","tratamento exclusivamente medicamentoso","exclusão da atenção básica","fiscalização somente do CAPS"],a:1,e:"Cuidado em liberdade, com rede substitutiva e internamento apenas quando os recursos extra-hospitalares falharem."},
+{q:"Sobre o suicídio na atenção básica, é correto afirmar:",o:["perguntar sobre ideação suicida induz o ato","o ACS deve evitar o tema","perguntar não induz e o CVV 188 é um recurso de apoio","somente o psiquiatra pode conversar sobre o assunto","a atenção básica não trata esse tema"],a:2,e:"Perguntar não induz; fatores de risco incluem histórico, isolamento, desesperança e tentativa prévia."},
+{q:"O Programa Saúde na Escola foi instituído pelo:",o:["Decreto 6.286/2007","Lei 8.080/1990","Lei 11.350/2006","Portaria 2.436/2017","Decreto 7.053/2009"],a:0,e:"PSE: intersetorial entre Ministério da Saúde e Ministério da Educação."},
+{q:"A Lei Brasileira de Inclusão (13.146/2015) define deficiência como impedimento:",o:["de curto prazo, sem relação com barreiras","de longo prazo que, em interação com barreiras, pode obstruir a participação plena","exclusivamente físico","apenas intelectual","que depende de diagnóstico hospitalar"],a:1,e:"A LBI adota o modelo social: impedimento de longo prazo em interação com barreiras."},
+{q:"A atenção à população em situação de rua conta com:",o:["Consultório na Rua (CnaR), equipe móvel do SUS","obrigatoriedade de comprovante de residência para cadastro","atendimento apenas em hospitais","exclusão da atenção básica","restrição a campanhas de vacinação"],a:0,e:"A Política Nacional (Decreto 7.053/2009) prevê CnaR; a AB pode cadastrar com endereço de referência."},
+{q:"O Subsistema de Atenção à Saúde Indígena (SASISUS) foi criado pela:",o:["Lei 9.836/1999 (Lei Arouca)","Lei 8.080/1990","Lei 13.146/2015","Lei 12.764/2012","Portaria 2.436/2017"],a:0,e:"A Lei Arouca organiza o SASISUS, com DSEI, CASAI e equipes multidisciplinares."},
+{q:"A Lei 12.764/2012 institui a política de proteção dos direitos da pessoa com:",o:["deficiência auditiva","TEA, equiparando-a a pessoa com deficiência para todos os fins legais","doença rara","hipertensão","diabetes"],a:1,e:"A CIPTEA foi instituída pela Lei 13.977/2020."},
+{q:"A rede de frio do PNI conserva as vacinas entre:",o:["-20 °C e -10 °C","0 °C e +2 °C","+2 °C e +8 °C","+10 °C e +15 °C","temperatura ambiente"],a:2,e:"Faixa de +2 a +8 °C, com controle de temperatura duas vezes ao dia."},
+{q:"É contraindicação absoluta de vacinação:",o:["reação anafilática prévia a componente da vacina","febre baixa","resfriado leve","amamentação","uso de antibiótico"],a:0,e:"Anafilaxia é absoluta; febre alta e doença aguda grave determinam adiamento."},
+{q:"Na gestação, são contraindicadas as vacinas:",o:["dTpa, hepatite B e influenza","de vírus vivo, como tríplice viral e varicela","apenas a vacina da gripe","somente hepatite B","todas as vacinas, sem exceção"],a:1,e:"Gestante recebe dTpa (a partir da 20ª semana), hepatite B e influenza; evita-se vírus vivo."},
+{q:"A Carta de Ottawa (1986), referência da promoção da saúde, propõe cinco:",o:["princípios doutrinários","campos de ação","níveis de prevenção","etapas do planejamento","indicadores de mortalidade"],a:1,e:"Políticas públicas saudáveis, ambientes favoráveis, ação comunitária, habilidades pessoais e reorientação dos serviços."},
+{q:"A Lei 14.601/2023 institui o novo Bolsa Família, cuja porta de entrada é:",o:["CadÚnico","Conselho de Saúde","SISAB","Cadastro Nacional de Estabelecimentos","Conselho Tutelar"],a:0,e:"O CadÚnico é a porta de entrada; no ACS, as condicionalidades de saúde incluem vacinação, acompanhamento nutricional e pré-natal."},
+{q:"A Educação Popular em Saúde tem como referencial Paulo Freire e se baseia em:",o:["transmissão de conteúdo técnico","dialogicidade, problematização e conscientização","palestras padronizadas","fiscalização de hábitos","substituição do saber popular pelo científico"],a:1,e:"Freire: educação como prática de liberdade, diálogo e problematização da realidade."},
+{q:"O erro clássico em educação em saúde é tratá-la como:",o:["troca de saberes","transmissão de informações da equipe para a população","construção compartilhada","roda de conversa","oficina participativa"],a:1,e:"Educação popular é troca e construção compartilhada, não repasse de informação."},
+{q:"O acolhimento na ESF é:",o:["sinônimo de triagem","classificação de risco por ordem de chegada","escuta qualificada e responsabilização pela necessidade do usuário","apenas agendamento de consultas","função exclusiva do médico"],a:2,e:"Triagem classifica; acolhimento escuta e responsabiliza, em qualquer ponto da rede."},
+{q:"Letramento em saúde significa a capacidade de:",o:["ler e escrever relatórios","compreender e usar a informação em saúde para decidir","declarar o saber popular","preencher fichas do SISAB","obter títulos acadêmicos"],a:1,e:"É a competência para compreender, avaliar e aplicar informações na tomada de decisão."},
+{q:"O Programa Mais Saúde com Agente foi criado pela Portaria GM/MS 5.025/2021 e visa:",o:["formação técnica de ACS e ACE, em EAD com momentos presenciais, em parceria com CONASEMS e UFRGS","contratação de médicos estrangeiros","financiamento de hospitais","aquisição de equipamentos de imagem","criação de conselhos estaduais"],a:0,e:"O programa é instrumento federal da formação técnica dos agentes, habilitando-o para o art. 3º, § 4º."},
+{q:"A perda de oportunidade vacinal ocorre quando:",o:["a vacina é aplicada no dia correto","o profissional deixa de vacinar durante um contato com a pessoa elegível","a dose é registrada no SISAB","a caderneta é conferida na visita","a vacina está na rede de frio"],a:1,e:"Verificar a caderneta em toda visita e vacinar no contato é obrigatório: não aproveitar o contato é erro grave."}
+],
+};
+let questoesAtuais = [];
+let indiceAtual = 0;
+let timerId = null;
+let ticks = 0;
+
+const MATERIA_NOME = { LP: 'Língua Portuguesa', LE: 'Legislação Específica', CE: 'Conhecimentos Específicos' };
+
+function abrirSimulado(id) {
+  if (state.current) {
+    if (state.current.provaId === id) {
+      retomarProva();
+      return;
+    }
+    abrirModal({
+      titulo: 'Prova em andamento',
+      texto: 'O simulado ' + pad2(state.current.provaId) + ' está aberto. Iniciar o ' + pad2(id) + ' descarta as respostas da atual.',
+      confirmar: 'Descartar e iniciar',
+      cancelar: 'Voltar',
+      perigo: true,
+      aoConfirmar: () => {
+        state.current = null;
+        salvar();
+        iniciarProva(id);
+      }
+    });
+    return;
+  }
+
+  const anterior = state.results[id];
+  if (!anterior) {
+    iniciarProva(id);
+    return;
+  }
+
+  abrirModal({
+    titulo: 'Simulado ' + pad2(id),
+    texto: 'Nota registrada: ' + anterior.score + '/100. Refazer substitui essa nota.',
+    confirmar: 'Refazer prova',
+    cancelar: 'Ver resultado',
+    aoConfirmar: () => iniciarProva(id),
+    aoCancelar: () => verResultado(id)
+  });
+}
+
+function iniciarProva(id) {
+  questoesAtuais = questionario(id);
+  indiceAtual = 0;
+  state.current = { provaId: id, answers: {}, remaining: TEMPO_PROVA, indice: 0 };
+  salvar();
+  $('#exam-name').textContent = 'Simulado ' + pad2(id);
+  $('#exam-sub').textContent = '30 questões · corte 50';
+  entrarNaProva();
+  iniciarTimer();
+}
+
+function retomarProva() {
+  const cur = state.current;
+  if (!cur) return;
+  questoesAtuais = questionario(cur.provaId);
+  indiceAtual = Number.isInteger(cur.indice) ? Math.max(0, Math.min(29, cur.indice)) : 0;
+  $('#exam-name').textContent = 'Simulado ' + pad2(cur.provaId);
+  $('#exam-sub').textContent = 'prova retomada · corte 50';
+  entrarNaProva();
+  iniciarTimer();
+}
+
+function entrarNaProva() {
+  irPara('exam');
+  renderQuestao();
+  renderMapa();
+  atualizarTimer();
+}
+
+function iniciarTimer() {
+  pararTimer();
+  ticks = 0;
+  timerId = setInterval(() => {
+    if (!state.current) {
+      pararTimer();
+      return;
+    }
+    state.current.remaining = Math.max(0, state.current.remaining - 1);
+    ticks++;
+    atualizarTimer();
+    if (ticks % 5 === 0) salvar();
+    if (state.current.remaining === 0) {
+      pararTimer();
+      finalizarProva(true);
+    }
+  }, 1000);
+}
+
+function pararTimer() {
+  if (timerId) clearInterval(timerId);
+  timerId = null;
+}
+
+function atualizarTimer() {
+  if (!state.current) return;
+  const total = state.current.remaining;
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  const caixa = $('#exam-timer');
+  caixa.querySelector('span').textContent = pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  caixa.classList.toggle('warn', total <= 1800 && total > 300);
+  caixa.classList.toggle('danger', total <= 300);
+}
+
+function renderQuestao() {
+  const q = questoesAtuais[indiceAtual];
+  const escolhida = state.current.answers[indiceAtual];
+  $('#question-card').innerHTML = `
+    <div class="q-head">
+      <span class="qnum">${pad2(indiceAtual + 1)} / 30</span>
+      <span>${MATERIA_NOME[q.materia]}</span>
+      <span>Peso ${q.peso}</span>
+    </div>
+    <div class="q-text">${esc(q.q)}</div>
+    <div class="options">
+      ${q.o.map((op, i) => `<button class="option${escolhida === i ? ' sel' : ''}" data-alt="${i}" aria-pressed="${escolhida === i}">
+        <span class="letter">${LETRAS[i]}</span><span>${esc(op)}</span>
+      </button>`).join('')}
+    </div>`;
+}
+
+function renderMapa() {
+  if (!state.current) return;
+  const respondidas = Object.keys(state.current.answers).length;
+  $('#answered-count').textContent = respondidas + '/30';
+  $('#q-progress-bar').style.width = ((respondidas / 30) * 100) + '%';
+  $('#q-count').textContent = pad2(indiceAtual + 1) + ' / 30';
+  $('#palette').innerHTML = questoesAtuais.map((_, i) => {
+    const tem = Object.prototype.hasOwnProperty.call(state.current.answers, i);
+    return `<button data-q="${i}" class="${tem ? 'answered' : ''}${i === indiceAtual ? ' current' : ''}" aria-label="Questão ${i + 1}${tem ? ', respondida' : ', em aberto'}">${pad2(i + 1)}</button>`;
+  }).join('');
+  $('#btn-prev').disabled = indiceAtual === 0;
+  $('#btn-next').disabled = indiceAtual === questoesAtuais.length - 1;
+}
+
+function selecionar(alt) {
+  if (!state.current) return;
+  state.current.answers[indiceAtual] = alt;
+  salvar();
+  renderQuestao();
+  renderMapa();
+}
+
+function navegarPara(i) {
+  if (i < 0 || i >= questoesAtuais.length) return;
+  indiceAtual = i;
+  state.current.indice = i;
+  salvar();
+  renderQuestao();
+  renderMapa();
+  $('#question-card').scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+function finalizarProva(auto) {
+  if (!state.current) return;
+  const cur = state.current;
+  const brancos = questoesAtuais.length - Object.keys(cur.answers).length;
+
+  const concluir = () => {
+    pararTimer();
+    let lp = 0, le = 0, ce = 0;
+    const avaliacoes = questoesAtuais.map((q, i) => {
+      const escolhida = cur.answers[i];
+      const ok = escolhida === q.a;
+      if (ok) {
+        if (q.materia === 'LP') lp++;
+        else if (q.materia === 'LE') le++;
+        else ce++;
+      }
+      return { ok, escolhida };
+    });
+    const nota = lp * 2 + le * 3 + ce * 5;
+    const anterior = state.results[cur.provaId];
+    const resultado = {
+      score: nota,
+      lp: lp * 2, le: le * 3, ce: ce * 5,
+      lpAcertos: lp, leAcertos: le, ceAcertos: ce,
+      answers: cur.answers,
+      date: new Date().toISOString(),
+      elapsed: TEMPO_PROVA - cur.remaining,
+      attempts: (anterior && anterior.attempts ? anterior.attempts : 0) + 1,
+      best: Math.max(nota, anterior && anterior.best ? anterior.best : 0)
+    };
+    state.results[cur.provaId] = resultado;
+    state.current = null;
+    salvar();
+    mostrarResultado(cur.provaId, resultado, avaliacoes, questoesAtuais);
+    toast('Nota salva.');
+  };
+
+  if (!auto && brancos > 0) {
+    abrirModal({
+      titulo: 'Finalizar com questões em branco?',
+      texto: brancos + (brancos === 1 ? ' questão sem resposta. Vale zero.' : ' questões sem resposta. Valem zero.') + ' Depois de finalizar, não dá para voltar.',
+      confirmar: 'Finalizar',
+      cancelar: 'Continuar prova',
+      perigo: true,
+      aoConfirmar: concluir
+    });
+  } else {
+    concluir();
+  }
+}
+
+function verResultado(id) {
+  const res = state.results[id];
+  if (!res) return;
+  const qs = questionario(id);
+  const avaliacoes = qs.map((q, i) => ({ ok: res.answers[i] === q.a, escolhida: res.answers[i] }));
+  mostrarResultado(id, res, avaliacoes, qs);
+}
+
+function mostrarResultado(id, res, avaliacoes, revisao) {
+  const aprovado = res.score >= CUT;
+  const data = new Date(res.date);
+  const dataFmt = data.toLocaleDateString('pt-BR') + ' · ' + data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const acertos = res.lpAcertos + res.leAcertos + res.ceAcertos;
+  const usado = TEMPO_PROVA - res.elapsed;
+  const tempo = pad2(Math.floor(usado / 3600)) + ':' + pad2(Math.floor((usado % 3600) / 60)) + ':' + pad2(usado % 60);
+
+  const destaques = [
+    { curto: 'LP', nome: 'Língua Portuguesa', pts: res.lp, max: 20, ac: res.lpAcertos },
+    { curto: 'LE', nome: 'Legislação', pts: res.le, max: 30, ac: res.leAcertos },
+    { curto: 'CE', nome: 'Conhecimentos específicos', pts: res.ce, max: 50, ac: res.ceAcertos }
+  ];
+
+  const orientacao = aprovado
+    ? 'Nota ' + res.score + '. Corte 50, meta 85. ' + (res.ce < 35 ? 'CE vale 5 por acerto e entra no desempate. Suba essa matéria primeiro.' : 'CE ficou em ' + res.ce + '/50. Feche os detalhes abaixo.')
+    : 'Faltaram ' + (CUT - res.score) + ' pontos para o corte. Um acerto em CE vale 5. Comece por ali.';
+
+  $('#screen-result').innerHTML = `
+    <div class="result-top">
+      <div>
+        <span class="result-badge ${aprovado ? 'ok' : 'bad'}">${aprovado ? 'Acima do corte' : 'Abaixo do corte'}</span>
+        <div class="big">${res.score}<small>/100</small></div>
+        <div class="result-meta">SIMULADO ${pad2(id)}<br>${dataFmt}<br>${acertos} acertos em 30 · ${tempo}</div>
+      </div>
+      <div class="result-break">
+        ${destaques.map((d) => `<div class="brk">
+          <div class="k">${d.curto} · ${d.nome}</div>
+          <div class="v">${d.pts}<small>/${d.max}</small></div>
+          <div class="s">${d.ac} acertos em 10</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <p class="result-note">${orientacao}${res.attempts > 1 ? '<br>Tentativas neste simulado: <b>' + res.attempts + '</b>. Melhor nota: <b>' + res.best + '/100</b>.' : ''}</p>
+    <div class="result-actions">
+      <button class="btn btn-solid" id="result-home">Voltar ao índice</button>
+      <button class="btn" id="result-redo">Refazer prova</button>
+    </div>
+    <section class="block">
+      <div class="block-head"><h2>Gabarito comentado</h2><button class="btn btn-sm" id="expand-all">Expandir tudo</button></div>
+      <p class="block-note">As questões erradas já abrem.</p>
+      <div class="review-list" id="review-list">
+        ${revisao.map((q, i) => {
+          const av = avaliacoes[i] || { ok: false, escolhida: undefined };
+          const rotulo = av.ok ? 'Certo' : (av.escolhida === undefined ? 'Em branco' : 'Errado');
+          const resumo = q.q.replace(/\s+/g, ' ').slice(0, 72);
+          return `<article class="rev ${av.ok ? 'ok' : 'no'}${av.ok ? '' : ' open'}" data-i="${i}">
+            <div class="rev-top">
+              <span class="rev-num">${pad2(i + 1)}</span>
+              <span class="rev-tag">${q.materia}</span>
+              <span class="rev-title">${esc(resumo)}</span>
+              <span class="rev-res">${rotulo}</span>
+              <span class="rev-caret">${av.ok ? '+' : '−'}</span>
+            </div>
+            <div class="rev-body">
+              <div class="rev-q">${esc(q.q)}</div>
+              <div class="rev-opts">
+                ${q.o.map((op, j) => `<div class="rev-opt${j === q.a ? ' correct' : ''}${j === av.escolhida && av.escolhida !== q.a ? ' picked-wrong' : ''}">${LETRAS[j]}) ${esc(op)}</div>`).join('')}
+              </div>
+              <div class="rev-exp"><b>Gabarito ${LETRAS[q.a]}.</b> ${esc(q.e)}</div>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+    </section>`;
+
+  $('#result-home').addEventListener('click', () => {
+    irPara('home');
+    renderHome();
+  });
+  $('#result-redo').addEventListener('click', () => abrirSimulado(id));
+  $('#expand-all').addEventListener('click', (ev) => {
+    const itens = $$('.rev');
+    const todos = itens.every((r) => r.classList.contains('open'));
+    itens.forEach((r) => {
+      r.classList.toggle('open', !todos);
+      $('.rev-caret', r).textContent = todos ? '+' : '−';
+    });
+    ev.currentTarget.textContent = todos ? 'Expandir tudo' : 'Recolher tudo';
+  });
+  $('#review-list').addEventListener('click', (ev) => {
+    const topo = ev.target.closest('.rev-top');
+    if (!topo) return;
+    const item = topo.parentElement;
+    const aberto = item.classList.toggle('open');
+    $('.rev-caret', item).textContent = aberto ? '−' : '+';
+  });
+
+  irPara('result');
+}
+
+$('#question-card').addEventListener('click', (ev) => {
+  const op = ev.target.closest('.option');
+  if (op) selecionar(Number(op.dataset.alt));
+});
+
+$('#palette').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-q]');
+  if (b) navegarPara(Number(b.dataset.q));
+});
+
+$('#btn-prev').addEventListener('click', () => navegarPara(indiceAtual - 1));
+$('#btn-next').addEventListener('click', () => navegarPara(indiceAtual + 1));
+$('#btn-finish').addEventListener('click', () => finalizarProva(false));
+$('#btn-finish-2').addEventListener('click', () => finalizarProva(false));
+
+$('#btn-quit').addEventListener('click', () => {
+  abrirModal({
+    titulo: 'Sair da prova?',
+    texto: 'As respostas e o tempo restante ficam salvos. Retome pelo índice de simulados.',
+    confirmar: 'Sair e salvar',
+    cancelar: 'Continuar prova',
+    aoConfirmar: () => {
+      if (state.current) state.current.indice = indiceAtual;
+      pararTimer();
+      salvar();
+      irPara('home');
+      renderHome();
+      toast('Prova salva.');
+    }
+  });
+});
+
+document.addEventListener('keydown', (ev) => {
+  if (!$('#screen-exam').classList.contains('active')) return;
+  if ($('#modal').classList.contains('open')) return;
+  if (/^[1-5]$/.test(ev.key)) {
+    selecionar(Number(ev.key) - 1);
+    return;
+  }
+  if (ev.key === 'ArrowRight') {
+    ev.preventDefault();
+    navegarPara(indiceAtual + 1);
+  } else if (ev.key === 'ArrowLeft') {
+    ev.preventDefault();
+    navegarPara(indiceAtual - 1);
+  }
+});
+
+function balancearBanco() {
+  let k = 0;
+  Object.keys(BANK).forEach((materia) => {
+    BANK[materia].forEach((q) => {
+      const alvo = k % 5;
+      k++;
+      const correta = q.o[q.a];
+      const resto = q.o.filter((_, i) => i !== q.a);
+      const rnd = mulberry32(k * 2654435761);
+      for (let i = resto.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        [resto[i], resto[j]] = [resto[j], resto[i]];
+      }
+      const novas = [];
+      for (let i = 0; i < 5; i++) novas.push(i === alvo ? correta : resto.shift());
+      q.o = novas;
+      q.a = alvo;
+    });
+  });
+}
+
+balancearBanco();
+renderHome();
+if (!state.perfil) abrirSeletor(true);
+
+</script>
+</body>
+</html>
