@@ -611,7 +611,7 @@ main{padding-top:22px}
   .pdf-questoes-label{text-align:center;font-size:9pt;margin-top:8pt}
   .pdf-pagina{
     box-sizing:border-box;
-    padding:113px 76px 76px 113px;
+    padding:113px 113px 76px 113px;
     break-before:page;
     page-break-before:always;
   }
@@ -921,7 +921,7 @@ function htmlQuestaoPdf(q, n) {
 function montarProvaPdf(id) {
   const qs = questionario(id);
   const medidor = document.createElement('div');
-  medidor.style.cssText = 'position:absolute;left:-10000px;top:0;width:283px;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.15;text-align:justify';
+  medidor.style.cssText = 'position:absolute;left:-10000px;top:0;width:265px;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.15;text-align:justify';
   document.body.appendChild(medidor);
   const alturas = qs.map((q, i) => {
     medidor.innerHTML = htmlQuestaoPdf(q, i + 1);
