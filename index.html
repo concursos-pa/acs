@@ -619,7 +619,7 @@ main{padding-top:22px}
   .pdf-colunas{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;align-items:start}
   .pdf-q{margin-bottom:.4cm;break-inside:avoid;page-break-inside:avoid;text-align:justify}
   .pdf-q .enunciado{margin:0 0 .4cm}
-  .pdf-op{margin:0 0 .1cm .6cm}
+  .pdf-op{margin:.1cm 0 0;text-align:right}
   .pdf-gab-col{break-inside:avoid;page-break-inside:avoid}
   .pdf-gab-tabela{width:100%;border-collapse:collapse;font-size:9pt}
   .pdf-gab-tabela th,.pdf-gab-tabela td{border:.5pt solid #000;padding:2.5pt 4pt;vertical-align:top;text-align:left}
@@ -830,7 +830,7 @@ main{padding-top:22px}
 'use strict';
 
 const LS_KEY = 'acs-guama-simulados-v1';
-const TOTAL_PROVAS = 20;
+const TOTAL_PROVAS = 30;
 const CUT = 50;
 const META = 85;
 const TEMPO_PROVA = 3 * 60 * 60;
@@ -928,7 +928,7 @@ function montarProvaPdf(id) {
     const bloco = medidor.firstElementChild;
     bloco.style.marginBottom = '4mm';
     bloco.querySelector('.enunciado').style.margin = '0 0 .4cm';
-    bloco.querySelectorAll('.pdf-op').forEach((op) => { op.style.margin = '0 0 .1cm .6cm'; });
+    bloco.querySelectorAll('.pdf-op').forEach((op) => { op.style.margin = '.1cm 0 0'; });
     return bloco.getBoundingClientRect().height + 16;
   });
   medidor.remove();
@@ -1275,7 +1275,7 @@ function renderRegister() {
   const pct = Math.round((m.n / TOTAL_PROVAS) * 100);
   const itens = [
     { k: 'Simulados no índice', v: TOTAL_PROVAS, f: '30 questões cada' },
-    { k: 'Concluídos', v: m.n + '<small>/20</small>', f: pct + '% do índice' },
+    { k: 'Concluídos', v: m.n + '<small>/' + TOTAL_PROVAS + '</small>', f: pct + '% do índice' },
     { k: 'Nota geral', v: (m.n ? Math.round(m.media) : 0) + '<small>/100</small>', f: m.n ? 'média de ' + m.n + (m.n === 1 ? ' prova' : ' provas') : 'sem provas' },
     { k: 'Melhor nota', v: (m.n ? m.melhor : 0) + '<small>/100</small>', f: m.n ? 'corte 50 · meta 85' : '—' }
   ];
@@ -1477,10 +1477,10 @@ lp: [
 {q:"'Silêncio ensurdecedor.' A figura de linguagem é:",o:["eufemismo","litote","ironia","parônimo","oxímoro"],a:4,e:"Termos que se excluem na mesma expressão: paradoxo/oxímoro."},
 {q:"'Que ótimo — perdi o cartão de convocação.' A figura de linguagem é:",o:["antítese","ironia","eufemismo","hipérbole","metáfora"],a:1,e:"Diz-se o contrário do que se quer dizer, com finalidade crítica: ironia."},
 {q:"'Li Machado de Assis antes da prova.' A figura de linguagem é:",o:["metáfora","metonímia","comparação","prosopopeia","hipérbole"],a:1,e:"O autor é substituído por sua obra: metonímia."},
-{q:"A nova norma precisa ser ____ antes de entrar em vigor.\n\nA palavra correta é:",o:["ratificada","retificada","ratificada e retificada","rectificada","ratificante"],a:0,e:"Ratificar é confirmar; retificar é corrigir. O contexto pede confirmação da norma."},
-{q:"O agente entregou a ____ do caso ao supervisor.\n\nA palavra correta é:",o:["discrição","descrição","descriminção","discriminação","descreição"],a:1,e:"Descrição é o ato de descrever; discrição é reserva no comportamento."},
-{q:"O risco é ____: a tempestade deve chegar em horas.\n\nA palavra correta é:",o:["eminente","eminente e iminente","iminente","eminenente","imanente"],a:2,e:"Iminente é o que está prestes a ocorrer; eminente é ilustre."},
-{q:"A ____ de treinamento começou às oito horas.\n\nA palavra correta é:",o:["cessão","sessão","seção","secção","cessão e seção"],a:1,e:"Sessão é reunião; cessão é ato de ceder; seção é divisão."},
+{q:"A nova norma precisa ser ____ antes de entrar em vigor.\n\nA palavra certa é:",o:["ratificada","retificada","ratificada e retificada","retificar","ratificante"],a:0,e:"Ratificar é confirmar; retificar é corrigir. O contexto pede confirmação da norma."},
+{q:"O agente entregou a ____ do caso ao supervisor.\n\nEscreve-se:",o:["discrição","descrição","descrevimento","discriminação","descreição"],a:1,e:"Descrição é o ato de descrever; discrição é reserva no comportamento."},
+{q:"O risco é ____: a tempestade deve chegar em horas.\n\nA grafia correta é:",o:["eminente","eminente e iminente","iminente","eminenente","imanente"],a:2,e:"Iminente é o que está prestes a ocorrer; eminente é ilustre."},
+{q:"A ____ de treinamento começou às oito horas.\n\nA palavra certa é:",o:["cessão","sessão","seção","secção","cessão e seção"],a:1,e:"Sessão é reunião; cessão é ato de ceder; seção é divisão."},
 {q:"Em 'mandioca' (PA) e 'macaxeira' (NE), temos variação:",o:["diatópica","diastrática","diafásica","diamésica","histórica"],a:0,e:"Variação geográfica/regionais: diatópica."},
 {q:"A mudança de 'vossa mercê' para 'você' é exemplo de variação:",o:["diatópica","diafásica","diamésica","histórica","diastrática"],a:3,e:"Variação diacrônica/histórica: mudança da língua ao longo do tempo."},
 {q:"Sobre variedades linguísticas não padrão, a afirmação correta é:",o:["são erros que devem ser corrigidos em toda situação","têm lógica própria e são adequadas ao seu contexto de uso","não obedecem a regra alguma","devem ser evitadas na fala espontânea","são próprias apenas de povos sem escolaridade"],a:1,e:"A adequação é o critério: não existe variedade errada, existe uso inadequado à situação."},
@@ -1507,21 +1507,21 @@ lp: [
 {q:"Em 'Aspira ao cargo de ACS', o verbo 'aspirar' pede:",o:["sem preposição","a","de","com","em"],a:1,e:"Aspirar no sentido de desejar é VTI com 'a'. Cheirar é uso transitivo direto."},
 {q:"Em 'Isso implica mudanças na rotina', o verbo 'implicar':",o:["pede preposição a","pede preposição com","não pede preposição","pede preposição de","pede preposição em"],a:2,e:"Implicar no sentido de acarretar é VTD: 'implica mudanças'."},
 {q:"Prefiro estudar ____ trabalhar.\n\nA preposição correta é:",o:["de","com","por","a","do"],a:3,e:"'Preferir' pede 'a': 'prefiro estudar a trabalhar'. Nunca 'mais que'."},
-{q:"Obedece ____ normas da unidade.\n\nA forma correta é:",o:["as","às","aos","pelas","das"],a:1,e:"Obedecer pede preposição a; como 'normas' admite artigo, ocorre crase: 'às normas'."},
+{q:"Obedece ____ normas da unidade.\n\nA grafia correta é:",o:["as","às","aos","pelas","das"],a:1,e:"Obedecer pede preposição a; como 'normas' admite artigo, ocorre crase: 'às normas'."},
 {q:"Em 'O agente, visitou a família', o erro de pontuação está:",o:["na vírgula entre sujeito e verbo","na ausência de vírgula após 'agente'","no ponto final","na ausência de dois-pontos","na vírgula após 'família'"],a:0,e:"Não se usa vírgula entre sujeito e verbo, mesmo que o sujeito seja longo."},
 {q:"Em 'Candidato, leia o edital', a vírgula marca:",o:["aposto","vocativo","adjunto adverbial deslocado","oração explicativa","enumeração"],a:1,e:"Vocativo é sempre isolado por vírgula."},
 {q:"Em 'São Miguel do Guamá, cidade do Pará, sede do certame', o trecho entre vírgulas é:",o:["vocativo","adjunto adverbial","aposto explicativo","objeto direto","oração restritiva"],a:2,e:"'cidade do Pará' explica e retoma o substantivo: aposto explicativo entre vírgulas."},
 {q:"Em 'Encaminhe o caso ao setor responsável: a vigilância epidemiológica', os dois-pontos introduzem:",o:["uma consequência","uma enumeração","uma citação","uma explicação","uma oposição"],a:3,e:"Dois-pontos introduzem explicação/esclarecimento do que foi dito antes."},
-{q:"A ____ de vacinas para a unidade foi autorizada.\n\nA palavra correta é:",o:["cessão","sessão","seção","sessão e seção","cessão e seção"],a:0,e:"Cessão é o ato de ceder/transferir; sessão é reunião; seção é divisão."},
-{q:"O pedido de inscrição foi ____ por falta de documento.\n\nA palavra correta é:",o:["deferido","indeferido","diferido","deferente","diferente"],a:1,e:"Indeferir é negar o pedido; deferir é conceder; diferir é adiar ou discordar."},
-{q:"O ____ do cargo termina em 2027.\n\nA palavra correta é:",o:["mandado","mandato","mandamento","mandante","mandatário"],a:1,e:"Mandato é o período de exercício do cargo; mandado é ordem judicial."},
+{q:"A ____ de vacinas para a unidade foi autorizada.\n\nEscreve-se:",o:["cessão","sessão","seção","sessão e seção","cessão e seção"],a:0,e:"Cessão é o ato de ceder/transferir; sessão é reunião; seção é divisão."},
+{q:"O pedido de inscrição foi ____ por falta de documento.\n\nA grafia correta é:",o:["deferido","indeferido","diferido","deferente","diferente"],a:1,e:"Indeferir é negar o pedido; deferir é conceder; diferir é adiar ou discordar."},
+{q:"O ____ do cargo termina em 2027.\n\nA palavra certa é:",o:["mandado","mandato","mandamento","mandante","mandatário"],a:1,e:"Mandato é o período de exercício do cargo; mandado é ordem judicial."},
 {q:"Todas as palavras estão corretamente acentuadas em:",o:["médico, lâmpada, rápido","medico, lampada, rápido","médico, lampada, rapido","medico, lâmpada, rápido","médico, lâmpada, rapido"],a:0,e:"Proparoxítonas são sempre acentuadas: mé-di-co, lâm-pa-da, rá-pi-do."},
 {q:"São paroxítonas acentuadas corretamente:",o:["fácil, hífen, açúcar, tórax","facil, hifen, acucar, torax","fácil, hifen, açúcar, tórax","facil, hífen, açúcar, torax","fácil, hífen, acúcar, tórax"],a:4,e:"Paroxítonas terminadas em -l, -n, -r e -x recebem acento."},
 {q:"Recebem acento por serem hiatos com i ou u tônico:",o:["saúde, juízes, baú","saude, juizes, bau","saúde, juizes, baú","saude, juízes, bau","saude, juizes, bau"],a:0,e:"I/u tônicos sozinhos ou seguidos de s formam hiato e são acentuados."},
 {q:"De acordo com o Acordo Ortográfico, a palavra 'ideia':",o:["deve ser acentuada por ter ditongo aberto","não recebe acento, por ser paroxítona com ditongo","recebe acento diferencial","é proparoxítona","deve ser escrita 'idéia'"],a:1,e:"Ditongos abertos éi/éu/ói só são acentuados em oxítonas: 'ideia' fica sem acento."},
-{q:"Entreguei o relatório ____ enfermeira da equipe.\n\nA forma correta é:",o:["à","a","ao","aos","às"],a:0,e:"Encontrei ao médico → entreguei à enfermeira: preposição a + artigo a."},
-{q:"Refiro-me ____quela situação identificada na visita.\n\nA forma correta é:",o:["a","à","ao","às","aos"],a:1,e:"A + demonstrativo 'aquela' = àquela; há crase antes de pronomes demonstrativos."},
-{q:"Voltarei ____ casa ainda hoje, depois da reunião.\n\nA forma correta é:",o:["à","ao","a","às","na"],a:2,e:"'Casa' própria, sem determinante, não admite artigo: 'voltar a casa'."},
+{q:"Entreguei o relatório ____ enfermeira da equipe.\n\nEscreve-se:",o:["à","a","ao","aos","às"],a:0,e:"Encontrei ao médico → entreguei à enfermeira: preposição a + artigo a."},
+{q:"Refiro-me ____quela situação identificada na visita.\n\nA forma certa é:",o:["a","à","ao","às","aos"],a:1,e:"A + demonstrativo 'aquela' = àquela; há crase antes de pronomes demonstrativos."},
+{q:"Voltarei ____ casa ainda hoje, depois da reunião.\n\nA grafia correta é:",o:["à","ao","a","às","na"],a:2,e:"'Casa' própria, sem determinante, não admite artigo: 'voltar a casa'."},
 {q:"'Canção do Exílio', de Gonçalves Dias, pertence à:",o:["1ª geração do Romantismo, de caráter indianista e nacionalista","2ª geração do Romantismo, marcada pelo 'mal do século'","3ª geração do Romantismo, condoreira","Realismo","Parnasianismo"],a:0,e:"Gonçalves Dias é o autor-chave da 1ª geração romântica, indianista."},
 {q:"O marco do Realismo no Brasil é:",o:["Suspiros Poéticos e Saudades (1836)","Memórias Póstumas de Brás Cubas (1881)","Semana de Arte Moderna (1922)","Os Sertões (1902)","Grande Sertão: Veredas (1956)"],a:1,e:"Memórias Póstumas de Brás Cubas (1881), de Machado de Assis, marca o Realismo."},
 {q:"'O Cortiço', de Aluísio Azevedo, é obra representativa do:",o:["Romantismo","Realismo","Naturalismo","Simbolismo","Concretismo"],a:2,e:"Determinismo, cientificismo e zoomorfização marcam o Naturalismo de Aluísio Azevedo."},
@@ -1589,7 +1589,7 @@ le: [
 {q:"A atividade de ACS e ACE, conforme o art. 2º da Lei 11.350/2006, é exercida:",o:["exclusivamente no âmbito do SUS","também em clínicas privadas, livremente","em qualquer serviço de saúde, público ou privado","apenas em hospitais de urgência","somente em campanhas eleitorais"],a:0,e:"Texto literal do art. 2º, caput."},
 {q:"O art. 3º da Lei 11.350 define que o ACS exerce atividades de prevenção de doenças e promoção da saúde:",o:["a partir dos referenciais da Educação Popular em Saúde, mediante ações domiciliares ou comunitárias, individuais ou coletivas, sob supervisão do gestor","por meio de palestras padronizadas, sem supervisão","exclusivamente na unidade de saúde","com autonomia para prescrever medicamentos","apenas em campanhas de vacinação"],a:0,e:"O caput do art. 3º traz todos esses elementos."},
 {q:"A Lei 11.350/2006 define Educação Popular em Saúde como práticas:",o:["político-pedagógicas, baseadas no diálogo entre saberes culturais, sociais e científicos e na valorização dos saberes populares","exclusivamente informativas, voltadas a corrigir hábitos da população","de fiscalização das práticas de saúde da comunidade","de repetição de conteúdo técnico em palestras","restritas ao ambiente escolar"],a:0,e:"Art. 3º, § 1º: diálogo de saberes, autocuidado, participação popular e fortalecimento do vínculo."},
-{q:"A atividade precípua do ACS, nos termos do art. 3º, § 2º, da Lei 11.350/2006, é:",o:["o cadastramento de famílias no primeiro dia de trabalho","a realização de visitas domiciliares rotineiras, casa a casa, para busca de pessoas com sinais ou sintomas e encaminhamento à unidade de referência","a aplicação de questionários na unidade","a prolação de palestras mensais","a fiscalização sanitária dos domicílios"],a:1,e:"Precípua = visita domiciliar rotineira, casa a casa. Não é cadastramento nem palestra."},
+{q:"A atividade precípua do ACS, nos termos do art. 3º, § 2º, da Lei 11.350/2006, é:",o:["o cadastramento de famílias no primeiro dia de trabalho","a realização de visitas domiciliares rotineiras, casa a casa, para busca de pessoas com sinais ou sintomas e encaminhamento à unidade de referência","a aplicação de questionários na unidade","a realização de palestras mensais","a fiscalização sanitária dos domicílios"],a:1,e:"Precípua = visita domiciliar rotineira, casa a casa. Não é cadastramento nem palestra."},
 {q:"Entre as visitas domiciliares regulares e periódicas previstas no art. 3º, § 3º, IV, da Lei 11.350, está o acompanhamento da lactante:",o:["nos 6 meses seguintes ao parto","nos 2 meses seguintes ao parto","apenas no primeiro mês","até 12 meses após o parto","somente até a alta hospitalar"],a:0,e:"Alínea 'b': lactante nos seis meses seguintes ao parto."},
 {q:"O art. 3º, § 3º, IV, 'e', da Lei 11.350 atribui ao ACS a visita à pessoa idosa com promoção de saúde, estímulo a atividades físicas e:",o:["prevenção de quedas e acidentes domésticos","aferição diária de pressão arterial","prescrição de exercícios","-administração de medicamentos","sutura de ferimentos"],a:0,e:"Texto literal da alínea 'e'."},
 {q:"O acompanhamento de condicionalidades de programas sociais pelo ACS, previsto no art. 3º, § 3º, VI, da Lei 11.350, é feito em parceria com:",o:["CRAS","CAPS","Conselho Tutelar","Delegacia da Mulher","Secretaria de Educação"],a:0,e:"O inciso VI cita expressamente os Centros de Referência de Assistência Social (CRAS)."},
