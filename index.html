@@ -24,6 +24,13 @@
   --orange:#ff9f0a;
   --red:#ff453a;
   --radius:14px;
+  --panel:#111316;
+  --line:rgba(148,178,220,.12);
+  --glass:rgba(0,0,0,.78);
+  --solid:#1c1c1e;
+  --soft:rgba(10,132,255,.12);
+  --blue-border:rgba(10,132,255,.26);
+  --tint-2:#3a3a3c;
 }
 *,*::before,*::after{
   box-sizing:border-box;
@@ -42,7 +49,7 @@ body{
   line-height:1.5;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:rgba(10,132,255,.35);color:#fff}
+::selection{background:var(--blue-border);color:var(--label)}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .mono{font-family:inherit}
@@ -90,6 +97,7 @@ h1 span{display:block}
 .register{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .register > div{
   background:var(--surface);
+  border:1px solid var(--line);
   border-radius:var(--radius);
   padding:14px 16px;
 }
@@ -149,32 +157,31 @@ h1 span{display:block}
 }
 .filters button:hover{color:var(--label)}
 .filters button.active{background:#636366;color:#fff}
-.ledger{background:var(--surface);border-radius:var(--radius);overflow:hidden}
-.exam-row{
+.vazio-wrap{grid-column:1/-1;display:flex;justify-content:center;align-items:center;padding:36px 0}
+.vazio-wrap .block-note{text-align:center;white-space:nowrap;color:var(--label-3);max-width:none}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;align-items:stretch}
+.exam-tile{
+  aspect-ratio:1/0.8;
   display:grid;
-  grid-template-columns:38px minmax(0,1fr) auto 62px 14px;
-  gap:12px;
-  align-items:center;
-  padding:13px 16px;
-  border-bottom:.5px solid var(--separator);
+  place-items:center;
+  padding:clamp(5px,1vw,9px);
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:var(--surface);
   cursor:pointer;
-  transition:background 150ms ease-out;
+  transition:transform 150ms ease-out,border-color 150ms ease-out;
+  min-width:0;
+  max-width:120px;
 }
-.exam-row:last-child{border-bottom:0}
-.exam-row:hover{background:var(--surface-2)}
-.exam-row:active{background:#3a3a3c}
-.exam-row .num{font-size:14px;font-weight:600;color:var(--label-3);font-variant-numeric:tabular-nums}
-.exam-row.done .num{color:var(--green)}
-.exam-row h3{font-size:15px;font-weight:600;letter-spacing:-.01em}
-.exam-row .meta{font-size:11px;color:var(--label-3);margin-top:3px}
-.status{font-size:11px;color:var(--label-2);white-space:nowrap}
-.status.ok{color:var(--green)}
-.status.run{color:var(--blue)}
-.status.bad{color:var(--orange)}
-.score{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.score.none{font-size:11px;font-weight:400;color:var(--label-3)}
-.arrow{font-size:14px;color:var(--label-3);text-align:right;transition:color 150ms ease-out}
-.exam-row:hover .arrow{color:var(--blue)}
+.exam-tile:hover{transform:translateY(-2px);border-color:var(--label-3)}
+.exam-tile:active{transform:none}
+.tile-num{font-size:clamp(12px,1.8vw,17px);font-weight:700;color:var(--label);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.exam-tile.pendente{background:#2c2c2e;border-color:#3a3a3c}
+.exam-tile.pendente .tile-num{color:#a7a7ad}
+.exam-tile.em-andamento{background:#6d5714;border-color:#a3831f}
+.exam-tile.em-andamento .tile-num{color:#ffd75e}
+.exam-tile.finalizado{background:#12401f;border-color:#2e8b47}
+.exam-tile.finalizado .tile-num{color:#69d98a}
 
 /* ---------- botões ---------- */
 .btn{
@@ -190,7 +197,7 @@ h1 span{display:block}
   color:var(--label);
   transition:background 150ms ease-out,opacity 150ms ease-out;
 }
-.btn:hover{background:#3a3a3c}
+.btn:hover{background:var(--tint-2)}
 .btn:active{opacity:.7}
 .btn-solid{background:var(--blue);color:#fff}
 .btn-solid:hover{background:#3d9bff}
@@ -209,7 +216,7 @@ h1 span{display:block}
   gap:14px;
   padding:12px 0;
   border-bottom:.5px solid var(--separator);
-  background:rgba(0,0,0,.78);
+  background:var(--glass);
   -webkit-backdrop-filter:saturate(180%) blur(20px);
   backdrop-filter:saturate(180%) blur(20px);
 }
@@ -255,7 +262,7 @@ h1 span{display:block}
 .option:last-child{border-bottom:0}
 .option:hover{background:var(--surface-2)}
 .option .letter{font-size:13px;font-weight:600;color:var(--label-3)}
-.option.sel{background:rgba(10,132,255,.16)}
+.option.sel{background:var(--soft)}
 .option.sel .letter{color:var(--blue)}
 .option.sel::after{content:'✓';color:var(--blue);font-weight:700;text-align:right}
 .q-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
@@ -280,7 +287,7 @@ h1 span{display:block}
   transition:background 150ms ease-out,color 150ms ease-out;
 }
 .pal-grid button:hover{color:var(--label)}
-.pal-grid button.answered{background:rgba(10,132,255,.24);color:var(--blue)}
+.pal-grid button.answered{background:var(--blue-border);color:var(--blue)}
 .pal-grid button.current{background:var(--blue);color:#fff}
 .palette .hint{font-size:11px;line-height:1.45;color:var(--label-3);margin-bottom:14px}
 
@@ -388,7 +395,7 @@ h1 span{display:block}
 .modal-box{
   width:100%;
   max-width:330px;
-  background:#1c1c1e;
+  background:var(--solid);
   border-radius:18px;
   padding:22px 20px 0;
   text-align:center;
@@ -408,9 +415,9 @@ h1 span{display:block}
   padding:14px 8px;
   font-size:14px;
 }
-.modal-actions .btn:hover{background:rgba(255,255,255,.05)}
+.modal-actions .btn:hover{background:var(--soft)}
 .modal-actions .btn-solid{background:transparent;color:var(--blue);font-weight:600}
-.modal-actions .btn-solid:hover{background:rgba(255,255,255,.05)}
+.modal-actions .btn-solid:hover{background:var(--soft)}
 .modal-actions .btn:first-child{border-right:.5px solid var(--separator)}
 .toast{
   position:fixed;
@@ -424,7 +431,7 @@ h1 span{display:block}
   font-size:13px;
   font-weight:500;
   color:var(--label);
-  background:rgba(44,44,46,.94);
+  background:var(--solid);
   -webkit-backdrop-filter:blur(18px);
   backdrop-filter:blur(18px);
   border:.5px solid var(--separator);
@@ -435,78 +442,10 @@ h1 span{display:block}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- botão de menu ---------- */
-.menu-flutuante{
-  position:fixed;
-  top:14px;
-  left:14px;
-  z-index:30;
-  width:40px;
-  height:40px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  font-size:16px;
-  color:var(--blue);
-  background:rgba(28,28,30,.88);
-  -webkit-backdrop-filter:saturate(180%) blur(18px);
-  backdrop-filter:saturate(180%) blur(18px);
-  border:.5px solid var(--separator);
-  transition:background 150ms ease-out;
-}
-.menu-flutuante:hover{background:#3a3a3c}
 main{padding-top:22px}
 .exam-top{top:0}
 .palette{top:74px}
 @media (max-width:760px){main{padding-top:64px}}
-
-.drawer-overlay{
-  position:fixed;
-  inset:0;
-  z-index:60;
-  background:rgba(0,0,0,.5);
-  opacity:0;
-  pointer-events:none;
-  transition:opacity 180ms ease-out;
-}
-.drawer-overlay.open{opacity:1;pointer-events:auto}
-.drawer{
-  position:fixed;
-  top:0;
-  bottom:0;
-  left:0;
-  z-index:61;
-  width:min(300px,84vw);
-  background:#1c1c1e;
-  border-right:.5px solid var(--separator);
-  transform:translateX(-102%);
-  transition:transform 180ms ease-out;
-  padding:24px 16px;
-  display:flex;
-  flex-direction:column;
-  gap:22px;
-}
-.drawer.open{transform:none}
-.drawer-titulo{font-size:20px;font-weight:700;letter-spacing:-.03em}
-.drawer-sub{font-size:12px;color:var(--label-3);margin-top:4px}
-.drawer-grupo{background:var(--surface-2);border-radius:12px;overflow:hidden}
-.drawer-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  width:100%;
-  padding:13px 14px;
-  font-size:14px;
-  text-align:left;
-  border-bottom:.5px solid var(--separator);
-  transition:background 150ms ease-out;
-}
-.drawer-item:last-child{border-bottom:0}
-.drawer-item:hover{background:#3a3a3c}
-.drawer-item i{width:20px;color:var(--blue);font-size:15px}
-.drawer-item.ativo{color:var(--blue);font-weight:600}
-.drawer-nota{font-size:12px;color:var(--label-3);line-height:1.5}
-.drawer-fechar{margin-top:auto}
 
 /* ---------- seletor de bairro ---------- */
 .sheet{
@@ -524,7 +463,7 @@ main{padding-top:22px}
 .sheet-card{
   width:min(520px,100%);
   max-height:min(86vh,760px);
-  background:#1c1c1e;
+  background:var(--solid);
   border-radius:20px 20px 0 0;
   display:flex;
   flex-direction:column;
@@ -554,7 +493,7 @@ main{padding-top:22px}
 .bairro-op .cod{font-size:11px;color:var(--label-3)}
 
 /* ---------- vagas ---------- */
-.vaga-card{background:var(--surface);border-radius:var(--radius);padding:16px;display:grid;gap:14px}
+.vaga-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:14px}
 .vaga-linha{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
 .vaga-linha .rot{font-size:12px;color:var(--label-2)}
 .vaga-linha .val{font-size:14px;font-weight:600}
@@ -574,11 +513,31 @@ main{padding-top:22px}
 .bairro-linha{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;padding:12px 14px;border-bottom:.5px solid var(--separator);text-align:left;transition:background 150ms ease-out}
 .bairro-linha:last-child{border-bottom:0}
 .bairro-linha:hover{background:var(--surface-2)}
-.bairro-linha.atual{background:rgba(10,132,255,.14)}
+.bairro-linha.atual{background:var(--soft)}
 .bairro-linha b{font-size:14px;font-weight:600;display:block}
 .bairro-linha span{font-size:11px;color:var(--label-3);display:block}
 .bairro-linha .v{font-size:12px;color:var(--label-2);text-align:right;white-space:nowrap}
 .bairro-linha .seta{color:var(--blue);text-align:right}
+
+/* ---------- grupos de acao ---------- */
+.grupo{background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.grupo-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:.5px solid var(--separator)}
+.linha-titulo{font-size:14px;font-weight:600}
+.linha-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.picker-button{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface-2);border:0;border-radius:10px;color:var(--label);font-size:13px;font-weight:500;padding:9px 12px;min-width:168px;transition:background 150ms ease-out}
+.picker-button:hover{background:var(--tint-2)}
+.picker-button i{color:var(--muted);font-size:11px}
+.grupo-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px}
+.grupo-acoes .btn{width:100%}
+.block-note.fora{margin-top:10px}
+.apostila-linha{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:12px;align-items:center;padding:15px 16px;border-bottom:.5px solid var(--separator)}
+.apostila-linha:last-child{border-bottom:0}
+.apostila-num{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--blue);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.apostila-txt strong{font-size:14px;font-weight:600;display:block}
+.apostila-txt span{font-size:11.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.4}
+.baixar{width:38px;height:38px;border-radius:11px;background:var(--surface-2);color:var(--blue);display:grid;place-items:center;font-size:14px;transition:background 150ms ease-out,color 150ms ease-out}
+.baixar:hover{background:var(--blue);color:#fff}
+@media (max-width:540px){.grupo-acoes{grid-template-columns:1fr}}
 
 /* ---------- impressão ---------- */
 #area-impressao{display:none}
@@ -638,6 +597,59 @@ main{padding-top:22px}
   .pdf-rodape-resumo{text-align:right;font-size:8pt;margin-top:8pt}
 }
 
+/* ---------- leitor de apostilas ---------- */
+.leitor{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:var(--bg)}
+.leitor.open{display:flex}
+.leitor-bar{
+  height:52px;flex:0 0 52px;display:flex;align-items:center;gap:12px;padding:0 12px;
+  background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid var(--separator)
+}
+.leitor-bar button{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--blue);padding:6px 8px;border-radius:9px;transition:background 150ms ease-out}
+.leitor-bar button:hover{background:var(--surface-2)}
+.leitor-bar strong{flex:1;font-size:14px;font-weight:600;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leitor-bar span{font-size:11px;color:var(--label-3);white-space:nowrap}
+.leitor-corpo{flex:1;overflow-y:auto;padding:22px 16px 72px}
+.ap-papel{max-width:900px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px 30px;box-shadow:0 18px 50px -20px rgba(0,0,0,.6)}
+.ap-kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--label-3);font-weight:600}
+.ap-papel h1{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif;font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:18px 0 0;max-width:16ch;color:var(--label)}
+.ap-regra{width:54px;height:3px;border-radius:2px;background:var(--blue);margin:20px 0}
+.ap-sub{font-size:14px;line-height:1.55;color:var(--label-2);margin-bottom:30px}
+.ap-sumario{background:var(--surface-2);border-radius:12px;padding:16px 18px;margin-bottom:8px}
+.ap-sumario h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--label-3);margin:0 0 10px;font-weight:600}
+.ap-sumario ol{margin:0;padding-left:18px;columns:2;column-gap:28px}
+.ap-sumario li{font-size:13px;line-height:1.9;color:var(--label);break-inside:avoid}
+.ap-secao{margin-top:38px}
+.ap-secao-head{display:flex;align-items:baseline;gap:12px;border-bottom:.5px solid var(--separator);padding-bottom:10px;margin-bottom:18px}
+.ap-secao-head span{font-family:inherit;font-size:26px;font-weight:700;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
+.ap-secao-head h2{font-family:inherit;font-size:18px;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.25;color:var(--label)}
+.ap-colunas{column-count:2;column-gap:28px}
+.ap-bloco{break-inside:avoid;margin-bottom:18px;background:var(--panel);border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.ap-papel p{font-size:13px;line-height:1.55;margin:0;color:var(--txt-2)}
+.ap-papel p + p{margin-top:8px}
+.ap-papel ul{margin:0;padding-left:18px}
+.ap-papel li{font-size:13px;line-height:1.5;margin-bottom:6px;color:var(--txt-2)}
+.ap-chave{background:var(--soft);border:1px solid var(--blue-border);border-left:3px solid var(--blue)}
+.ap-chave b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;font-weight:700}
+.ap-papel table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;overflow:hidden;border-radius:10px}
+.ap-papel th{background:var(--soft);color:var(--blue);text-align:left;padding:9px 10px;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border-bottom:.5px solid var(--separator)}
+.ap-papel td{padding:9px 10px;border-bottom:.5px solid var(--separator);vertical-align:top;line-height:1.45;color:var(--txt-2)}
+.ap-papel tr:last-child td{border-bottom:0}
+.ap-papel tr:nth-child(even) td{background:rgba(148,178,220,.04)}
+.ap-q{border-bottom:.5px solid var(--separator);padding:12px 0;break-inside:avoid}
+.ap-q:last-child{border-bottom:0}
+.ap-q .qn{font-size:12px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.ap-q .enun{font-size:13px;line-height:1.5;margin:5px 0 7px;color:var(--label)}
+.ap-q .op{font-size:12.5px;line-height:1.45;margin-left:10px;margin-bottom:3px;color:var(--txt-2)}
+.ap-q .gab{font-size:12px;background:var(--surface-2);border-radius:8px;padding:8px 10px;margin-top:8px;color:var(--txt-2)}
+@media (max-width:760px){
+  .ap-papel{padding:24px 18px}
+  .ap-colunas{column-count:1}
+  .ap-sumario ol{columns:1}
+  .leitor-bar span{display:none}
+  .ap-papel h1{font-size:28px}
+}
+
 /* ---------- responsivo ---------- */
 @media (max-width:700px){
   .exam-body{grid-template-columns:1fr}
@@ -653,8 +665,6 @@ main{padding-top:22px}
   .register .v{font-size:24px}
   .bar-row{grid-template-columns:minmax(0,1fr) 66px;gap:10px}
   .bar-track{display:none}
-  .exam-row{grid-template-columns:32px minmax(0,1fr) 56px;gap:8px;padding:12px 14px}
-  .exam-row .status,.exam-row .arrow{display:none}
   .exam-top{gap:9px;flex-wrap:wrap}
   .exam-top .meta{display:none}
   .exam-timer{font-size:16px}
@@ -675,23 +685,6 @@ main{padding-top:22px}
 </style>
 </head>
 <body>
-<button class="menu-flutuante" id="btn-menu" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
-
-<div class="drawer-overlay" id="drawer-overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Menu">
-  <div>
-    <div class="drawer-titulo">Área de atuação</div>
-    <div class="drawer-sub" id="drawer-bairro">—</div>
-  </div>
-  <nav class="drawer-grupo">
-    <button class="drawer-item ativo" data-ir="home"><i class="fa-solid fa-house"></i> Início</button>
-    <button class="drawer-item" data-ir="vagas"><i class="fa-solid fa-location-dot"></i> Vagas por bairro</button>
-    <button class="drawer-item" data-ir="trocar"><i class="fa-solid fa-arrow-right-arrow-left"></i> Trocar bairro</button>
-  </nav>
-  <p class="drawer-nota">A concorrência é por área de abrangência. A projeção usa a média das suas provas e o número de vagas imediatas do bairro.</p>
-  <button class="btn drawer-fechar" id="drawer-fechar">Fechar menu</button>
-</aside>
-
 <main class="wrap">
   <section id="screen-home" class="screen active">
     <div class="masthead">
@@ -711,50 +704,73 @@ main{padding-top:22px}
     <section class="block">
       <div class="block-head">
         <h2>Suas vagas</h2>
-        <button class="btn btn-sm" id="btn-trocar-bairro">Trocar bairro</button>
+        <div class="result-actions">
+          <button class="btn btn-sm" id="btn-trocar-bairro">Trocar bairro</button>
+          <button class="btn btn-sm btn-solid" id="btn-ver-vagas">Ver vagas</button>
+        </div>
       </div>
       <div class="vaga-card" id="vagas-home"></div>
     </section>
 
     <section class="block">
       <div class="block-head">
-        <h2>Imprimir em PDF</h2>
-        <span class="meta">prova e gabarito em arquivos separados</span>
+        <h2>Impressão</h2>
       </div>
-      <div class="vaga-card">
-        <div class="vaga-linha"><span class="rot">Simulado</span><select class="select-impressao" id="imprimir-prova" aria-label="Escolher simulado"></select></div>
-        <div class="result-actions">
+      <div class="grupo">
+        <div class="grupo-linha">
+          <div><div class="linha-titulo">Simulado</div><div class="linha-sub">Escolha a prova para gerar o PDF</div></div>
+          <button class="picker-button" id="btn-escolher-prova" aria-label="Escolher simulado"><span id="prova-escolhida">Simulado 01</span><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+        <div class="grupo-acoes">
           <button class="btn btn-solid" id="btn-imprimir-prova">Imprimir prova</button>
           <button class="btn" id="btn-imprimir-gabarito">Imprimir gabarito</button>
         </div>
-        <p class="block-note">Na janela de impressão, escolha “Salvar como PDF”. A prova sai em A4, duas colunas, seis questões por página e folha de respostas no fim.</p>
+      </div>
+      
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Apostilas</h2>
+      </div>
+      <div class="grupo">
+        <div class="apostila-linha">
+          <span class="apostila-num">01</span>
+          <div class="apostila-txt"><strong>Legislação, cargo e edital</strong><span>CF, Leis 8.080/8.142/11.350, PNAB e as regras do certame</span></div>
+          <button class="baixar" id="btn-abrir-apostila-1" aria-label="Abrir apostila 01"><i class="fa-solid fa-eye"></i></button>
+        </div>
+        <div class="apostila-linha">
+          <span class="apostila-num">02</span>
+          <div class="apostila-txt"><strong>Conhecimentos e Português</strong><span>APS, agravos, políticas, PNI e gramática de prova</span></div>
+          <button class="baixar" id="btn-abrir-apostila-2" aria-label="Abrir apostila 02"><i class="fa-solid fa-eye"></i></button>
+        </div>
       </div>
     </section>
 
     <section class="block">
       <div class="block-head">
-        <h2>Desempenho por matéria</h2>
-        <span class="meta mono">média das provas concluídas · pesos 2 / 3 / 5</span>
+        <h2>Desempenho</h2>
       </div>
-      <p class="block-note">Cada barra mostra a parte dos pontos da matéria que você vem conquistando.</p>
       <div class="bars" id="bars"></div>
     </section>
 
     <section class="block">
       <div class="block-head">
-        <h2>Índice de simulados</h2>
+        <h2>Simulados</h2>
         <div class="filters" id="filters">
-          <button class="active" data-filter="all">Todas</button>
+          <button class="active" data-filter="all">Todos</button>
           <button data-filter="pending">Pendentes</button>
-          <button data-filter="done">Concluídas</button>
+          <button data-filter="done">Concluídos</button>
+          <button data-filter="running">Parcial</button>
         </div>
       </div>
-      <p class="block-note">30 questões por prova · 3 horas · correção imediata.</p>
-      <div class="ledger" id="ledger"></div>
+      
+      <div class="exam-grid" id="ledger"></div>
     </section>
   </section>
 
   <section id="screen-vagas" class="screen">
+    <button class="btn btn-sm" id="btn-vagas-voltar" style="margin-bottom:18px"><i class="fa-solid fa-arrow-left"></i> Voltar ao início</button>
     <h2 class="vagas-titulo">Vagas por bairro</h2>
     <p class="vagas-sub">Cada bairro concorre dentro da sua área de abrangência. Toque em um bairro para usar como referência. A projeção muda com a sua média nos simulados.</p>
     <p class="block-note">Referência usada: 80 pontos em áreas com 1 vaga imediata, 75 com 2 ou 3, 70 com 4 ou mais. Cadastro de reserva a partir de 50. O corte real depende da concorrência.</p>
@@ -798,6 +814,30 @@ main{padding-top:22px}
 </main>
 
 <div id="area-impressao" aria-hidden="true"></div>
+
+<div class="leitor" id="leitor-apostila">
+  <div class="leitor-bar">
+    <button id="leitor-fechar"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+    <strong id="leitor-titulo">Apostila</strong>
+    <span id="leitor-info"></span>
+  </div>
+  <div class="leitor-corpo" id="leitor-corpo"></div>
+</div>
+
+<div class="sheet" id="sheet-prova">
+  <div class="sheet-card">
+    <div class="sheet-nav">
+      <button id="prova-cancelar">Cancelar</button>
+      <strong>Impressão</strong>
+      <button id="prova-confirmar">Confirmar</button>
+    </div>
+    <div class="sheet-intro">
+      <h2>Escolha o simulado</h2>
+      <p>A prova e o gabarito são gerados em PDF a partir da prova selecionada.</p>
+    </div>
+    <div class="sheet-list" id="prova-lista"></div>
+  </div>
+</div>
 
 <div class="sheet" id="sheet-bairro">
   <div class="sheet-card">
@@ -1198,6 +1238,185 @@ async function baixarPdfNoCelular(tipo, id, nome) {
   return true;
 }
 
+const APOSTILAS = {
+  1: {
+    titulo: 'LEGISLAÇÃO, CARGO E EDITAL',
+    secoes: [
+      { n: '01', t: 'A prova em números', blocos: [
+        { k: 'p', x: 'Edital 001/2026, Prefeitura de São Miguel do Guamá/PA, banca Instituto de Desenvolvimento Social Ágata. Prova em 31/01/2027, das 09h às 12h, somente na sede do município. Portões fecham às 08h40.' },
+        { k: 'tabela', h: ['Matéria', 'Questões', 'Peso', 'Pontos'], r: [['Língua Portuguesa', '1 a 10', '2', '20'], ['Legislação Específica', '11 a 20', '3', '30'], ['Conhecimentos Específicos', '21 a 30', '5', '50'], ['TOTAL', '30', '-', '100']] },
+        { k: 'chave', x: 'Corte: 50 pontos. Abaixo disso, eliminação sem classificação. Meta de treino: 85. Um acerto em CE vale 5 pontos, o mesmo que 2,5 acertos de Português. Acertar 10 de CE já garante o corte.' },
+        { k: 'p', x: 'Desempate, na ordem exata: idade igual ou superior a 60 anos (mais velho primeiro); maior nota em Conhecimentos Específicos; maior nota em Legislação Específica; maior nota em Língua Portuguesa; maior idade por ano, mês, dia e hora; sorteio público.' },
+        { k: 'p', x: 'A concorrência é por área de abrangência, não geral. A nota de corte de Patauateua não é a de São Manoel. Escolher a área é a única decisão tática do certame.' }
+      ]},
+      { n: '02', t: 'Constituição Federal: artigo 37', blocos: [
+        { k: 'p', x: 'A Administração Pública obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência. A memorização usual é LIMPE.' },
+        { k: 'lista', i: ['Investidura em cargo ou emprego público depende de aprovação prévia em concurso público de provas ou de provas e títulos.', 'Prazo de validade: até 2 anos, prorrogável uma vez por igual período.', 'Acumulação de cargos é vedada, salvo: dois de professor; um de professor e outro técnico ou científico; dois cargos privativos de profissional de saúde com profissão regulamentada. Sempre com compatibilidade de horário.', 'Parágrafo 4º: improbidade administrativa gera suspensão dos direitos políticos, perda da função pública, indisponibilidade dos bens e ressarcimento ao erário, sem prejuízo da ação penal.', 'Parágrafo 8º: nenhuma remuneração ou subsídio pode exceder o subsídio mensal de Ministro do STF.'] },
+        { k: 'chave', x: 'A Lei 13.595/2018 acrescentou o artigo 2º-A à Lei 11.350: ACS e ACE são profissionais de saúde, com profissão regulamentada, para fins da exceção de acumulação do artigo 37, XVI, "c".' }
+      ]},
+      { n: '03', t: 'Constituição Federal: artigos 196 a 200', blocos: [
+        { k: 'p', x: 'Artigo 196 - A saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doença e de outros agravos e ao acesso universal e igualitário às ações e serviços para sua promoção, proteção e recuperação.' },
+        { k: 'chave', x: 'A banca troca "recuperação" por "reabilitação". O texto diz recuperação. Os quatro verbos são: reduzir, promover, proteger, recuperar.' },
+        { k: 'tabela', h: ['Artigo', 'Conteúdo que cai'], r: [['197', 'Relevância pública. Cabe ao poder público dispor sobre regulamentação, fiscalização e controle.'], ['198', 'Rede regionalizada e hierarquizada; sistema único; descentralização com direção única em cada esfera; atendimento integral com prioridade preventiva; participação da comunidade.'], ['199', 'Iniciativa privada participa de forma complementar, por contrato de direito público ou convênio, com preferência para entidades filantrópicas e sem fins lucrativos.'], ['200', 'O SUS ordena a formação de recursos humanos, participa do saneamento básico e colabora na proteção do meio ambiente, nele compreendido o do trabalho.']] },
+        { k: 'p', x: 'O artigo 198 tem exatamente três diretrizes. Universalidade, integralidade e equidade são princípios da Lei 8.080 e da PNAB, não diretrizes constitucionais.' }
+      ]},
+      { n: '04', t: 'Lei 8.080/1990', blocos: [
+        { k: 'p', x: 'Artigo 2º: a saúde é direito fundamental do ser humano, sendo dever do Estado garantir as condições indispensáveis ao seu pleno exercício. O dever do Estado não exclui o das pessoas, da família, das empresas e da sociedade.' },
+        { k: 'p', x: 'Artigo 3º: determinantes e condicionantes são alimentação, moradia, saneamento básico, meio ambiente, trabalho, renda, educação, atividade física, transporte, lazer e acesso aos bens e serviços essenciais. Assistência farmacêutica não aparece nesse rol; ela pertence ao campo de atuação do artigo 6º.' },
+        { k: 'lista', i: ['Artigo 7º, I: universalidade de acesso aos serviços de saúde em todos os níveis de assistência.', 'Artigo 7º, II: integralidade como conjunto articulado e contínuo de ações preventivas e curativas, individuais e coletivas, em todos os níveis de complexidade.', 'Artigo 7º, IV: igualdade da assistência à saúde, sem preconceitos ou privilégios de qualquer espécie. A lei escreve igualdade; a doutrina fala em equidade.', 'Artigo 7º, V: direito à informação às pessoas assistidas sobre sua saúde.', 'Artigo 7º, VII: utilização da epidemiologia para estabelecimento de prioridades, alocação de recursos e orientação programática.', 'Artigo 7º, IX: descentralização político-administrativa com direção única em cada esfera, ênfase nos municípios e regionalização e hierarquização da rede.', 'Artigo 7º, XIV: atendimento público específico e especializado para mulheres e vítimas de violência doméstica, incluído pela Lei 13.427/2017.', 'Artigo 7º, XV: atendimento e internação domiciliares, incluídos pela Lei 14.021/2020.'] },
+        { k: 'chave', x: 'Não são princípios literais do artigo 7º: humanização (Política Nacional de Humanização), resolutividade e intersetorialidade. Banca municipal cobra o texto da lei.' },
+        { k: 'p', x: 'Artigo 17: competência exclusiva do município para as ações e serviços de vigilância sanitária, vigilância epidemiológica e saúde do trabalhador na esfera municipal. Artigo 18: formar consórcios administrativos intermunicipais, gerir laboratórios públicos e celebrar contratos e convênios.' }
+      ]},
+      { n: '05', t: 'Lei 8.142/1990 e controle social', blocos: [
+        { k: 'tabela', h: ['Instância', 'Caráter', 'Periodicidade', 'Composição'], r: [['Conferência de Saúde', 'Consultivo', 'A cada 4 anos', 'Sem paridade exigida'], ['Conselho de Saúde', 'Permanente e deliberativo', 'Reuniões regulares', '50% de usuários e movimentos sociais']] },
+        { k: 'p', x: 'As decisões do Conselho de Saúde são homologadas pelo chefe do Poder Executivo em cada esfera. A Conferência é convocada pelo Executivo ou, extraordinariamente, pelo Conselho.' },
+        { k: 'p', x: 'Transferências regulares e automáticas de recursos exigem Fundo de Saúde, Conselho constituído, plano de saúde, contas apresentadas, contrapartida de recursos próprios e cronograma pactuado. A ausência de qualquer requisito suspende as transferências, não as cancela.' },
+        { k: 'chave', x: 'Pegadinha recorrente: trocar as características da Conferência pelas do Conselho. Conselho delibera; Conferência apenas recomenda.' }
+      ]},
+      { n: '06', t: 'Lei 11.350/2006 e Lei 13.595/2018', blocos: [
+        { k: 'p', x: 'A atividade de ACS e ACE é exercida exclusivamente no âmbito do SUS. Jornada de 40 horas semanais. Piso salarial nacional de dois salários mínimos, conforme EC 120/2022.' },
+        { k: 'chave', x: 'Artigo 3º, parágrafo 2º: é atividade precípua do ACS, em sua área geográfica de atuação, a realização de visitas domiciliares rotineiras, casa a casa, para busca de pessoas com sinais ou sintomas de doenças, agravos ou eventos de importância para a saúde pública, com consequente encaminhamento à unidade de referência.' },
+        { k: 'lista', i: ['Artigo 3º, caput: atividades de prevenção de doenças e promoção da saúde, a partir dos referenciais da Educação Popular em Saúde, mediante ações domiciliares ou comunitárias, individuais ou coletivas, sob supervisão do gestor.', 'Artigo 3º, parágrafo 1º: Educação Popular em Saúde é prática político-pedagógica de diálogo entre saberes culturais, sociais e científicos, com valorização dos saberes populares e estímulo ao autocuidado.', 'Artigo 3º, parágrafo 3º: visitas regulares e periódicas à gestante, à lactante nos 6 meses após o parto, à criança, ao adolescente, ao idoso, à pessoa em sofrimento psíquico, à pessoa com dependência química e aos grupos homossexuais e transexuais.', 'Artigo 3º, parágrafo 3º, VI: acompanhamento das condicionalidades de programas sociais, em parceria com os CRAS.', 'Artigo 6º: requisitos são residir na área desde a publicação do edital, concluir curso de formação inicial de no mínimo 40 horas e ter concluído o ensino médio.', 'Artigo 7º: vedações de prescrever medicamentos, solicitar exames, realizar diagnóstico, executar técnicas de enfermagem e exercer atividade privativa de profissional de nível superior.'] },
+        { k: 'tabela', h: ['Situação', 'Regra'], r: [['Aferir pressão arterial', 'Excepcional; exige curso técnico, equipamento adequado e assistência de profissional de nível superior'], ['Medir glicemia capilar', 'Mesmas três condições cumulativas'], ['Aferir temperatura axilar', 'Mesmas condições, com encaminhamento quando necessário'], ['Verificação antropométrica', 'Mesmas condições'], ['Orientar administração de medicação', 'Mesmas condições, em paciente em vulnerabilidade']] },
+        { k: 'p', x: 'A Lei 13.595/2018 acrescentou: presença essencial e obrigatória do ACS na estrutura da atenção básica; vedação de atuação fora da área geográfica; definição da área pelo ente federativo com flexibilização do número de famílias segundo acessibilidade e vulnerabilidade; exceção para quem adquire casa própria fora da área; dever de zelo e presteza.' },
+        { k: 'chave', x: 'O edital aplica a EC 140/2026, artigo 198, parágrafo 4º-B: vínculo de cargo efetivo, regime estatutário. A perda do cargo ocorre apenas nas hipóteses do artigo 41 da CF, do Estatuto Municipal e do artigo 10 da Lei 11.350.' }
+      ]},
+      { n: '07', t: 'PNAB - Portaria 2.436/2017', blocos: [
+        { k: 'p', x: 'A PNAB está vigente na forma do Anexo XXII da Portaria de Consolidação GM/MS 2/2017. A Atenção Básica é o primeiro nível de atenção e a porta de entrada preferencial do SUS. Princípios da AB: universalidade, equidade e integralidade.' },
+        { k: 'p', x: 'Diretrizes: regionalização e hierarquização, territorialização, população adscrita, cuidado centrado na pessoa, resolutividade, longitudinalidade do cuidado, coordenação do cuidado, ordenação da rede e participação da comunidade.' },
+        { k: 'tabela', h: ['Equipe', 'Composição mínima', 'Parâmetro'], r: [['eSF', 'Médico, enfermeiro, auxiliar e/ou técnico de enfermagem e ACS', 'Até 4.000 pessoas; média 3.000; até 750 por ACS; 1 ACS por microárea'], ['eAB', 'Médico e enfermeiro; ACS é opcional', 'Até 2.000 pessoas; média 2.000'], ['eSB', 'Cirurgião-dentista e ASB; ou cirurgião-dentista, ASB e TSB', 'Pode ser agregada à eSF'], ['eMulti', 'Equipe multiprofissional de apoio, ex-NASF', 'Matriciamento, cuidado compartilhado e PTS; não é porta de entrada']] },
+        { k: 'chave', x: 'A eSF exige ACS; a eAB não exige. Saúde bucal é opcional na eSF. Humanização não figura entre as diretrizes da PNAB.' },
+        { k: 'lista', i: ['Mapear a área, identificar situações de risco e vulnerabilidade.', 'Cadastrar todas as famílias, visitando cada domicílio no mínimo uma vez por mês e mantendo o cadastro atualizado.', 'Realizar visita domiciliar a todas as famílias.', 'Acompanhar famílias e grupos de risco com base em critérios de vulnerabilidade.', 'Desenvolver ações de promoção e prevenção com a equipe e a comunidade.', 'Participar do planejamento das ações da equipe, do mapeamento e da análise de dados.', 'Informar a equipe sobre a situação das famílias e demais elementos do território.', 'Registrar as informações em prontuário e SISAB.'] },
+        { k: 'p', x: 'Território é espaço geográfico e social vivo. Área de abrangência é o território sob responsabilidade de uma eSF. Microárea é a subdivisão sob responsabilidade de um ACS e base do cadastramento. População adscrita é a estimada e vinculada; população cadastrada é a efetivamente registrada nos sistemas.' }
+      ]},
+      { n: '08', t: 'Edital de São Miguel do Guamá', blocos: [
+        { k: 'p', x: '85 vagas: 19 imediatas e 66 de cadastro de reserva. Vencimento base de R$ 3.242,00. Taxa de inscrição de R$ 108,00. Inscrições de 23/11 a 18/12/2026, com isenção solicitada em 23 e 24/11/2026. Pagamento do boleto até 21/12/2026.' },
+        { k: 'tabela', h: ['Zona', 'Unidades', 'Imediatas (ampla)', 'Reserva (ampla)'], r: [['Urbana', 'Maurício Ataíde, Padre Alberto, Antônio Pimentel, Guilherme Antônio da Costa, Padre Ângelo, Vila França', '10', '33'], ['Rural', '34 áreas, códigos 007 a 040', '8', '27']] },
+        { k: 'p', x: 'Há ainda 1 vaga imediata PcD na zona urbana e 6 vagas PcD de cadastro de reserva. As vagas PcD não preenchidas são revertidas conforme o edital.' },
+        { k: 'lista', i: ['Residência na área de abrangência exigida desde 18/11/2026, data de publicação do edital.', 'Escolha da área irreversível depois do pagamento do boleto. Se errar a unidade, não pague e contate a banca: (91) 3241-0422, WhatsApp (91) 98612-6213, atendimento@institutoagata.org.', 'Documento original, físico e com foto. Não vale foto no celular nem cópia simples.', 'Caneta esferográfica transparente, azul ou preta.', 'Curso de Formação Inicial de 40 horas, de 12 a 16/04/2027, eliminatório.', 'Lista provisória de inscrições em 28/12/2026; homologação em 19/01/2027; resultado preliminar em 24/02/2027; resultado final em 05/03/2027; convocação para documentos e exame médico em 12/03/2027.'] },
+        { k: 'chave', x: 'Falsidade na declaração de residência gera eliminação e pode configurar crime do artigo 299 do Código Penal. A SMS valida a residência.' }
+      ]},
+      { n: '09', t: 'Mapa das pegadinhas', blocos: [
+        { k: 'tabela', h: ['O que a banca troca', 'Forma correta'], r: [['"Reabilitação" no art. 196', 'Promoção, proteção e recuperação'], ['Universalidade como diretriz do art. 198', 'São três diretrizes: descentralização, integralidade preventiva e participação'], ['"Suplementar" na participação privada', 'Complementar, por contrato ou convênio'], ['Equidade como princípio literal do art. 7º', 'A lei escreve igualdade'], ['Aferir pressão como rotina', 'Excepcional, com três condições cumulativas'], ['Cadastramento como atividade precípua', 'Visita domiciliar rotineira, casa a casa'], ['Conselho como consultivo', 'Conselho é permanente e deliberativo'], ['Conferência anual', 'Conferência é consultiva e quadrienal'], ['750 pessoas por eSF', '750 por ACS; 4.000 por eSF; 2.000 por eAB'], ['ACS obrigatório na eAB', 'Na eAB o ACS é opcional']] }
+      ]},
+      { n: '10', t: 'Questões comentadas', blocos: [
+        { k: 'questoes', materia: 'le', n: 20 }
+      ]}
+    ]
+  },
+  2: {
+    titulo: 'CONHECIMENTOS ESPECÍFICOS E PORTUGUÊS',
+    secoes: [
+      { n: '01', t: 'Atenção Primária e trabalho em equipe', blocos: [
+        { k: 'p', x: 'A Atenção Primária à Saúde é porta de entrada preferencial do SUS, ordenadora do cuidado e coordenadora da Rede de Atenção à Saúde. Trabalha com território, população adscrita e vínculo longitudinal. Resolve cerca de 80% a 85% dos problemas de saúde.' },
+        { k: 'p', x: 'Atenção Básica é a nomenclatura oficial brasileira da APS. Atributos essenciais de Starfield: acesso de primeiro contato, longitudinalidade, integralidade e coordenação. Atributos derivados: orientação familiar, orientação comunitária e competência cultural.' },
+        { k: 'tabela', h: ['Equipe / rede', 'Função', 'Composição ou limite'], r: [['eSF', 'Estratégia prioritária de reorganização da APS', 'Médico, enfermeiro, técnico/auxiliar de enfermagem e ACS; até 4.000 pessoas; 750 por ACS'], ['eMulti', 'Retaguarda especializada, ex-NASF', 'Matriciamento, apoio assistencial, cuidado compartilhado e PTS'], ['RAPS', 'Rede de Atenção Psicossocial', 'CAPS I, II, III, AD e IJ, Unidade de Acolhimento, SRT, leitos em hospital geral, atenção básica e domiciliar'], ['RAS', 'Rede de Atenção à Saúde', 'Linhas de cuidado com APS como coordenadora']] },
+        { k: 'chave', x: 'Interdisciplinaridade é interação e construção conjunta. Multidisciplinaridade justapõe disciplinas. Transdisciplinaridade ultrapassa fronteiras. O Projeto Terapêutico Singular é construído com o usuário e a equipe para casos complexos.' },
+        { k: 'p', x: 'Na reunião de equipe o ACS é membro, não convidado. A clínica ampliada integra doença, sujeito e contexto social.' }
+      ]},
+      { n: '02', t: 'SUS, determinantes e processo saúde-doença', blocos: [
+        { k: 'p', x: 'Princípios doutrinários do SUS: universalidade, integralidade e equidade. Equidade é tratar desigualmente os desiguais, priorizando quem mais precisa. Diretrizes organizativas: descentralização com direção única, regionalização e hierarquização, participação da comunidade, resolutividade e complementaridade do setor privado.' },
+        { k: 'p', x: 'Determinantes Sociais de Saúde são as condições em que as pessoas nascem, crescem, vivem, trabalham e envelhecem. No modelo de Dahlgren e Whitehead, as camadas vão de idade, sexo e genética até condições socioeconômicas, culturais e ambientais gerais, passando por estilos de vida, redes sociais e condições de vida e trabalho.' },
+        { k: 'lista', i: ['Modelo biomédico: doença como alteração biológica, foco no corpo e no sintoma.', 'Modelo unicausal: uma causa para uma doença, base da teoria do germe.', 'Modelo multicausal: agente, hospedeiro e ambiente, a tríade ecológica.', 'Modelo biopsicossocial: biológico, psicológico e social, base do SUS.', 'História Natural da Doença, de Leavell e Clark: período pré-patogênico de exposição e suscetibilidade; período patogênico com fases pré-clínica, clínica e resolução.', 'Prevenção primária: promoção e proteção específica. Secundária: diagnóstico precoce e tratamento imediato. Terciária: reabilitação.'] },
+        { k: 'chave', x: '"Saúde não é apenas ausência de doença" remete ao conceito ampliado da OMS de 1946: completo bem-estar físico, mental e social.' }
+      ]},
+      { n: '03', t: 'Epidemiologia e indicadores', blocos: [
+        { k: 'tabela', h: ['Conceito', 'Definição ou fórmula'], r: [['Incidência', 'Casos novos divididos pela população exposta, vezes 100.000. Mede risco.'], ['Prevalência', 'Casos existentes, novos e antigos, divididos pela população, vezes 100. Mede carga.'], ['Mortalidade', 'Óbitos divididos pela população, vezes 1.000.'], ['Letalidade', 'Óbitos pela doença divididos pelos casos da doença, vezes 100. Mede gravidade.'], ['Mortalidade infantil', 'Óbitos em menores de um ano divididos por nascidos vivos, vezes 1.000.'], ['Sensibilidade', 'Verdadeiros positivos divididos por verdadeiros positivos mais falsos negativos. Detecta doentes.'], ['Especificidade', 'Verdadeiros negativos divididos por verdadeiros negativos mais falsos positivos. Exclui sadios.'], ['Endemia', 'Presença usual do agravo, com frequência esperada.'], ['Epidemia', 'Aumento acima do esperado de casos em local e período.'], ['Surto', 'Aumento localizado em área delimitada.'], ['Pandemia', 'Epidemia em vários continentes.']] },
+        { k: 'p', x: 'A transição epidemiológica brasileira apresenta tripla carga: doenças crônicas não transmissíveis, doenças infecciosas remanescentes e causas externas. A transição nutricional vai da desnutrição ao sobrepeso e à obesidade.' },
+        { k: 'chave', x: 'Incidência mede risco; prevalência mede carga; letalidade mede gravidade. Essa tríade quase sempre aparece na prova.' }
+      ]},
+      { n: '04', t: 'Processo de trabalho do ACS', blocos: [
+        { k: 'p', x: 'Ciclo do planejamento em saúde: diagnóstico situacional, priorização, plano de ação, execução, registro, avaliação e reprogramação. O diagnóstico é demográfico, socioeconômico, epidemiológico, cultural e ambiental.' },
+        { k: 'p', x: 'Matriz de priorização: magnitude, transcendência, vulnerabilidade e urgência. Magnitude é frequência e gravidade; transcendência é relevância social; vulnerabilidade é capacidade de resposta; urgência é frequência de casos graves.' },
+        { k: 'p', x: 'A Escala de Coelho e Savassi usa sentinelas de risco familiar, como acamado, deficiência, baixa renda, desnutrição, drogadição, desemprego, analfabetismo, idoso sozinho, hipertensão, diabetes e gestação, classificando o risco de R1 a R3.' },
+        { k: 'chave', x: 'Ferramentas do ACS: cadastro individual, cadastro domiciliar e territorial, ficha de visita domiciliar, ficha de atendimento individual, ficha de procedimentos, ficha de vacinação, ficha de atividade coletiva, caderneta da criança, caderneta da gestante, caderneta do idoso e mapa do território.' }
+      ]},
+      { n: '05', t: 'Territorialização, visita e busca ativa', blocos: [
+        { k: 'lista', i: ['Território é espaço geográfico e social em permanente construção, com relações de poder, cultura e economia.', 'Área de abrangência é o território sob responsabilidade de uma equipe de Saúde da Família.', 'Microárea é a subdivisão da área de abrangência sob responsabilidade de um ACS e base do cadastramento.', 'População adscrita é a população estimada e vinculada à equipe; população cadastrada é a efetivamente registrada nos sistemas.', 'O mapa do território registra quadras, limites, barreiras, equipamentos sociais, escolas, CRAS, igrejas e pontos de risco, e deve ser construído com a comunidade.'] },
+        { k: 'p', x: 'Visita domiciliar é ação de saúde realizada no domicílio do usuário, com finalidade de promoção, prevenção, acompanhamento e vigilância, com escuta e observação do contexto de vida. Antes: consultar a ficha e definir objetivo. Durante: acolher, escutar, observar água, esgoto, lixo, animais e barreiras, orientar e registrar. Depois: registrar no e-SUS AB, informar a equipe e planejar o acompanhamento.' },
+        { k: 'chave', x: 'Cada família deve ser visitada no mínimo uma vez por mês. A visita com suporte da equipe multiprofissional é compartilhada, nunca substitutiva, e indicada em risco familiar grave: acamado, idoso vulnerável, puerpério complicado, sofrimento psíquico, violência ou abandono.' },
+        { k: 'p', x: 'Busca ativa é a procura por pessoas com sinais ou sintomas, faltosas, com abandono de tratamento ou com necessidade de atenção. Os alvos clássicos são o sintomático respiratório com tosse há três semanas ou mais, faltosos de pré-natal, vacinação atrasada, abandono de tratamento de tuberculose e hanseníase e gestante sem pré-natal.' }
+      ]},
+      { n: '06', t: 'Sistemas de informação e indicadores', blocos: [
+        { k: 'p', x: 'Sistema de informação em saúde combina estruturas, processos e pessoas que produzem dados. Dado vira informação, informação vira conhecimento e conhecimento vira decisão. Se o registro não gera ação, é burocracia.' },
+        { k: 'tabela', h: ['Sistema / estratégia', 'Função'], r: [['e-SUS AB CDS', 'Coleta de Dados Simplificada por fichas, digitais ou de papel transcritas no sistema.'], ['e-SUS AB PEC', 'Prontuário Eletrônico do Cidadão, prontuário digital completo, recomendado para equipes informatizadas.'], ['SISAB', 'Sistema de Informação em Saúde para a Atenção Básica; recebe os dados do e-SUS AB e substituiu o SIAB.'], ['Sinan', 'Sistema de Informação de Agravos de Notificação, alimentado pela notificação e investigação de casos da lista nacional.'], ['Previne Brasil', 'Modelo de financiamento com capitação ponderada, pagamento por desempenho e incentivo a ações estratégicas.']] },
+        { k: 'chave', x: 'Indicadores do Previne Brasil: pré-natal com no mínimo 6 consultas e primeira até a 12ª semana; exames de sífilis e HIV na gestante; atendimento odontológico na gestação; citopatológico em mulheres de 25 a 64 anos; vacinação infantil; pressão arterial ao menos semestral para hipertensos; hemoglobina glicada ao menos anual para diabéticos.' },
+        { k: 'p', x: 'O registro deve ser contínuo, com identificação, data, CNES e INE da equipe corretos. Não se deve duplicar o mesmo cidadão em duas equipes.' }
+      ]},
+      { n: '07', t: 'Agravos prevalentes na APS', blocos: [
+        { k: 'tabela', h: ['Agravo', 'Número ou sinal', 'Conduta do ACS'], r: [['Tuberculose', 'Tosse com 3 semanas ou mais; esquema de 6 meses: 2 RIPE e 4 RI', 'Busca ativa, encaminha para baciloscopia ou TRM-TB, acompanha adesão e contatos'], ['Hanseníase', 'Mancha hipocrômica com perda de sensibilidade e alteração de pelo; PB 6 doses e MB 12 doses', 'Identifica lesão, examina contatos com a equipe, acompanha PQT e combate estigma'], ['Dengue', 'Alarme: dor abdominal intensa e contínua, vômitos persistentes, acúmulo de líquidos, sangramento de mucosas, letargia, hipotensão', 'Vistoria semanal de 10 minutos, hidratação, encaminha; não usar AAS, AINEs ou corticoides'], ['Zika', 'Exantema pruriginoso, febre baixa, conjuntivite não purulenta; risco de microcefalia na gestação', 'Vigilância redobrada da gestante'], ['Chikungunya', 'Poliartralgia intensa e incapacitante; pode cronificar', 'Orienta repouso, hidratação e encaminhamento'], ['Diarreia', 'Aguda até 14 dias; persistente de 14 a 30; crônica acima de 30. Plano B: 50 a 100 mL/kg em 4 horas', 'Reconhece desidratação, ensina SRO e encaminha'], ['HAS', 'Diagnóstico em consultório com 140/90 mmHg confirmada; 135/85 na MAPA ou HBPM', 'Verifica adesão, orienta redução de sal, atividade física e cessação do tabagismo'], ['Diabetes', 'Jejum 126 mg/dL, HbA1c 6,5%, TOTG 2h 200 mg/dL ou casual 200 com sintomas', 'Hipoglicemia consciente: 15 g de carboidrato rápido, reavaliar em 15 minutos'], ['Respiratórias na criança', 'Tiragem subcostal, batimento de asa nasal, gemido, estridor em repouso, convulsão, sonolência', 'AIDPI e encaminhamento imediato'], ['Covid-19', 'Dispneia, saturação abaixo de 95%, tiragem, confusão e dor torácica', 'Vigilância no território, orienta isolamento e vacinação'], ['Tabagismo', 'Abordagem breve dos 5 A: ask, advise, assess, assist, arrange', 'Acolhe, encaminha ao grupo de apoio, não prescreve'], ['Obesidade', 'IMC de 30 a 34,9 é obesidade I; 35 a 39,9 é II; 40 ou mais é III', 'Orienta alimentação e atividade física, encaminha ao apoio multiprofissional']] },
+        { k: 'chave', x: 'Hipoglicemia em paciente inconsciente: não oferecer nada pela boca, posição lateral de segurança e SAMU 192. Glicose intravenosa é conduta hospitalar.' }
+      ]},
+      { n: '08', t: 'Políticas nacionais e PNI', blocos: [
+        { k: 'tabela', h: ['Política ou lei', 'Regra que cai'], r: [['PNAISC', 'Aleitamento materno exclusivo até 6 meses e complementado até 2 anos ou mais; Caderneta da Criança; testes de triagem neonatal.'], ['Saúde da mulher', 'Pré-natal mínimo de 6 consultas, primeira até a 12ª semana; citopatológico de 25 a 64 anos; mamografia de 50 a 69 anos.'], ['Estatuto da Pessoa Idosa', 'Lei 10.741/2003, idade de 60 anos ou mais; quedas são a principal causa de hospitalização.'], ['Lei 10.216/2001', 'Reforma psiquiátrica: cuidado em liberdade e vedação de internação em instituições asilares. CAPS é o serviço estratégico da RAPS; CVV 188.'], ['PSE', 'Decreto 6.286/2007, intersetorial entre Ministério da Saúde e Ministério da Educação.'], ['LBI', 'Lei 13.146/2015: deficiência é impedimento de longo prazo que, em interação com barreiras, pode obstruir a participação plena.'], ['População em situação de rua', 'Decreto 7.053/2009; Consultório na Rua; a atenção básica pode cadastrar sem comprovante de residência.'], ['SASISUS', 'Lei 9.836/1999, Lei Arouca; DSEI, CASAI e equipes multidisciplinares de saúde indígena.'], ['TEA', 'Lei 12.764/2012; CIPTEA instituída pela Lei 13.977/2020; diagnóstico e intervenção precoces.'], ['Bolsa Família', 'Lei 14.601/2023; CadÚnico é a porta de entrada; ACS acompanha condicionalidades com o CRAS.'], ['Mais Saúde com Agente', 'Portaria GM/MS 5.025/2021, com CONASEMS e UFRGS; formação técnica em EAD com momentos presenciais.']] },
+        { k: 'p', x: 'PNI: BCG ao nascer; hepatite B até 24 horas com esquema 0-1-6; pentavalente e VIP aos 2, 4 e 6 meses; rotavírus aos 2 e 4 meses; pneumocócica 10V e meningocócica C com reforço aos 12 meses; tríplice viral aos 12 e 15 meses; varicela aos 15 meses e 4 anos; febre amarela aos 9 meses; HPV entre 9 e 14 anos; dTpa na gestação a partir da 20ª semana; influenza anual.' },
+        { k: 'chave', x: 'Rede de frio: conservação entre +2 °C e +8 °C, com controle de temperatura duas vezes ao dia. Contraindicação absoluta é reação anafilática a componente da vacina. Gestantes devem evitar vacinas de vírus vivo.' }
+      ]},
+      { n: '09', t: 'Notificação, educação popular e ética', blocos: [
+        { k: 'p', x: 'A lista nacional de notificação compulsória foi alterada pela Portaria GM/MS 217/2023, que substituiu o agravo acidente de trabalho grave ou fatal por acidente de trabalho. Em 2026 houve novas atualizações: Portaria GM/MS 10.175/2026, de 23/01/2026, incluiu anomalias congênitas, e Portaria GM/MS 11.211/2026, de 13/05/2026.' },
+        { k: 'chave', x: 'Prazos: notificação imediata em até 24 horas e notificação semanal. A comunicação é obrigatória para serviços públicos e privados, feita por médicos, profissionais de saúde ou responsáveis pelo estabelecimento, por meio do Sinan. O ACS informa a equipe ou a unidade, que notifica.' },
+        { k: 'p', x: 'A Lei 13.931/2019 obriga a notificação imediata em 24 horas de casos de violência contra a mulher atendidos em serviço de saúde, para permitir medida protetiva. Violência contra criança e adolescente é de notificação obrigatória pela suspeita, conforme ECA e legislação correlata.' },
+        { k: 'p', x: 'Educação Popular em Saúde tem referencial em Paulo Freire: educação como prática de liberdade, dialogicidade, problematização e conscientização. Valoriza os saberes populares e constrói conhecimento com a comunidade, nunca para a comunidade.' },
+        { k: 'chave', x: 'O erro clássico é tratar educação em saúde como transmissão de informação. Se a alternativa fala em repassar informações, conscientizar a população ignorante ou ensinar hábitos corretos, está errada.' },
+        { k: 'p', x: 'Acolhimento é escuta qualificada e responsabilização pela necessidade do usuário, em qualquer ponto da rede. Não é triagem, que apenas classifica. Letramento em saúde é a capacidade de compreender e usar a informação para decidir.' },
+        { k: 'p', x: 'Bioética principlista: autonomia, beneficência, não maleficência e justiça. O sigilo profissional cede diante de risco iminente à vida e do dever legal de notificar.' },
+        { k: 'p', x: 'Tipos de violência familiar: física, psicológica, sexual, patrimonial ou econômica, institucional e negligência. O ACS acolhe em local reservado, não confronta o agressor, registra de forma objetiva e informa CAPS, CREAS, CRAS, Delegacia da Mulher, Ligue 180 e Ligue 100.' }
+      ]},
+      { n: '10', t: 'Língua Portuguesa de prova', blocos: [
+        { k: 'tabela', h: ['Tema', 'Regra'], r: [['Funções da linguagem', 'Referencial foca o referente; emotiva foca o emissor; conativa foca o receptor e aparece em imperativos e publicidade; fática testa o canal; metalinguística foca o código; poética foca a mensagem.'], ['Figuras', 'Metáfora compara de forma implícita; metonímia substitui por proximidade, como "li Machado"; hipérbole exagera; eufemismo suaviza; prosopopeia humaniza; oxímoro une opostos.'], ['Variação', 'Diatópica é geográfica; diastrática é social; diafásica é de registro; diamésica é de meio; histórica é mudança no tempo. O critério é adequação, não erro.'], ['Crase', 'Crase é a mais a. Ocorre antes de substantivo feminino determinado e de demonstrativos: à enfermeira, àquela, à Bahia. Não ocorre antes de verbo, de pronome pessoal ou de casa própria sem artigo.'], ['Concordância', 'Faz cinco anos, no singular. Havia problemas: verbo impessoal e objeto direto. Vendem-se casas: partícula apassivadora. Mais de um aluno faltou: singular. Um dos que lutaram: plural.'], ['Regência', 'Assistir no sentido de ver pede a. Aspirar no sentido de desejar pede a. Implicar no sentido de acarretar não pede preposição. Preferir pede a. Obedecer pede a.'], ['Colocação', 'Palavras negativas e advérbios atraem o pronome: nunca se deve. No início do período, usa-se ênclise: avise-me. No futuro sem atrativo, mesoclise: far-se-á.'], ['Pontuação', 'Não se usa vírgula entre sujeito e verbo. Vocativo e aposto explicativo ficam entre vírgulas. Pois antes do verbo é explicativo; depois do verbo é conclusivo.'], ['Literatura', 'Gonçalves Dias e Castro Alves no Romantismo; Machado de Assis no Realismo; Aluísio Azevedo no Naturalismo; Olavo Bilac no Parnasianismo; Cruz e Sousa no Simbolismo; Mário de Andrade e Oswald de Andrade na primeira fase modernista; Graciliano Ramos na segunda; Guimarães Rosa na terceira.']] },
+        { k: 'chave', x: 'Em interpretação de texto, desconfie de alternativas com sempre, nunca, todos e nenhum quando o texto disse em geral ou frequentemente. Extrapolação inventa causa ou consequência; redução apresenta parte como todo.' }
+      ]},
+      { n: '11', t: 'Questões comentadas', blocos: [
+        { k: 'questoes', materia: 'ce', n: 12 },
+        { k: 'questoes', materia: 'lp', n: 8 }
+      ]}
+    ]
+  }
+};
+
+function htmlTexto(t) { return esc(t).replace(/\n/g, '<br>'); }
+
+function htmlBlocoApostila(b) {
+  if (b.k === 'p') return '<div class="ap-bloco"><p>' + htmlTexto(b.x) + '</p></div>';
+  if (b.k === 'lista') return '<div class="ap-bloco"><ul>' + b.i.map((x) => '<li>' + htmlTexto(x) + '</li>').join('') + '</ul></div>';
+  if (b.k === 'chave') return '<div class="ap-bloco ap-chave"><b>Ponto-chave</b><p>' + htmlTexto(b.x) + '</p></div>';
+  if (b.k === 'tabela') {
+    return '<div class="ap-bloco"><table><thead><tr>' + b.h.map((h) => '<th>' + htmlTexto(h) + '</th>').join('') + '</tr></thead><tbody>' +
+      b.r.map((row) => '<tr>' + row.map((c) => '<td>' + htmlTexto(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
+  if (b.k === 'questoes') {
+    const qs = b.materia ? BANK[b.materia].slice(0, b.n || 20) : b.q;
+    return qs.map((q, i) => '<div class="ap-q"><div class="qn">QUESTÃO ' + pad2(i + 1) + '</div>' +
+      '<div class="enun">' + htmlTexto(q.q) + '</div>' +
+      q.o.map((op, j) => '<div class="op"><b>' + LETRAS[j] + ')</b> ' + htmlTexto(op) + '</div>').join('') +
+      '<div class="gab"><b>Gabarito ' + LETRAS[q.a] + '.</b> ' + htmlTexto(q.e) + '</div></div>').join('');
+  }
+  return '';
+}
+
+let apostilaAtual = 1;
+function abrirApostila(numero) {
+  apostilaAtual = numero;
+  const ap = APOSTILAS[numero];
+  const secoes = ap.secoes.map((s) => '<section class="ap-secao">' +
+    '<div class="ap-secao-head"><span>' + String(s.n).padStart(2, '0') + '</span><h2>' + htmlTexto(s.t) + '</h2></div>' +
+    '<div class="ap-colunas">' + s.blocos.map(htmlBlocoApostila).join('') + '</div></section>').join('');
+  document.querySelector('#leitor-corpo').innerHTML = '<article class="ap-papel">' +
+    '<div class="ap-kicker">Apostila 0' + numero + ' · Edital 001/2026</div>' +
+    '<h1>' + htmlTexto(ap.titulo) + '</h1><div class="ap-regra"></div>' +
+    '<div class="ap-sub">Agente Comunitário de Saúde<br>São Miguel do Guamá/PA</div>' +
+    '<div class="ap-sumario"><h3>Sumário</h3><ol>' + ap.secoes.map((s) => '<li>' + htmlTexto(s.t) + '</li>').join('') + '</ol></div>' +
+    secoes + '</article>';
+  document.querySelector('#leitor-titulo').textContent = 'Apostila 0' + numero + ' · ' + ap.titulo;
+  document.querySelector('#leitor-info').textContent = ap.secoes.length + ' capítulos';
+  document.querySelector('#leitor-corpo').scrollTop = 0;
+  document.querySelector('#leitor-apostila').classList.add('open');
+}
+
+function fecharApostila() {
+  document.querySelector('#leitor-apostila').classList.remove('open');
+}
+
 async function imprimirPdf(tipo, id) {
   const nome = 'SIMULADO ACS ' + pad2(id);
   try {
@@ -1290,7 +1509,7 @@ function projecao() {
   const m = metricas();
   const nota = Math.round(m.media);
   if (!area) return { estado: 'sem-area', nota: 0, area: null, texto: 'Seu bairro não aparece no quadro do edital. Confira a unidade de referência no edital 001/2026.' };
-  if (!m.n) return { estado: 'sem-nota', nota: 0, area, texto: 'Faça um simulado para ver a projeção. Sem nota não há classificação.' };
+  if (!m.n) return { estado: 'sem-nota', nota: 0, area, texto: 'Faça um simulado para ver a projeção.' };
 
   let corte = null;
   if (area.imediatas >= 4) corte = 70;
@@ -1355,18 +1574,8 @@ function linhasBairros(filtro, selecionado, classe) {
   </button>`).join('');
 }
 
-function atualizarNav() {
-  $('#drawer-bairro').textContent = state.perfil ? state.perfil.nome : 'Sem bairro';
-}
-
 function irPara(tela) {
   $$('.screen').forEach((s) => s.classList.toggle('active', s.id === 'screen-' + tela));
-  $('#btn-menu').style.display = (tela === 'home' || tela === 'vagas') ? 'grid' : 'none';
-  atualizarNav();
-  $$('.drawer-item').forEach((b) => {
-    const alvo = b.dataset.ir;
-    b.classList.toggle('ativo', alvo === tela || ((tela === 'exam' || tela === 'result') && alvo === 'home'));
-  });
   window.scrollTo(0, 0);
 }
 
@@ -1381,17 +1590,23 @@ function pausarEIr(tela) {
   if (tela === 'vagas') renderVagasTela();
 }
 
-function abrirDrawer() {
-  $('#drawer').classList.add('open');
-  $('#drawer-overlay').classList.add('open');
-}
-
-function fecharDrawer() {
-  $('#drawer').classList.remove('open');
-  $('#drawer-overlay').classList.remove('open');
-}
-
 let selecaoTemp = null;
+let provaSelecionada = 1;
+let selecaoProvaTemp = 1;
+
+function abrirSeletorProva() {
+  selecaoProvaTemp = provaSelecionada;
+  $('#prova-lista').innerHTML = Array.from({ length: TOTAL_PROVAS }, (_, i) => {
+    const n = i + 1;
+    return `<button class="bairro-op${n === provaSelecionada ? ' sel' : ''}" data-prova="${n}">
+      <span class="marca">✓</span>
+      <span class="txt"><b>Simulado ${pad2(n)}</b><span>30 questões · 3 horas</span></span>
+      <span class="cod">${pad2(n)}</span>
+    </button>`;
+  }).join('');
+  $('#prova-confirmar').disabled = false;
+  $('#sheet-prova').classList.add('open');
+}
 
 function abrirSeletor(primeiraVez) {
   selecaoTemp = state.perfil ? state.perfil.id : null;
@@ -1487,7 +1702,6 @@ function renderHome() {
   const m = metricas();
   $('#ring-value').textContent = m.n ? Math.round(m.media) : 0;
   $('#ring-sub').textContent = m.n ? 'média de ' + m.n + (m.n === 1 ? ' prova' : ' provas') : 'nenhuma prova';
-  atualizarNav();
   renderRegister();
   renderVagasHome();
   renderBars();
@@ -1502,33 +1716,25 @@ function renderLedger() {
     const feito = !!r;
     if (filtroAtual === 'pending' && (feito || rodando)) continue;
     if (filtroAtual === 'done' && !feito) continue;
+    if (filtroAtual === 'running' && !rodando) continue;
 
-    let status, score, acao;
+    let classe, acao;
     if (rodando) {
-      status = '<span class="status run">Em andamento</span>';
-      score = '<span class="score none">retomar</span>';
+      classe = ' em-andamento';
       acao = 'Continuar prova';
     } else if (feito) {
-      status = r.score >= CUT
-        ? '<span class="status ok">Concluída</span>'
-        : '<span class="status bad">Abaixo do corte</span>';
-      score = `<span class="score">${r.score}/100</span>`;
+      classe = ' finalizado';
       acao = 'Ver resultado';
     } else {
-      status = '<span class="status">Pendente</span>';
-      score = '<span class="score none">30 Q</span>';
+      classe = ' pendente';
       acao = 'Iniciar prova';
     }
 
-    html += `<article class="exam-row${feito ? ' done' : ''}" data-id="${i}" tabindex="0" role="button" aria-label="Simulado ${pad2(i)}: ${acao}">
-      <span class="num">${pad2(i)}</span>
-      <div><h3>Simulado ${pad2(i)}</h3><div class="meta">LP 10 · LE 10 · CE 10</div></div>
-      ${status}
-      ${score}
-      <span class="arrow">→</span>
+    html += `<article class="exam-tile${classe}" data-id="${i}" tabindex="0" role="button" aria-label="Simulado ${pad2(i)}: ${acao}">
+      <span class="tile-num">${pad2(i)}</span>
     </article>`;
   }
-  $('#ledger').innerHTML = html || '<p class="block-note">Nenhum simulado neste filtro.</p>';
+  $('#ledger').innerHTML = html || '<div class="vazio-wrap"><p class="block-note">Nenhum simulado neste filtro.</p></div>';
 }
 
 $('#filters').addEventListener('click', (ev) => {
@@ -1544,34 +1750,40 @@ function abrirLinha(linha) {
 }
 
 $('#ledger').addEventListener('click', (ev) => {
-  const linha = ev.target.closest('.exam-row');
+  const linha = ev.target.closest('.exam-tile');
   if (linha) abrirLinha(linha);
 });
 
 $('#ledger').addEventListener('keydown', (ev) => {
   if (ev.key !== 'Enter' && ev.key !== ' ') return;
-  const linha = ev.target.closest('.exam-row');
+  const linha = ev.target.closest('.exam-tile');
   if (!linha) return;
   ev.preventDefault();
   abrirLinha(linha);
 });
 
-$('#btn-menu').addEventListener('click', abrirDrawer);
-$('#drawer-overlay').addEventListener('click', fecharDrawer);
-$('#drawer-fechar').addEventListener('click', fecharDrawer);
-$('#drawer').addEventListener('click', (ev) => {
-  const item = ev.target.closest('.drawer-item');
-  if (!item) return;
-  fecharDrawer();
-  const destino = item.dataset.ir;
-  if (destino === 'trocar') abrirSeletor(false);
-  else if (destino === 'home') pausarEIr('home');
-  else if (destino === 'vagas') pausarEIr('vagas');
-});
-
 $('#btn-trocar-bairro').addEventListener('click', () => abrirSeletor(false));
-$('#btn-imprimir-prova').addEventListener('click', () => imprimirPdf('prova', Number($('#imprimir-prova').value)));
-$('#btn-imprimir-gabarito').addEventListener('click', () => imprimirPdf('gabarito', Number($('#imprimir-prova').value)));
+$('#btn-ver-vagas').addEventListener('click', () => pausarEIr('vagas'));
+$('#btn-vagas-voltar').addEventListener('click', () => pausarEIr('home'));
+$('#btn-imprimir-prova').addEventListener('click', () => imprimirPdf('prova', provaSelecionada));
+$('#btn-imprimir-gabarito').addEventListener('click', () => imprimirPdf('gabarito', provaSelecionada));
+$('#btn-escolher-prova').addEventListener('click', abrirSeletorProva);
+$('#prova-cancelar').addEventListener('click', () => $('#sheet-prova').classList.remove('open'));
+$('#prova-confirmar').addEventListener('click', () => {
+  provaSelecionada = selecaoProvaTemp;
+  $('#prova-escolhida').textContent = 'Simulado ' + pad2(provaSelecionada);
+  $('#sheet-prova').classList.remove('open');
+});
+$('#prova-lista').addEventListener('click', (ev) => {
+  const op = ev.target.closest('.bairro-op');
+  if (!op) return;
+  selecaoProvaTemp = Number(op.dataset.prova);
+  $('#prova-confirmar').disabled = false;
+  $$('.bairro-op', $('#prova-lista')).forEach((x) => x.classList.toggle('sel', x === op));
+});
+$('#btn-abrir-apostila-1').addEventListener('click', () => abrirApostila(1));
+$('#btn-abrir-apostila-2').addEventListener('click', () => abrirApostila(2));
+$('#leitor-fechar').addEventListener('click', fecharApostila);
 $('#btn-imprimir-atual').addEventListener('click', () => {
   if (state.current) imprimirPdf('prova', state.current.provaId);
   else toast('Abra uma prova para imprimir.');
@@ -2276,8 +2488,6 @@ function balancearBanco() {
     });
   });
 }
-
-$('#imprimir-prova').innerHTML = Array.from({ length: TOTAL_PROVAS }, (_, i) => `<option value="${i + 1}">Simulado ${pad2(i + 1)}</option>`).join('');
 
 balancearBanco();
 renderHome();
