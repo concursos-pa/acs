@@ -592,8 +592,8 @@ main{padding-top:22px}
   .pdf-grupo-titulo{font-size:8.5pt;font-weight:700;margin:3pt 0 2pt}
   .pdf-bolha{display:flex;align-items:center;gap:2mm;font-size:8pt;white-space:nowrap;break-inside:avoid;page-break-inside:avoid}
   .pdf-bolha .num{font-weight:700;flex:0 0 1cm;width:1cm}
-  .pdf-bolha .op{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;gap:1mm;font-size:7.5pt}
-  .pdf-bolha .op i{display:block;flex:0 0 .7cm;width:.7cm;height:.7cm;border:.5pt solid #000;border-radius:50%}
+  .pdf-bolha .op{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;gap:2mm;font-size:8pt;line-height:1}
+  .pdf-bolha .op i{display:block;flex:0 0 .6cm;width:.6cm;height:.6cm;border:.5pt solid #000;border-radius:50%}
   .pdf-rodape-resumo{text-align:right;font-size:8pt;margin-top:8pt}
 }
 
@@ -1051,6 +1051,7 @@ function montarGabaritoPdf(id) {
 }
 
 const URL_JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+const URL_HTML2CANVAS = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
 
 function carregarScript(src) {
   return new Promise((resolver, rejeitar) => {
@@ -1189,7 +1190,7 @@ function pdfFolhaRespostas(doc, id) {
         doc.circle(bx + 1.8, ys[g.col] + 1.2, 2.4);
         bx += 12;
       });
-      ys[g.col] += 6.4;
+      ys[g.col] += 8.6;
     }
     ys[g.col] += 3;
   });
@@ -1225,17 +1226,41 @@ function pdfGabarito(doc, id) {
   });
 }
 
+function cssImpressaoParaTela() {
+  const folha = document.querySelector('style');
+  if (!folha || !folha.sheet) return '';
+  const regra = Array.from(folha.sheet.cssRules).find((r) => r.type === 4 && r.conditionText && r.conditionText.includes('print'));
+  if (!regra) return '';
+  return Array.from(regra.cssRules)
+    .map((r) => r.cssText)
+    .filter((t) => !t.includes('body > :not(#area-impressao)') && !t.startsWith('@page') && !t.startsWith('html, body'))
+    .join('\n');
+}
+
 async function baixarPdfNoCelular(tipo, id, nome) {
   if (!window.jspdf) await carregarScript(URL_JSPDF);
-  const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-  if (tipo === 'prova') {
-    pdfQuestoes(doc, id);
-    pdfFolhaRespostas(doc, id);
-  } else {
-    pdfGabarito(doc, id);
+  if (!window.html2canvas) await carregarScript(URL_HTML2CANVAS);
+  const alvo = document.querySelector('#area-impressao');
+  const estilo = document.createElement('style');
+  estilo.id = 'css-pre-render';
+  estilo.textContent = cssImpressaoParaTela() + '\n#area-impressao{display:block!important;position:absolute;left:-10000px;top:0;width:210mm}';
+  document.head.appendChild(estilo);
+  alvo.innerHTML = tipo === 'prova' ? montarProvaPdf(id) : montarGabaritoPdf(id);
+  try {
+    await new Promise((r) => setTimeout(r, 80));
+    const paginas = Array.from(alvo.querySelectorAll('.pdf-pagina'));
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    for (let i = 0; i < paginas.length; i++) {
+      const canvas = await window.html2canvas(paginas[i], { scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: true });
+      if (i > 0) doc.addPage();
+      doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 210, 297);
+    }
+    window._paginasPdf = paginas.length;
+    doc.save(nome);
+    return true;
+  } finally {
+    estilo.remove();
   }
-  doc.save(nome);
-  return true;
 }
 
 const APOSTILAS = {
