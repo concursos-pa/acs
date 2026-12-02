@@ -97,7 +97,6 @@ h1 span{display:block}
 .register{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .register > div{
   background:var(--surface);
-  border:1px solid var(--line);
   border-radius:var(--radius);
   padding:14px 16px;
 }
@@ -493,7 +492,7 @@ main{padding-top:22px}
 .bairro-op .cod{font-size:11px;color:var(--label-3)}
 
 /* ---------- vagas ---------- */
-.vaga-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:14px}
+.vaga-card{background:var(--surface);border-radius:var(--radius);padding:16px;display:grid;gap:14px}
 .vaga-linha{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
 .vaga-linha .rot{font-size:12px;color:var(--label-2)}
 .vaga-linha .val{font-size:14px;font-weight:600}
@@ -1063,6 +1062,24 @@ function carregarScript(src) {
   });
 }
 
+let _promessaJsPDF = null;
+function carregarJsPDF() {
+  if (window.jspdf) return Promise.resolve();
+  if (!_promessaJsPDF) {
+    _promessaJsPDF = carregarScript(URL_JSPDF).catch((e) => {
+      _promessaJsPDF = null;
+      throw e;
+    });
+  }
+  return _promessaJsPDF;
+}
+
+function aquecerPdf() {
+  const iniciar = () => { carregarJsPDF().catch(() => {}); };
+  if (window.requestIdleCallback) requestIdleCallback(iniciar, { timeout: 1200 });
+  else setTimeout(iniciar, 300);
+}
+
 function regraPrint() {
   const folha = document.querySelector('style');
   if (!folha || !folha.sheet) return null;
@@ -1237,9 +1254,82 @@ function cssImpressaoParaTela() {
     .join('\n');
 }
 
+const PDF_PX_LARGURA = Math.round(210 * 96 / 25.4);
+const PDF_PX_ALTURA = Math.round(297 * 96 / 25.4);
+const PDF_FATOR = 2.4;
+const _cachePdf = new Map();
+
+function rasterPagina(el, css) {
+  return new Promise((resolver, rejeitar) => {
+    const f = PDF_FATOR;
+    const W = PDF_PX_LARGURA;
+    const H = PDF_PX_ALTURA;
+    let conteudo;
+    try {
+      conteudo = el.outerHTML.replace(/<(br|hr|img|input)(\s[^>]*?)?>/gi, '<$1$2/>');
+    } catch (e) {
+      return rejeitar(e);
+    }
+    const regras = '*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif!important}' +
+      'html,body{margin:0;padding:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.15}' +
+      css +
+      '.pdf-pagina{min-height:297mm;width:210mm;padding:113px 113px 76px 113px;break-before:auto!important;page-break-before:auto!important;background:#fff}';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + Math.round(W * f) + '" height="' + Math.round(H * f) + '">' +
+      '<foreignObject x="0" y="0" width="' + Math.round(W * f) + '" height="' + Math.round(H * f) + '">' +
+      '<div xmlns="http://www.w3.org/1999/xhtml" id="area-impressao" style="width:' + W + 'px;height:' + H + 'px;transform-origin:0 0;transform:scale(' + f + ');background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.15">' +
+      '<style>' + regras + '</style>' + conteudo + '</div></foreignObject></svg>';
+    const img = new Image();
+    let encerrado = false;
+    const falhar = (motivo) => {
+      if (encerrado) return;
+      encerrado = true;
+      rejeitar(new Error(motivo));
+    };
+    const timer = setTimeout(() => falhar('tempo esgotado'), 12000);
+    img.onload = () => {
+      if (encerrado) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(W * f);
+        canvas.height = Math.round(H * f);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const amostra = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let escuros = 0;
+        for (let i = 0; i < amostra.length; i += 4000) if (amostra[i] < 200) escuros++;
+        if (escuros < 6) return falhar('pagina em branco');
+        encerrado = true;
+        clearTimeout(timer);
+        resolver(canvas);
+      } catch (e) {
+        falhar('canvas: ' + e.message);
+      }
+    };
+    img.onerror = () => falhar('svg');
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+
+function salvarBlobPdf(blob, nome) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nome.toLowerCase().endsWith('.pdf') ? nome : nome + '.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
 async function baixarPdfNoCelular(tipo, id, nome) {
-  if (!window.jspdf) await carregarScript(URL_JSPDF);
-  if (!window.html2canvas) await carregarScript(URL_HTML2CANVAS);
+  const chave = tipo + ':' + id + ':' + (state.perfil ? state.perfil.id : '-');
+  if (_cachePdf.has(chave)) {
+    salvarBlobPdf(_cachePdf.get(chave), nome);
+    return true;
+  }
+  await carregarJsPDF();
   const alvo = document.querySelector('#area-impressao');
   const estilo = document.createElement('style');
   estilo.id = 'css-pre-render';
@@ -1247,16 +1337,28 @@ async function baixarPdfNoCelular(tipo, id, nome) {
   document.head.appendChild(estilo);
   alvo.innerHTML = tipo === 'prova' ? montarProvaPdf(id) : montarGabaritoPdf(id);
   try {
-    await new Promise((r) => setTimeout(r, 80));
+    await new Promise((r) => setTimeout(r, 40));
     const paginas = Array.from(alvo.querySelectorAll('.pdf-pagina'));
+    const css = cssImpressaoParaTela();
     const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
     for (let i = 0; i < paginas.length; i++) {
-      const canvas = await window.html2canvas(paginas[i], { scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: true });
+      let canvas = null;
+      try {
+        canvas = await rasterPagina(paginas[i], css);
+      } catch (e) {
+        canvas = null;
+      }
+      if (!canvas) {
+        if (!window.html2canvas) await carregarScript(URL_HTML2CANVAS);
+        canvas = await window.html2canvas(paginas[i], { scale: PDF_FATOR, backgroundColor: '#ffffff', logging: false, useCORS: true });
+      }
       if (i > 0) doc.addPage();
-      doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 210, 297);
+      doc.addImage(canvas.toDataURL('image/jpeg', 0.97), 'JPEG', 0, 0, 210, 297);
     }
     window._paginasPdf = paginas.length;
-    doc.save(nome);
+    const blob = doc.output('blob');
+    _cachePdf.set(chave, blob);
+    salvarBlobPdf(blob, nome);
     return true;
   } finally {
     estilo.remove();
@@ -2517,6 +2619,7 @@ function balancearBanco() {
 balancearBanco();
 renderHome();
 if (!state.perfil) abrirSeletor(true);
+aquecerPdf();
 
 </script>
 </body>
